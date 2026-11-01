@@ -1,2 +1,0 @@
-# cross-lingual-simplification-luganda
-
