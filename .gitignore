@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Big or private files
+models/
+data/parallel/raw/
+data/parallel/*.csv
+.env
+*.key
+*.pt
+*.safetensors
+*.bin
+
+# Keep folder structure
+!models/.gitkeep
+!data/parallel/raw/.gitkeep
+
+# Reader sheets contain people's ratings: keep private unless you have consent
+ratings/completed/*
+!ratings/completed/.gitkeep

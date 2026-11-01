@@ -1,0 +1,8 @@
+# For a GPU notebook (Kaggle or Colab). torch is already installed there.
+-r requirements.txt
+transformers>=4.44
+accelerate>=0.33
+peft>=0.12
+bitsandbytes>=0.43
+sentencepiece
+protobuf

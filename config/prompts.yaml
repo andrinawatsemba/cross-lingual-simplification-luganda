@@ -1,0 +1,43 @@
+# ONE set of simplification rules, used by every pipeline that simplifies (A, B, C).
+# The pipelines then differ only in the ORDER of the steps. DRAFT: edit the rules to
+# match your report, then do not change them after the pilot.
+#
+# Placeholders: {rules} and {text}. Do not use other curly braces in this file.
+
+system: >
+  You are a careful writer who explains ideas in plain language for readers who
+  have never used a computer. You never add facts that are not in the text.
+
+rules: |
+  - Use short sentences (about 15 words or fewer).
+  - Use common everyday words. If a technical term is needed, keep it and explain it once in plain words.
+  - Keep every number, every name and every key term from the text.
+  - Do not add new facts, examples or opinions.
+  - Keep the same order of ideas as the text.
+  - Write plain paragraphs. No lists, no headings.
+
+tasks:
+  A: |
+    Rewrite the text below in simple Luganda. Follow these rules:
+    {rules}
+
+    Text:
+    {text}
+
+    Simple Luganda version:
+  B: |
+    The text below is already in Luganda. Rewrite it in simpler Luganda. Follow these rules:
+    {rules}
+
+    Luganda text:
+    {text}
+
+    Simpler Luganda version:
+  C: |
+    Rewrite the text below in simple English. Follow these rules:
+    {rules}
+
+    Text:
+    {text}
+
+    Simple English version:

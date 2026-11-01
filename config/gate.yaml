@@ -1,0 +1,16 @@
+# Decision-gate numbers (report section 3.5).
+# Fill these in and COMMIT BEFORE you run anything. `analysis.py --gate` refuses to run while any is null.
+# The written reasoning for each number goes in config/gate_criteria.md.
+
+# Criterion 1: translation-step errors.
+# If the share of term/name/number errors that came from the NLLB step is above this, do Phase 2A.
+# (Report: Phase 2A is carried out in all cases, so this only records the evidence.)
+translation_error_share_min: null     # e.g. 0.5 = more than half of errors come from NLLB
+
+# Criterion 2: weak Luganda from the simplification model (Qwen2.5).
+# Phase 2B is triggered if EITHER of these holds.
+pipeline_A_fluency_min: null          # mean fluency (1-5) of pipeline A below this -> 2B
+pipeline_A_meaning_min: null          # mean meaning-kept (1-5) of pipeline A below this -> 2B
+simplification_error_share_min: null  # share of errors in A and B coming from the Qwen step above this -> 2B
+
+# Criterion 3: warning rates are supporting evidence only (no number needed).

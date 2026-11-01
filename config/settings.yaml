@@ -1,0 +1,56 @@
+# Central settings. Change values here, not inside the scripts.
+seed: 42
+
+paths:
+  texts: data/test_texts/texts.csv
+  glossary: data/glossary/glossary.csv
+  pairs: data/simplification_pairs/pairs.csv
+  flores: data/flores/flores_devtest.csv        # columns: en, lug
+  parallel_raw: data/parallel/raw               # raw Kimera / SALT files go here
+  parallel_train: data/parallel/train.csv       # columns: en, lug
+  parallel_val: data/parallel/val.csv
+
+models:
+  nllb: facebook/nllb-200-distilled-600M
+  nllb_finetuned: models/nllb-lug-ft            # created by finetune_nllb.py (Phase 2A)
+  qwen: Qwen/Qwen2.5-3B-Instruct                # try 7B later: Qwen/Qwen2.5-7B-Instruct + qwen_4bit: true
+  qwen_adapter: models/qwen-lug-lora            # created by finetune_qwen.py (Phase 2B)
+  qwen_4bit: false
+
+generation:
+  num_beams: 4            # NLLB
+  max_new_tokens: 400     # Qwen (greedy decoding, no sampling, so runs are repeatable)
+
+# Thresholds for the automatic WARNINGS (warnings only, never scores).
+# Set these after the 10-text pilot and BEFORE the full run, then commit.
+warnings:
+  length_ratio_min: 0.3          # output words / source words
+  length_ratio_max: 2.5
+  back_translation_chrf_min: 20  # chrF between source and back-translation
+  repeat_run: 4                  # same word 4+ times in a row = looping output
+
+rating:
+  n_texts: 30                    # texts rated by readers (stratified by type)
+  conditions_phase1: [A, B, C]   # check against your report: which 3 pipelines are rated?
+  practice_items: 5
+
+finetune_nllb:
+  max_length: 128
+  epochs: 3
+  batch_size: 8
+  grad_accum: 4
+  learning_rate: 1.0e-4          # Adafactor
+  patience: 2
+
+finetune_qwen:
+  max_length: 768
+  epochs: 3
+  batch_size: 2
+  grad_accum: 8
+  learning_rate: 2.0e-4
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+
+prototype:
+  condition: B                   # best condition after analysis; used by build_prototype_content.py
