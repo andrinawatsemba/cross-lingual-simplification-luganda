@@ -1,11 +1,1 @@
-id,type,topic,pilot,text
-AI01,ai,What is AI,1,"Artificial intelligence, or AI, is a computer program that can do tasks that usually need a person to think. For example, it can tell if a photo shows a cat or a dog. AI does not think like a human. It follows patterns it found in many examples."
-AI02,ai,What is data,1,"Data is information that a computer can store. A phone number, a name, and the price of 1 kilogram of beans are all data. When a shop keeps data about its sales every day, the owner can see which products sell best."
-AI03,ai,What is a computer,1,"A computer is a machine that follows instructions to do work for us. It can add numbers, store photos, and show words on a screen. A computer needs electricity to work. Phones and laptops are both kinds of computers."
-AI04,ai,What is the internet,1,"The internet is a very large network that connects millions of computers around the world. When you send a message on WhatsApp, the internet carries it from your phone to your friend's phone. This can take less than 1 second."
-AI05,ai,What is learning for a computer,1,"A computer program can learn from examples. After it sees 1,000 photos of cats, it can find a cat in a new photo. The more examples it sees, the better it gets."
-AI06,ai,What is a model,1,"In AI, a model is the part of the program that has learned from data. Imagine a model that learned from 5,000 weather records in Kampala. It can then guess whether tomorrow will be rainy. The guess is not always right, because a model only uses patterns from the past."
-AI07,ai,What is an algorithm,1,"An algorithm is a list of clear steps for solving a problem. A recipe for cooking posho is like an algorithm: first boil the water, then add the flour, then stir. A computer follows an algorithm in the same way, one step after another, and it never skips a step."
-EV01,everyday,Going to the market,1,"Amina goes to Nakasero Market every Saturday. She buys 3 kilograms of tomatoes and 2 kilograms of onions. The seller gives her a small discount because she comes every week."
-EV02,everyday,Taking a bus,1,"Moses takes a bus from Kampala to Jinja on Friday morning. The fare is 10,000 shillings. The trip takes about 2 hours if the road is not busy. He arrives before lunch and meets his sister at the bus park."
-EV03,everyday,The weather,1,"It rained heavily in Entebbe last night. This morning the sky is clear and the air is cool. Grace puts her washing outside because the sun will be strong by noon. She hopes it will not rain again before 4 o'clock."
+id,type,topic,text

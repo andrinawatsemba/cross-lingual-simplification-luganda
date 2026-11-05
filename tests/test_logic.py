@@ -191,3 +191,64 @@ def test_phase_comparison():
                          "type": "ai", **{c: score for c in RATING_COLS}})
     pc = analysis.phase_comparison(pd.DataFrame(rows))
     assert pc.loc[0, "fluency_change"] == 1.0 and pc.loc[0, "n_texts"] == 3
+
+
+# ---------- pilot / test separation ----------
+def _cfg(tmp):
+    return {"paths": {"texts": "texts.csv", "pilot_texts": "pilot.csv", "glossary": "g.csv", "pairs": "p.csv"}}
+
+
+def _write(tmp, name, text):
+    (tmp / name).write_text(text, encoding="utf-8")
+
+
+def _base_files(tmp):
+    _write(tmp, "g.csv", "term_en,luganda,notes\n")
+    _write(tmp, "p.csv", "pair_id,type,english_source,luganda_simple,checked_by_speaker\n")
+
+
+def test_validate_flags_pilot_text_inside_test_set(tmp_path):
+    from src import validate_data
+    _base_files(tmp_path)
+    same = "A computer is a machine that follows instructions to do useful work for people every day."
+    _write(tmp_path, "texts.csv", f'id,type,topic,text\nAI01,ai,x,"{same}"\n')
+    _write(tmp_path, "pilot.csv", f'id,type,topic,text\nP_AI01,ai,x,"{same}"\n')
+    errors, _ = validate_data.validate(_cfg(tmp_path), tmp_path)
+    assert any("overlaps a test text" in e for e in errors)
+
+
+def test_validate_flags_shared_ids_and_leftover_pilot_rows(tmp_path):
+    from src import validate_data
+    _base_files(tmp_path)
+    _write(tmp_path, "texts.csv", 'id,type,topic,pilot,text\nAI01,ai,x,1,"Data is facts we keep."\n')
+    _write(tmp_path, "pilot.csv", 'id,type,topic,text\nAI01,ai,y,"The market opens early on Saturday morning today."\n')
+    errors, _ = validate_data.validate(_cfg(tmp_path), tmp_path)
+    assert any("pilot rows" in e for e in errors)
+    assert any("BOTH pilot and test" in e for e in errors)
+
+
+def test_validate_clean_split_has_no_errors(tmp_path):
+    from src import validate_data
+    _base_files(tmp_path)
+    _write(tmp_path, "texts.csv", 'id,type,topic,text\nAI01,ai,x,"Data is facts we keep about things around us."\n')
+    _write(tmp_path, "pilot.csv", 'id,type,topic,text\nP_AI01,ai,y,"The market opens early on Saturday morning today."\n')
+    errors, _ = validate_data.validate(_cfg(tmp_path), tmp_path)
+    assert errors == []
+
+
+def test_migrate_pilot_moves_rows_and_prefixes_ids():
+    from src import migrate_pilot
+    df = pd.DataFrame({"id": ["AI01", "AI02", "EV01"], "type": ["ai", "ai", "everyday"], "topic": ["a", "b", "c"],
+                       "pilot": ["1", "0", "1"], "text": ["t1", "t2", "t3"]})
+    rest, pilot = migrate_pilot.migrate(df)
+    assert pilot["id"].tolist() == ["P_AI01", "P_EV01"] and list(pilot.columns) == ["id", "type", "topic", "text"]
+    assert rest["id"].tolist() == ["AI02"] and "pilot" not in rest.columns
+    rest2, none = migrate_pilot.migrate(rest)   # running again changes nothing
+    assert none is None and rest2["id"].tolist() == ["AI02"]
+
+
+def test_prompts_carry_the_new_rules():
+    rules = P["rules"]
+    assert "info" in rules and "Write only the answer" in rules
+    for k in "AB":
+        assert "Swahili" in P["tasks"][k]

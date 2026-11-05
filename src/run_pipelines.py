@@ -1,7 +1,7 @@
 """Run the pipelines on the test texts and save every output.
 
-  python -m src.run_pipelines --phase 1 --pilot        # 10-text pilot -> outputs/pilot/
-  python -m src.run_pipelines --phase 1                # all 60 texts  -> outputs/phase1/{T,A,B,C}.csv
+  python -m src.run_pipelines --phase 1 --pilot        # pilot texts (data/pilot_texts/pilot.csv) -> outputs/pilot/
+  python -m src.run_pipelines --phase 1                # the 60 test texts (data/test_texts/texts.csv) -> outputs/phase1/{T,A,B,C}.csv
   python -m src.run_pipelines --phase 2                # T+, B+, C+    -> outputs/phase2/
   python -m src.run_pipelines --phase 2 --pipelines A  # A+ (only if Phase 2B was done)
 
@@ -76,18 +76,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--phase", type=int, choices=[1, 2], required=True)
     ap.add_argument("--pipelines", nargs="+", choices=list(PIPELINES))
-    ap.add_argument("--pilot", action="store_true", help="only texts with pilot=1; saves to outputs/pilot/")
+    ap.add_argument("--pilot", action="store_true",
+                    help="use the separate pilot texts (data/pilot_texts/pilot.csv); saves to outputs/pilot/")
     ap.add_argument("--limit", type=int, help="only the first N texts (quick test)")
     a = ap.parse_args()
 
     cfg, P = load_yaml("settings.yaml"), load_yaml("prompts.yaml")
-    texts = read_csv(ROOT / cfg["paths"]["texts"])
-    if a.pilot:
-        texts = texts[texts["pilot"] == "1"]
+    src = cfg["paths"].get("pilot_texts", "data/pilot_texts/pilot.csv") if a.pilot else cfg["paths"]["texts"]
+    if not (ROOT / src).exists():
+        raise SystemExit(f"Missing {src}. Create it first (see README).")
+    texts = read_csv(ROOT / src)
     if a.limit:
         texts = texts.head(a.limit)
     if texts.empty:
-        raise SystemExit("No texts to run. Fill data/test_texts/texts.csv first (pilot=1 for the pilot set).")
+        raise SystemExit(f"No texts to run. Fill {src} first.")
 
     default = ["T", "A", "B", "C"] if a.phase == 1 else ["T", "B", "C"]
     folder = "pilot" if a.pilot else f"phase{a.phase}"

@@ -15,10 +15,15 @@ rules: |
   - Do not add new facts, examples or opinions.
   - Keep the same order of ideas as the text.
   - Write plain paragraphs. No lists, no headings.
+  - Write every word in full. Do not shorten words or use abbreviations, slang or contractions (write "information", not "info"; write "do not", not "don't").
+  - Write only the answer. No title, no introduction, no explanation, no notes.
+  - Write every word in full. Do not shorten words or use abbreviations, slang or contractions (write "information", not "info"; write "do not", not "don't").
+  - Write only the answer. No title, no introduction, no explanation, no notes.
 
 tasks:
   A: |
-    Rewrite the text below in simple Luganda. Follow these rules:
+    Rewrite the text below in simple Luganda (the Ganda language of Uganda). and add a line under it: Write only in Luganda. 
+    Do not use Swahili or any other language. Follow these rules:
     {rules}
 
     Text:
@@ -26,7 +31,8 @@ tasks:
 
     Simple Luganda version:
   B: |
-    The text below is already in Luganda. Rewrite it in simpler Luganda. Follow these rules:
+    The text below is in Luganda (the Ganda language of Uganda). Rewrite it in simpler Luganda.
+    Write only in Luganda. Do not use Swahili or any other language. Follow these rules:
     {rules}
 
     Luganda text:
