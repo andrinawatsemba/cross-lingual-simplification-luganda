@@ -1,0 +1,44 @@
+# STATUS (update at the end of every session)
+
+Last updated: 2026-11-09. Andy: tick or edit the "Check" boxes yourself. They are unconfirmed.
+
+## Done
+- Repo on GitHub (private): scripts, config, Kaggle notebooks, tests (18 passing).
+- Kaggle works (GPU T4 x2, Internet on).
+- Pilot run twice on 10 pilot texts. Evidence kept in outputs/pilot_v1 and outputs/pilot.
+- Agent setup v2: AGENTS.md + Devpost skills in .agents/skills + seeded devpost/ docs.
+
+## Pilot findings (Andy's own reading as a Luganda speaker)
+- NLLB alone: good Luganda, a few word mistakes ("cat" came out as a different word).
+- Qwen confuses Luganda with Swahili. Decision: NLLB only.
+
+## Where we are in the workflow
+- [ ] 1-start (profile confirmed)
+- [ ] 2-scope approved
+- [ ] 3-prd approved
+- [ ] 4-spec approved
+- [ ] 5-build checklist approved, slices ticked in devpost/checklist.md
+- [ ] 6-ship (README, demo script, deploy)
+
+## Parallel track (Andy, not the agent)
+- [ ] Pilot/test split applied and pushed
+- [ ] Kimera and SALT downloaded, licences read, saved as CSV with columns en,lug
+- [ ] content/course.csv: 8-10 English lessons written
+- [ ] Fine-tune NLLB on Kaggle, compare with base (FLORES + Andy reads pilot sentences)
+- [ ] Andy reviews and approves lessons
+
+## Plan (a few days)
+- Day 1: agent planning (2-scope, 3-prd, 4-spec, about 1 to 1.5 hours). Andy writes lessons. Start Kaggle data upload.
+- Day 2: 5-build slices: course.csv loader + approved-only learner app; review page. Fine-tune on Kaggle in the background.
+- Day 3: base vs fine-tuned, pick one, draft all lessons on Kaggle, import drafts.
+- Day 4: Andy reviews and approves. Final review, code tour, deploy, demo.
+
+## Risks
+- Fine-tuning may not beat base NLLB. Fallback: base + human approval.
+- Word mistakes slip through. Review step and glossary hints are the safety net.
+- Free agent quota may run out mid-session. The devpost/ files and this file let any other LLM resume.
+
+## Open questions
+- Other Luganda reviewers?
+- Demo host: Streamlit Community Cloud or Hugging Face Spaces (private repo allowed?)
+- App name.

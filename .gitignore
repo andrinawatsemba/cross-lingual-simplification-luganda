@@ -22,3 +22,22 @@ data/parallel/*.csv
 # Reader sheets contain people's ratings: keep private unless you have consent
 ratings/completed/*
 !ratings/completed/.gitkeep
+
+
+# Personal learning context
+/devpost/learner-profile.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Heavy things that must never land in the repo
+models/
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+.venv/
+__pycache__/
+
