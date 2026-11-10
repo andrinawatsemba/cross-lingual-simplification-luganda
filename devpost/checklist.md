@@ -59,7 +59,7 @@ Build mode: fast
   Learner check: Run the learner app. Look at the welcome and course screens and say what feels right or wrong about colours, pictures and wording; switch titles to English and back.
   Commit: `Add Soma screens, modules and lesson list`
 
-- [ ] **6. A learner can read, finish and come back**
+- [x] **6. A learner can read, finish and come back**
   Becomes usable: A lesson opens in Luganda, one button switches to English and back, Finish lesson marks it done and saves progress on the device, the learner returns to the lesson list, and Start fresh clears progress after a confirmation.
   Why now: This closes the core journey; every earlier slice is now reachable through the screens a learner actually uses.
   PRD ref: `prd.md > The Core Journey` (learner's path 5–7); `prd.md > Features and Behavior > Learner app` (Lesson reading, Completion and resume)

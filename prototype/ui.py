@@ -32,12 +32,13 @@ p {{ line-height: 1.65; }}
 }}
 .stButton > button:hover {{ background: {BROWN}; border-color: {BROWN}; color: #FFFFFF; }}
 .st-key-lang_switch button, .st-key-back_home button, .st-key-back_welcome button,
-.st-key-back_modules button {{
+.st-key-back_modules button, .st-key-back_lessons button {{
   width: auto; background: transparent; color: {BROWN}; border: 1px solid {BROWN};
   font-size: .88rem; padding: .3rem .85rem;
 }}
 .st-key-lang_switch button:hover, .st-key-back_home button:hover,
-.st-key-back_welcome button:hover, .st-key-back_modules button:hover {{
+.st-key-back_welcome button:hover, .st-key-back_modules button:hover,
+.st-key-back_lessons button:hover {{
   background: {BROWN}; color: #FFFFFF;
 }}
 .stProgress > div > div > div > div {{ background-color: {BROWN}; }}
@@ -63,11 +64,15 @@ p {{ line-height: 1.65; }}
   padding: 2rem 1.25rem; text-align: center; color: {BROWN};
   font-family: Georgia, "Times New Roman", serif; font-size: 1.12rem; }}
 .soma-progress {{ color: {BROWN}; font-size: .95rem; margin: .2rem 0 .1rem; }}
-.soma-lesson {{ background: #FFFFFF; border: 1px solid #E6DCCB; border-radius: 10px;
-  padding: .75rem .9rem; margin: .45rem 0; }}
-.soma-lesson.done {{ border-left: 5px solid {BROWN}; }}
-.soma-lesson .tick {{ color: {BROWN}; font-weight: bold; margin-right: .45rem; }}
-.soma-caption {{ color: #6B6258; font-size: .92rem; }}
+.soma-lesson-title {{ font-family: Georgia, "Times New Roman", serif; color: {BLUE};
+  font-size: 1.7rem; line-height: 1.3; margin: .3rem 0 .9rem; }}
+.soma-reading {{ background: #FFFFFF; border: 1px solid #E6DCCB; border-radius: 12px;
+  padding: 1.1rem 1.2rem; white-space: pre-wrap; font-size: 1.06rem; line-height: 1.75; }}
+[class*="st-key-lesson_"] button {{ background: #FFFFFF; color: {INK};
+  border: 1px solid #E6DCCB; border-radius: 10px; text-align: left;
+  justify-content: flex-start; font-weight: 400; padding: .8rem .95rem; }}
+[class*="st-key-lesson_"] button:hover {{ background: #F3EADB; border-color: {BROWN}; color: {INK}; }}
+[data-testid="stSidebar"] {{ background: #F3EADB; }}
 </style>
 """
 

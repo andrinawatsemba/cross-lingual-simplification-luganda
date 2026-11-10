@@ -1,4 +1,4 @@
-"""Soma learner app: welcome, course home, modules and lesson list.
+"""Soma learner app: welcome, course home, modules, lesson list and lesson.
 
 Only approved content is read, through ``src.course_store``.
 
@@ -18,7 +18,9 @@ if str(ROOT) not in sys.path:
 
 from prototype import ui
 from src.course_store import ContentError, learner_lessons, learner_modules
+from src.progress import clear as clear_progress
 from src.progress import load as load_progress
+from src.progress import save as save_progress
 
 st.set_page_config(
     page_title="Soma",
@@ -26,16 +28,40 @@ st.set_page_config(
     layout="centered",
 )
 ui.inject()
-st.session_state.setdefault("screen", "welcome")
 
 
-def go(screen: str, module_id: str | None = None) -> None:
+def go(screen: str, module_id: str | None = None, lesson_id: str | None = None) -> None:
     st.session_state["screen"] = screen
     if module_id is None:
         st.session_state.pop("module_id", None)
     else:
         st.session_state["module_id"] = module_id
+    if lesson_id is None:
+        st.session_state.pop("lesson_id", None)
+    else:
+        st.session_state["lesson_id"] = lesson_id
     st.rerun()
+
+
+def go_back(back_screen: str) -> None:
+    if back_screen == "lessons":
+        go("lessons", st.session_state.get("module_id"))
+    else:
+        go(back_screen)
+
+
+def initial_screen() -> str:
+    """A returning learner lands on the lesson list; a new learner on welcome."""
+    last_module = load_progress()["last_module"]
+    if last_module:
+        try:
+            visible = set(learner_modules()["module_id"])
+        except ContentError:
+            return "welcome"
+        if last_module in visible:
+            st.session_state["module_id"] = last_module
+            return "lessons"
+    return "welcome"
 
 
 def top_bar(back_screen: str | None = None) -> None:
@@ -43,7 +69,7 @@ def top_bar(back_screen: str | None = None) -> None:
         if back_screen is not None:
             label = "[LUG: back]" if ui.language() == "lug" else "Back"
             if st.button(label, key=f"back_{back_screen}"):
-                go(back_screen)
+                go_back(back_screen)
         ui.language_button()
 
 
@@ -55,8 +81,35 @@ def module_name(row) -> str:
 
 def lesson_title(row) -> str:
     if ui.language() == "lug":
-        return row["title_lug_approved"]
+        return row["title_lug_approved"] or row["title_en"]
     return row["title_en"] or row["title_lug_approved"]
+
+
+def start_fresh() -> None:
+    lang = ui.language()
+    if not st.session_state.get("confirm_fresh"):
+        label = "Start fresh" if lang == "eng" else "[LUG: Start fresh]"
+        if st.sidebar.button(label, key="fresh"):
+            st.session_state["confirm_fresh"] = True
+            st.rerun()
+        return
+    note = (
+        "This clears your progress on this device."
+        if lang == "eng"
+        else "[LUG: This clears your progress on this device.]"
+    )
+    yes = "Yes, start fresh" if lang == "eng" else "[LUG: Yes, start fresh]"
+    no = "Cancel" if lang == "eng" else "[LUG: Cancel]"
+    st.sidebar.warning(note)
+    if st.sidebar.button(yes, key="fresh_yes"):
+        clear_progress()
+        for key in ("module_id", "lesson_id", "confirm_fresh"):
+            st.session_state.pop(key, None)
+        st.session_state["screen"] = "welcome"
+        st.rerun()
+    if st.sidebar.button(no, key="fresh_no"):
+        st.session_state.pop("confirm_fresh", None)
+        st.rerun()
 
 
 def welcome() -> None:
@@ -123,14 +176,46 @@ def lessons_screen() -> None:
     st.progress(done_count / total)
 
     for row in lessons.to_dict("records"):
-        is_done = row["lesson_id"] in done
-        tick = '<span class="tick">✓</span>' if is_done else ""
-        css = "soma-lesson done" if is_done else "soma-lesson"
-        st.markdown(
-            f'<div class="{css}">{tick}{html.escape(lesson_title(row))}</div>',
-            unsafe_allow_html=True,
-        )
+        title = lesson_title(row)
+        label = f"✓ {title}" if row["lesson_id"] in done else title
+        if st.button(label, key=f"lesson_{row['lesson_id']}"):
+            save_progress(done, module_id)
+            go("lesson", module_id, row["lesson_id"])
 
+
+def lesson_screen() -> None:
+    top_bar(back_screen="lessons")
+    module_id = st.session_state.get("module_id")
+    lesson_id = st.session_state.get("lesson_id")
+    try:
+        lessons = learner_lessons(module_id)
+    except ContentError:
+        ui.empty_state()
+        return
+    rows = lessons[lessons["lesson_id"] == lesson_id]
+    if rows.empty:
+        ui.empty_state()
+        return
+    lesson = rows.iloc[0]
+
+    st.markdown(
+        f'<div class="soma-lesson-title">{html.escape(lesson_title(lesson))}</div>',
+        unsafe_allow_html=True,
+    )
+    text = lesson["approved_lug"] if ui.language() == "lug" else lesson["text_en"]
+    st.markdown(f'<div class="soma-reading">{html.escape(text)}</div>', unsafe_allow_html=True)
+
+    finish = "Finish lesson" if ui.language() == "eng" else "[LUG: Finish lesson]"
+    if st.button(finish, key="finish"):
+        done = set(load_progress()["completed"]) | {lesson_id}
+        save_progress(done, module_id)
+        go("lessons", module_id)
+
+
+if "screen" not in st.session_state:
+    st.session_state["screen"] = initial_screen()
+
+start_fresh()
 
 screen = st.session_state["screen"]
 if screen == "welcome":
@@ -141,5 +226,7 @@ elif screen == "modules":
     modules_screen()
 elif screen == "lessons":
     lessons_screen()
+elif screen == "lesson":
+    lesson_screen()
 else:
     go("welcome")
