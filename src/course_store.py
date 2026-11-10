@@ -7,6 +7,8 @@ only, so a draft cannot reach a learner through this code path.
 """
 from __future__ import annotations
 
+import os
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -85,3 +87,108 @@ def learner_modules(content_dir: Path = CONTENT_DIR) -> pd.DataFrame:
     out = modules[visible][LEARNER_MODULE_FIELDS].copy()
     out["module_order"] = _as_order(out["module_order"])
     return out.sort_values("module_order").reset_index(drop=True)
+
+
+def review_rows(content_dir: Path = CONTENT_DIR) -> pd.DataFrame:
+    """Every lesson for the review page, grouped by module with drafts first."""
+    modules = load_modules(content_dir)[["module_id", "module_order", "module_en"]]
+    rows = load_lessons(content_dir).merge(modules, on="module_id", how="left")
+    rows["module_en"] = rows["module_en"].fillna("")
+    rows["module_order"] = _as_order(rows["module_order"])
+    rows["lesson_order"] = _as_order(rows["lesson_order"])
+    rows["_draft_first"] = _is_approved(rows["status"]).map({True: 1, False: 0})
+    return (
+        rows.sort_values(["module_order", "_draft_first", "lesson_order"])
+        .drop(columns="_draft_first")
+        .reset_index(drop=True)
+    )
+
+
+def _write(df: pd.DataFrame, path: Path, columns: list[str]) -> None:
+    """Write through a temporary file so a crash cannot leave a half-written CSV."""
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    df[columns].to_csv(tmp, index=False)
+    os.replace(tmp, path)
+
+
+def _update_lesson(lesson_id: str, updates: dict, content_dir: Path) -> None:
+    path = Path(content_dir) / "course.csv"
+    lessons = load_lessons(content_dir)
+    mask = lessons["lesson_id"] == lesson_id
+    if not mask.any():
+        raise ContentError(f"Unknown lesson id: {lesson_id}")
+    for column, value in updates.items():
+        lessons.loc[mask, column] = value
+    _write(lessons, path, LESSON_COLUMNS)
+
+
+def save_lesson_edit(
+    lesson_id: str,
+    edited_lug: str,
+    title_lug_edited: str,
+    content_dir: Path = CONTENT_DIR,
+) -> None:
+    """Store Andy's working copy. The NLLB draft and approved fields are untouched."""
+    _update_lesson(
+        lesson_id,
+        {"edited_lug": edited_lug, "title_lug_edited": title_lug_edited},
+        content_dir,
+    )
+
+
+def approve_lesson(lesson_id: str, content_dir: Path = CONTENT_DIR) -> None:
+    """Publish Andy's working copy. Only this function sets a lesson to approved."""
+    lessons = load_lessons(content_dir)
+    row = lessons[lessons["lesson_id"] == lesson_id]
+    if row.empty:
+        raise ContentError(f"Unknown lesson id: {lesson_id}")
+    if not row.iloc[0]["edited_lug"].strip():
+        raise ContentError("Save your Luganda text before approving the lesson.")
+    _update_lesson(
+        lesson_id,
+        {
+            "approved_lug": row.iloc[0]["edited_lug"],
+            "title_lug_approved": row.iloc[0]["title_lug_edited"],
+            "status": "approved",
+            "reviewed_at": date.today().isoformat(),
+        },
+        content_dir,
+    )
+
+
+def _update_module(module_id: str, updates: dict, content_dir: Path) -> None:
+    path = Path(content_dir) / "modules.csv"
+    modules = load_modules(content_dir)
+    mask = modules["module_id"] == module_id
+    if not mask.any():
+        raise ContentError(f"Unknown module id: {module_id}")
+    for column, value in updates.items():
+        modules.loc[mask, column] = value
+    _write(modules, path, MODULE_COLUMNS)
+
+
+def save_module_edit(
+    module_id: str,
+    module_lug_edited: str,
+    content_dir: Path = CONTENT_DIR,
+) -> None:
+    """Store Andy's working copy of a module name."""
+    _update_module(module_id, {"module_lug_edited": module_lug_edited}, content_dir)
+
+
+def approve_module(module_id: str, content_dir: Path = CONTENT_DIR) -> None:
+    """Publish a module name so its approved lessons can appear to learners."""
+    modules = load_modules(content_dir)
+    row = modules[modules["module_id"] == module_id]
+    if row.empty:
+        raise ContentError(f"Unknown module id: {module_id}")
+    if not row.iloc[0]["module_lug_edited"].strip():
+        raise ContentError("Save the Luganda module name before approving it.")
+    _update_module(
+        module_id,
+        {
+            "module_lug_approved": row.iloc[0]["module_lug_edited"],
+            "status": "approved",
+        },
+        content_dir,
+    )
