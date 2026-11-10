@@ -1,12 +1,13 @@
 # STATUS (update at the end of every session)
 
-Last updated: 2026-11-09. Andy: tick or edit the "Check" boxes yourself. They are unconfirmed.
+Last updated: 2026-11-10. Andy: tick or edit the "Check" boxes yourself. They are unconfirmed.
 
 ## Done
 - Repo on GitHub (private): scripts, config, Kaggle notebooks, tests (18 passing).
 - Kaggle works (GPU T4 x2, Internet on).
 - Pilot run twice on 10 pilot texts. Evidence kept in outputs/pilot_v1 and outputs/pilot.
 - Agent setup v2: AGENTS.md + Devpost skills in .agents/skills + seeded devpost/ docs.
+- 2-scope approved (2026-11-10): app named Soma; devpost/scope.md is `status: approved`.
 
 ## Pilot findings (Andy's own reading as a Luganda speaker)
 - NLLB alone: good Luganda, a few word mistakes ("cat" came out as a different word).
