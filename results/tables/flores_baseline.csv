@@ -1,0 +1,3 @@
+model,direction,BLEU,chrF++
+baseline,en->lug,7.15,34.55
+baseline,lug->en,20.03,41.64
