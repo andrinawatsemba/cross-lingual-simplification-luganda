@@ -2,6 +2,7 @@
 
   python -m streamlit run prototype/review.py
 """
+import re
 import sys
 from pathlib import Path
 
@@ -11,21 +12,39 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.common import read_csv
 from src.course_store import (
     ContentError,
     approve_lesson,
     approve_module,
+    lesson_status,
     load_modules,
+    reset_lesson_to_draft,
+    reset_module_to_draft,
     review_rows,
     save_lesson_edit,
     save_module_edit,
+    unpublish_lesson,
 )
+from src.error_tagging import auto_hints, load_glossary
 
 st.set_page_config(page_title="Soma review", layout="wide")
 
 
-def status_tag(row) -> str:
-    return "Approved" if row.status.strip().lower() == "approved" else "Draft"
+def module_tag(status: str) -> str:
+    return "Approved" if str(status).strip().lower() == "approved" else "Draft"
+
+
+def key_term_marks(english: str, luganda: str, glossary):
+    missing = {
+        term for term in auto_hints(english, luganda, glossary)["auto_missing_terms"].split("; ")
+        if term
+    }
+    return [
+        (term, term not in missing)
+        for term, _variants in glossary
+        if re.search(rf"\b{re.escape(term.lower())}\b", english.lower())
+    ]
 
 
 st.title("Soma review")
@@ -37,6 +56,11 @@ try:
 except ContentError as exc:
     st.error(str(exc))
     st.stop()
+
+try:
+    glossary = load_glossary(read_csv(ROOT / "data/glossary/glossary.csv"))
+except (FileNotFoundError, KeyError):
+    glossary = []
 
 flash = st.session_state.pop("review_flash", None)
 if flash:
@@ -59,13 +83,15 @@ if open_id is None:
             st.subheader(module_id)
         else:
             st.subheader(module_en or module_id)
-            st.caption(f"Module name · {status_tag(module)}")
+            st.caption(f"Module name · {module_tag(module.status)}")
+            if not module.module_lug_draft.strip():
+                st.caption("No machine draft for this module name.")
             module_name = st.text_input(
                 "Luganda module name",
                 value=module.module_lug_edited or module.module_lug_draft,
                 key=f"module_name_{module_id}",
             )
-            save_col, approve_col = st.columns(2)
+            save_col, approve_col, reset_col = st.columns(3)
             if save_col.button("Save module name", key=f"module_save_{module_id}"):
                 if not module_name.strip():
                     st.warning("The Luganda module name cannot be empty.")
@@ -80,13 +106,18 @@ if open_id is None:
                     approve_module(module_id)
                     st.session_state["review_flash"] = "Module name approved."
                     st.rerun()
+            if reset_col.button("Reset module name", key=f"module_reset_{module_id}"):
+                reset_module_to_draft(module_id)
+                st.session_state.pop(f"module_name_{module_id}", None)
+                st.session_state["review_flash"] = "Module name reset to the NLLB draft."
+                st.rerun()
 
         for row in group.itertuples():
             title_col, tag_col = st.columns([4, 1])
             if title_col.button(row.title_en or row.lesson_id, key=f"open_{row.lesson_id}"):
                 st.session_state["review_lesson_id"] = row.lesson_id
                 st.rerun()
-            tag_col.caption(status_tag(row))
+            tag_col.caption(lesson_status(row._asdict()))
     st.stop()
 
 row = row_by_id[open_id]
@@ -95,7 +126,7 @@ if st.button("Back to all lessons"):
     st.rerun()
 
 st.subheader(row.title_en or row.lesson_id)
-st.caption(f"{status_tag(row)} · {row.module_en or row.module_id}")
+st.caption(f"{lesson_status(row._asdict())} · {row.module_en or row.module_id}")
 
 english_col, luganda_col = st.columns(2)
 with english_col:
@@ -103,6 +134,8 @@ with english_col:
     st.write(row.text_en)
 with luganda_col:
     st.markdown("**Luganda**")
+    if not row.draft_lug.strip():
+        st.caption("No machine draft for this lesson.")
     title = st.text_input(
         "Luganda title",
         value=row.title_lug_edited or row.title_lug_draft,
@@ -114,15 +147,43 @@ with luganda_col:
         key=f"text_{open_id}",
         height=420,
     )
-    save_clicked = st.button("Save edits", key=f"save_{open_id}")
-    approve_clicked = st.button("Approve", key=f"approve_{open_id}")
+    save_col, reset_col = st.columns(2)
+    save_clicked = save_col.button("Save edits", key=f"save_{open_id}")
+    reset_clicked = reset_col.button("Reset to NLLB draft", key=f"reset_{open_id}")
+    approve_col, unpublish_col = st.columns(2)
+    approve_clicked = approve_col.button("Approve", key=f"approve_{open_id}")
+    unpublish_clicked = False
+    if str(row.status).strip().lower() == "approved":
+        unpublish_clicked = unpublish_col.button("Unpublish", key=f"unpublish_{open_id}")
 
-if save_clicked or approve_clicked:
-    if not title.strip() or not text.strip():
+st.divider()
+st.markdown("**Key terms**")
+if not glossary:
+    st.caption("No glossary entry has a Luganda rendering yet, so there is nothing to check.")
+else:
+    marks = key_term_marks(row.text_en, text, glossary)
+    if not marks:
+        st.caption("No glossary terms found in this lesson's English text.")
+    for term, present in marks:
+        st.markdown(f"- {term}: {'present' if present else '**missing**'}")
+
+if save_clicked or reset_clicked or approve_clicked or unpublish_clicked:
+    if reset_clicked:
+        reset_lesson_to_draft(open_id)
+        st.session_state.pop(f"title_{open_id}", None)
+        st.session_state.pop(f"text_{open_id}", None)
+        st.session_state["review_flash"] = "Working copy cleared. The NLLB draft is back in the box."
+        st.rerun()
+    elif unpublish_clicked:
+        unpublish_lesson(open_id)
+        st.session_state["review_flash"] = "Unpublished. Learners can no longer see this lesson."
+        st.rerun()
+    elif not title.strip() or not text.strip():
         st.warning("The Luganda title and text cannot be empty.")
     elif save_clicked:
         save_lesson_edit(open_id, text, title)
-        st.success("Saved your working copy. Learners see no change yet.")
+        st.session_state["review_flash"] = "Saved your working copy. Learners see no change yet."
+        st.rerun()
     else:
         save_lesson_edit(open_id, text, title)
         approve_lesson(open_id)

@@ -40,6 +40,7 @@ PRD ref: `prd.md > The Core Journey`.
 ## Stack
 
 - **Python** (the project's existing environment, `requirements.txt`), **pandas ≥ 2.0** for reading and writing CSV, **Streamlit ≥ 1.30** for both apps, **pytest ≥ 7.0** for tests.
+- **NLLB-200** drafts the Luganda, but only on Kaggle. The base model is the default; the fine-tuned model is an option: `python -m src.translate_course --model base` (or `finetuned`). This laptop never loads a model.
 - Docs: [Streamlit](https://docs.streamlit.io/), [pandas](https://pandas.pydata.org/docs/), [pytest](https://docs.pytest.org/).
 - Already installed on the laptop; nothing new is needed. No Node, no database, no Docker.
 - **Streamlit session state** keeps which screen the learner is on and the current language; it is not used for content or progress.
@@ -51,6 +52,23 @@ PRD ref: `prd.md > The Core Journey`.
 - Review page: `python -m streamlit run prototype/review.py` → open the local URL Streamlit prints.
 - Tests: `python -m pytest -q`.
 - The demo is recorded locally. Deployment (Streamlit Community Cloud or Hugging Face Spaces) is optional and comes later in `6-ship`; the repo stays private.
+
+Draft translation runs on Kaggle only, with a GPU. Exact cell to paste into a Kaggle notebook (it clones the private repo, installs the GPU list, fills only the empty draft cells, then pushes the CSVs back):
+
+```python
+from kaggle_secrets import UserSecretsClient
+TOKEN = UserSecretsClient().get_secret("GITHUB_TOKEN")
+%cd /kaggle/working
+!git clone https://{TOKEN}@github.com/andrinawatsemba/cross-lingual-simplification-luganda.git
+%cd /kaggle/working/cross-lingual-simplification-luganda
+!pip -q install -r requirements-gpu.txt
+!python -m src.translate_course --model base
+!git add content
+!git commit -m "Add NLLB drafts" || echo "nothing new to commit"
+!git push
+```
+
+Use `--model finetuned` only after `models/nllb-lug-ft` has been produced and pushed to Kaggle as a dataset.
 
 ## Look and Feel
 
@@ -74,8 +92,18 @@ Reads and writes `content/modules.csv` and `content/course.csv`.
 - `unpublish_lesson()` — set status `draft`, keep the approved text.
 - `reset_lesson_to_draft()` / `reset_module_to_draft()` — reload the NLLB draft into the editor.
 - Every write goes to a temporary file and is then swapped into place, so a crash cannot leave a half-written CSV.
+- The CSVs may start with a byte-order mark because they were edited in a spreadsheet; reading them with `utf-8-sig` keeps the first column name intact.
 
 PRD ref: `prd.md > Review page`, `prd.md > Learner app`.
+
+### Draft translator — `src/translate_course.py`
+Fills the empty Luganda draft cells with NLLB, and does nothing else.
+- `--model` takes `base` (default) or `finetuned`, and picks `models.nllb` or `models.nllb_finetuned` from `config/settings.yaml`.
+- For each lesson it drafts `draft_lug` from `text_en` and `title_lug_draft` from `title_en`; for each module it drafts `module_lug_draft` from `module_en`.
+- It fills only cells that are empty. It never writes `edited_lug`, `approved_lug`, `title_lug_edited`, `title_lug_approved`, `module_lug_edited` or `module_lug_approved`, and never changes `status`.
+- Translation runs on Kaggle (see **Where It Runs**). Locally the script is tested with a fake translator function, so no model is loaded on this laptop.
+
+PRD ref: `prd.md > The Core Journey` (Andy's path 1), `prd.md > Look and Feel` (Luganda titles follow the switch).
 
 ### Progress store — `src/progress.py`
 - `load()` / `save()` / `clear()` for `data/progress.json`.
@@ -100,6 +128,7 @@ PRD ref: `prd.md > Learner app`, `prd.md > Empty states`.
 ### Review page — `prototype/review.py`
 One Streamlit file. The list groups lessons by module and sorts drafts first. Each module group has a small module-name editor above its lessons (English, working copy, Save, Approve). Each lesson row opens the review view.
 - Comparison: English left, Luganda right (working copy if present, else draft).
+- Empty draft: when `draft_lug` (or the draft title/module name) is empty, the box opens empty and a note says "No machine draft for this lesson." Nothing else on the page breaks.
 - Key-term strip: for every glossary term in the English text, mark present or missing in the current Luganda text; missing terms are flagged. Reuses `src/error_tagging.py`'s glossary loader and normaliser. Hints only — nothing is auto-corrected or auto-approved.
 - Buttons: Save edits, Reset to NLLB draft, Approve, Unpublish.
 - Status tags: Draft, Approved, `Approved, edited since` (working copy differs from the approved field).
@@ -113,10 +142,12 @@ PRD ref: `prd.md > Review page`.
 
 PRD ref: `prd.md > Look and Feel`.
 
-### Tests — `tests/test_learner_visibility.py`, `tests/test_review_flow.py`, `tests/test_progress.py`
+### Tests — `tests/test_learner_visibility.py`, `tests/test_review_flow.py`, `tests/test_progress.py`, `tests/test_translation_script.py`
 - Learner visibility: with a temporary pair of CSVs containing a draft lesson, an edited-but-approved lesson, and an approved lesson, the learner view returns only the approved lesson, and no draft or working-copy text appears anywhere.
+- Zero approved lessons: with lessons present but none approved, both learner views are empty — no error and no draft.
 - Hidden module: a module without an approved name or without approved lessons never appears.
-- Review flow: save edits leaves approved untouched; approve copies working copy; unpublish hides the lesson; reset restores the NLLB draft.
+- Review flow: save edits leaves approved untouched; approve copies working copy; unpublish hides the lesson; reset restores the NLLB draft; an empty draft opens an empty box with the note.
+- Translation script: a fake translator returns a fixed marker; only empty draft cells are filled (lesson text, titles, module names), and edited or approved fields are never changed. The test never imports torch or transformers.
 - Progress: finish, reload, and start fresh behave as described.
 - Key terms: a missing glossary term is flagged; a present one is not.
 - Tests build their own temporary files and never write to `content/`.
@@ -191,11 +222,13 @@ cross-lingual-simplification-luganda/
 ├── src/
 │   ├── course_store.py        # CSV read/write + approved-only view
 │   ├── progress.py            # progress.json read/write/clear
+│   ├── translate_course.py    # NLLB fills empty draft cells (Kaggle only)
 │   └── error_tagging.py       # existing glossary helpers (reused)
 ├── tests/
 │   ├── test_learner_visibility.py
 │   ├── test_review_flow.py
-│   └── test_progress.py
+│   ├── test_progress.py
+│   └── test_translation_script.py
 └── devpost/                   # planning docs
 ```
 
@@ -203,6 +236,7 @@ cross-lingual-simplification-luganda/
 
 - No APIs, keys, accounts, databases, or hosting in the PoC.
 - Dependencies are the existing `requirements.txt`: pandas, Streamlit, pytest. Docs linked under **Stack**.
+- The only model dependency is NLLB-200 on Kaggle, through `requirements-gpu.txt` (transformers, sentencepiece). The Kaggle notebook needs Internet on, a GPU accelerator, and the existing `GITHUB_TOKEN` secret so it can clone and push the private repo.
 - Image generation happens once during the build, not when the app runs.
 
 ## Important Failure Modes
@@ -210,6 +244,7 @@ cross-lingual-simplification-luganda/
 - **A CSV is missing or a column is renamed** → the learner app shows the friendly "lessons are being prepared" screen; the review page shows a plain error naming the missing file or column. No traceback on screen.
 - **A save fails or the app closes mid-write** → the temporary-file swap means the old CSV stays intact; the review page shows a message and the status does not change.
 - **`progress.json` is missing or corrupt** → treated as no progress; the learner can Start fresh.
+- **A lesson has no machine draft yet** → the review page opens an empty Luganda box with "No machine draft for this lesson."; the learner never sees it until it is approved.
 - **No approved content yet** → the empty state, never a draft.
 
 ## What Was Simplified and Why
@@ -218,6 +253,7 @@ cross-lingual-simplification-luganda/
 - **Local JSON progress** instead of accounts — proves continuation and shared-device reset without auth, which the PoC does not need.
 - **A Finish lesson button** instead of scroll detection — Streamlit cannot reliably detect reaching the end; the button is honest and testable. Tradeoff: one tap where the PRD first imagined none.
 - **Generated still images with a CSS wave** instead of a true GIF — a hand-coded animation would look crude and add size for no product gain.
+- **Base NLLB by default** instead of waiting for the fine-tune — `--model finetuned` is one flag away when the model is ready, and Andy's review is the safety net either way.
 - **Drafts imported from Kaggle** instead of running NLLB in the app — keeps the app light and model-free.
 - **No quizzes** — deferred in the PRD; they would multiply the Luganda review work.
 
@@ -229,7 +265,11 @@ cross-lingual-simplification-luganda/
 - Progress on the device in `data/progress.json`, with Start fresh.
 - Finish lesson button for completion.
 - Generated images for the teacher and AI brain; logo converted from the attached file.
-- New `content/`, `prototype/assets/` and the two new test files.
+- New `content/`, `prototype/assets/` and the four test files.
+- Drafts come from base NLLB by default; `src/translate_course.py --model base|finetuned` picks the model, and the script fills only empty draft cells.
+- The translation script also drafts lesson titles and module names, never only the lesson text.
+- The review page copes with a missing machine draft: empty box and the note "No machine draft for this lesson."
+- The learner app is proven to show nothing when no lesson is approved.
 
 **Implementation details derived from those choices**
 - Atomic CSV writes; approved-only loader; glossary hints reused from `src/error_tagging.py`.
@@ -240,6 +280,7 @@ cross-lingual-simplification-luganda/
 
 **Open issues**
 - Language choice is remembered within a session only; a new session starts in Luganda. Can change later.
-- Module names need NLLB drafts too; if Kaggle has none, `module_lug_draft` is empty and you type the name yourself, then approve it.
+- Module names are drafted by `src/translate_course.py` too; before that Kaggle run, `module_lug_draft` is empty and you type the name yourself, then approve it.
+- Base is the default model. Switching to `--model finetuned` depends on the fine-tune results; the review step is unchanged either way.
 - Key-term matching is a string check and can miss Luganda word forms; it flags, it never blocks approval.
 - Exact interface wording for the review-list empty state ("all caught up") is still a placeholder.

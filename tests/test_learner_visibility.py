@@ -110,6 +110,44 @@ def test_empty_content_files_give_empty_views(tmp_path):
     assert learner_lessons(content_dir=tmp_path).empty
 
 
+def test_lessons_present_but_none_approved_gives_empty_views(tmp_path):
+    modules = [
+        _module(module_id="m1", module_order="1", module_en="One",
+                module_lug_approved="NAME_ONE", status="approved")
+    ]
+    lessons = [
+        _lesson(lesson_id="l1", module_id="m1", lesson_order="1", title_en="One",
+                text_en="English one", draft_lug="DRAFT_TEXT", status="draft"),
+        _lesson(lesson_id="l2", module_id="m1", lesson_order="2", title_en="Two",
+                text_en="English two", status="draft"),
+    ]
+    _write(tmp_path, modules, lessons)
+
+    assert learner_lessons(content_dir=tmp_path).empty
+    assert learner_modules(content_dir=tmp_path).empty
+
+
+def test_byte_order_mark_does_not_hide_the_first_column(tmp_path):
+    modules = [
+        _module(module_id="m1", module_order="1", module_en="One",
+                module_lug_approved="NAME_ONE", status="approved")
+    ]
+    lessons = [
+        _lesson(lesson_id="l1", module_id="m1", lesson_order="1", title_en="One",
+                title_lug_approved="TITLE_1", text_en="English one",
+                approved_lug="APPROVED_TEXT", status="approved")
+    ]
+    pd.DataFrame(modules, columns=MODULE_COLUMNS).to_csv(
+        tmp_path / "modules.csv", index=False, encoding="utf-8-sig"
+    )
+    pd.DataFrame(lessons, columns=LESSON_COLUMNS).to_csv(
+        tmp_path / "course.csv", index=False, encoding="utf-8-sig"
+    )
+
+    assert learner_lessons(content_dir=tmp_path)["lesson_id"].tolist() == ["l1"]
+    assert learner_modules(content_dir=tmp_path)["module_id"].tolist() == ["m1"]
+
+
 def test_missing_file_raises_content_error(tmp_path):
     with pytest.raises(ContentError):
         learner_lessons(content_dir=tmp_path)

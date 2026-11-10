@@ -42,7 +42,7 @@ class ContentError(RuntimeError):
 def _read(path: Path, columns: list[str]) -> pd.DataFrame:
     if not path.exists():
         raise ContentError(f"Missing content file: {path}")
-    df = pd.read_csv(path, dtype=str, keep_default_na=False)
+    df = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
     missing = [c for c in columns if c not in df.columns]
     if missing:
         raise ContentError(f"{path.name} is missing column(s): {', '.join(missing)}")
@@ -192,3 +192,30 @@ def approve_module(module_id: str, content_dir: Path = CONTENT_DIR) -> None:
         },
         content_dir,
     )
+
+
+def unpublish_lesson(lesson_id: str, content_dir: Path = CONTENT_DIR) -> None:
+    """Hide a lesson from learners immediately. The approved text is kept."""
+    _update_lesson(lesson_id, {"status": "draft"}, content_dir)
+
+
+def reset_lesson_to_draft(lesson_id: str, content_dir: Path = CONTENT_DIR) -> None:
+    """Clear Andy's working copy so the editor shows the NLLB draft again."""
+    _update_lesson(lesson_id, {"edited_lug": "", "title_lug_edited": ""}, content_dir)
+
+
+def reset_module_to_draft(module_id: str, content_dir: Path = CONTENT_DIR) -> None:
+    """Clear Andy's working copy of a module name."""
+    _update_module(module_id, {"module_lug_edited": ""}, content_dir)
+
+
+def lesson_status(row) -> str:
+    """Draft, Approved, or Approved, edited since (working copy differs)."""
+    if str(row["status"]).strip().lower() != "approved":
+        return "Draft"
+    text_changed = bool(row["edited_lug"].strip()) and row["edited_lug"] != row["approved_lug"]
+    title_changed = (
+        bool(row["title_lug_edited"].strip())
+        and row["title_lug_edited"] != row["title_lug_approved"]
+    )
+    return "Approved, edited since" if text_changed or title_changed else "Approved"

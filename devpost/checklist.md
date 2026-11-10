@@ -5,7 +5,7 @@ status: approved
 
 # Build Checklist
 
-Build mode: learn
+Build mode: fast
 
 ## Slices
 
@@ -29,35 +29,35 @@ Build mode: learn
   Learner check: Put one test lesson in `content/course.csv` (your English, your Luganda as the draft). Open the review page, fix a word, Save, Approve, then open the learner app and confirm the lesson now appears. Tell me if the side-by-side is easy to read.
   Commit: `Add review page and approval flow`
 
-- [ ] **3. The review page has its safety rails**
-  Becomes usable: Module names get the same edit-and-approve treatment, key terms are flagged when missing, Reset brings the NLLB draft back, Unpublish hides a lesson immediately, and re-editing an approved lesson shows `Approved, edited since` without changing what learners see.
+- [x] **3. The review page has its safety rails**
+  Becomes usable: Key terms are flagged when missing, Reset brings the NLLB draft back, Unpublish hides a lesson immediately, re-editing an approved lesson shows `Approved, edited since` without changing what learners see, and a lesson with no machine draft opens an empty box with a clear note.
   Why now: These behaviours protect the kernel once real lessons flow through it; they are cheaper to add while the review page is fresh.
   PRD ref: `prd.md > Features and Behavior > Review page` (key-term strip, Reset, edited since); `prd.md > States and Boundaries` (Approved lesson being re-edited, Unpublished lesson)
-  Spec ref: `spec.md > Components` (Review page), `spec.md > Data Model` (Visibility rules)
-  Build: Add `unpublish_lesson`, `reset_lesson_to_draft`, `reset_module_to_draft`. Add the key-term strip using `src/error_tagging.py`, the status tag `Approved, edited since`, and Unpublish and Reset buttons. Extend `tests/test_review_flow.py`.
-  Verify (mechanical): `python -m pytest -q tests/test_review_flow.py` passes for unpublish, reset, module approval and the edited-since flag; a python check confirms an unpublished lesson leaves the learner view.
+  Spec ref: `spec.md > Components` (Review page), `spec.md > Data Model` (Visibility rules), `spec.md > Important Failure Modes`
+  Build: Read the CSVs with `utf-8-sig` so the spreadsheet's byte-order mark does not hide the first column. Add `unpublish_lesson`, `reset_lesson_to_draft`, `reset_module_to_draft` and `lesson_status`. Add the key-term strip using `src/error_tagging.py`, the `Approved, edited since` tag, the Unpublish and Reset buttons, and the empty-draft note for lessons and module names. Add the zero-approved learner test and a BOM test.
+  Verify (mechanical): `python -m pytest -q` passes for unpublish, reset, edited-since, the zero-approved learner view and the BOM; a python check confirms an unpublished lesson leaves the learner view.
   Learner check: Open an approved lesson, change a word without approving, and confirm the learner app still shows the old text while the review list says `Approved, edited since`. Then try Unpublish and Reset.
   Commit: `Add review safety rails and key-term hints`
 
-- [ ] **4. The welcome and course screens look like Soma**
-  Becomes usable: The welcome screen shows SOMA, the logo, `yiga mululimi lwo`, the teacher illustration and `tugende tusome`; the course home shows `knowledge is power` with `Okumanya Manyi`, `emisomo`, the AI-brain image and the course button — in the book-like blue and brown styling.
-  Why now: The app already works; this slice gives the journey its identity before the later screens are styled on top of it.
-  PRD ref: `prd.md > Screens and Layout` (Welcome, Course home); `prd.md > Look and Feel`
-  Spec ref: `spec.md > Look and Feel`, `spec.md > Components` (Styling and assets)
-  Build: Add `prototype/ui.py` (palette, CSS, header and empty-state helpers). Convert the attached logo to `prototype/assets/logo.png`; generate `teacher.png` and `ai_brain.png`; add the gentle CSS wave. Build the welcome and course-home screens in `prototype/app.py` with your strings unchanged. New Luganda labels stay as `[LUG: ...]` placeholders.
-  Verify (mechanical): `python -m pytest -q` still passes; a python check opens the three images and reports their sizes, and confirms all files stay under 5 MB.
-  Learner check: Run the learner app and look at the welcome and course screens. Tell me what feels right or wrong about the colours, the pictures and the wording.
-  Commit: `Add Soma welcome and course home screens`
+- [ ] **4. NLLB fills the empty draft cells**
+  Becomes usable: One command on Kaggle fills the empty Luganda drafts — lesson text, lesson titles and module names — from the English, using base NLLB by default; on this laptop a fake translator proves the script never overwrites Andy's work.
+  Why now: The 18 English lessons exist and their draft cells are empty. Drafts are the material Andy reviews, and they must land without touching edited or approved fields.
+  PRD ref: `prd.md > The Core Journey` (Andy's path 1)
+  Spec ref: `spec.md > Components` (Draft translator), `spec.md > Where It Runs and How Someone Tries It`, `spec.md > External Services and Dependencies`
+  Build: Add `src/translate_course.py` with `--model base|finetuned` (default base), a `fill_empty_drafts(lessons, modules, translate)` function that touches only empty draft cells, and atomic writes through `src/course_store.py`. Add `tests/test_translation_script.py` with a fake translator; no torch or transformers import at module load.
+  Verify (mechanical): `python -m pytest -q tests/test_translation_script.py` passes; `python -m src.translate_course --help` shows the model option; a python check confirms no model is loaded locally.
+  Learner check: On Kaggle, paste the cell from the spec (`--model base`). Confirm the CSVs come back with drafts filled and that your edited/approved columns and statuses are unchanged.
+  Commit: `Add NLLB draft translator with fake-translator tests`
 
-- [ ] **5. You can choose a module and see your lessons and progress**
-  Becomes usable: The three built modules appear in order as buttons; choosing one shows its approved lessons with titles in the chosen language, what is done, and how far through the module the learner is.
-  Why now: The learner can now see the course's shape and where they are, before opening a lesson.
-  PRD ref: `prd.md > Features and Behavior > Learner app` (Modules, Lesson list); `prd.md > Screens and Layout` (Modules, Lesson list)
-  Spec ref: `spec.md > Components` (Learner app), `spec.md > Data Model` (`data/progress.json`)
-  Build: Add `src/progress.py` with `load` and the empty-by-default shape. Add the modules screen (approved modules only, in `module_order`) and the lesson list with done ticks and done/total. Add the one-button language switch for titles, Luganda default, and apply it to module and lesson titles.
-  Verify (mechanical): `python -m pytest -q` passes, including progress-load tests in `tests/test_progress.py`; a python check confirms a module without an approved name or without approved lessons is absent.
-  Learner check: Open the app, switch the module and lesson titles to English and back, and confirm the three modules and their lessons read correctly in both languages.
-  Commit: `Add modules, lesson list and language switch`
+- [ ] **5. The Soma screens, modules and lesson list**
+  Becomes usable: Welcome shows SOMA, the logo, `yiga mululimi lwo`, the teacher illustration and `tugende tusome`; the course home shows `knowledge is power` with `Okumanya Manyi`, `emisomo`, the AI-brain image and the course button; the three modules appear in order and each shows its approved lessons with titles in the chosen language and done/total progress.
+  Why now: With approved content possible and drafts on the way, the learner can now walk the front half of the journey in Soma's own look.
+  PRD ref: `prd.md > Screens and Layout` (Welcome, Course home, Modules, Lesson list); `prd.md > Look and Feel`; `prd.md > Features and Behavior > Learner app`
+  Spec ref: `spec.md > Look and Feel`, `spec.md > Components` (Learner app, Styling and assets), `spec.md > Data Model` (`data/progress.json`)
+  Build: Add `prototype/ui.py` (palette, CSS, header and empty-state helpers); convert the attached logo to `prototype/assets/logo.png`, generate `teacher.png` and `ai_brain.png`, add the gentle CSS wave. Build the welcome and course-home screens, the module buttons (approved only, in `module_order`), the lesson list with done ticks and done/total, and the one-button title switch (Luganda default). Add `src/progress.py` with `load`.
+  Verify (mechanical): `python -m pytest -q` passes; a python check opens the three images, reports sizes, and confirms every asset is under 5 MB; a hidden-module check still passes.
+  Learner check: Run the learner app. Look at the welcome and course screens and say what feels right or wrong about colours, pictures and wording; switch titles to English and back.
+  Commit: `Add Soma screens, modules and lesson list`
 
 - [ ] **6. A learner can read, finish and come back**
   Becomes usable: A lesson opens in Luganda, one button switches to English and back, Finish lesson marks it done and saves progress on the device, the learner returns to the lesson list, and Start fresh clears progress after a confirmation.
@@ -71,7 +71,7 @@ Build mode: learn
 
 ## Hands-on Checkpoints
 
-- [ ] Early usable behavior explored — after slice 3 (review and approve loop)
+- [ ] Early usable behavior explored — after slice 4 (review loop with real drafts)
 - [ ] Final kick-the-tires exploration and feedback completed
 
 ## Final Review
@@ -93,3 +93,6 @@ Activity mode: [not started]
 ## Revisions
 
 - Module-name approval moved from slice 3 to slice 2 — the learner app hides a module until its Luganda name is approved, so the approve-to-visible loop could not be seen end to end without it.
+- Fast mode and four remaining slices — Andy asked to keep the build short after the 18 English lessons landed; the welcome and course screens merged with the module list.
+- Content CSVs start with a byte-order mark from the spreadsheet — the store now reads `utf-8-sig`, otherwise the first column name would hide.
+- A translation slice added before the learner screens — the drafts must exist before Andy can review, and the script must never overwrite her working copies.

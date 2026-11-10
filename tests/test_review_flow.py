@@ -12,11 +12,15 @@ from src.course_store import (
     approve_module,
     learner_lessons,
     learner_modules,
+    lesson_status,
     load_lessons,
     load_modules,
+    reset_lesson_to_draft,
+    reset_module_to_draft,
     review_rows,
     save_lesson_edit,
     save_module_edit,
+    unpublish_lesson,
 )
 
 
@@ -147,3 +151,53 @@ def test_approving_a_module_without_a_working_name_is_refused(tmp_path):
 
     with pytest.raises(ContentError):
         approve_module("m1", content_dir=content)
+
+
+def test_unpublish_hides_the_lesson_but_keeps_the_approved_text(tmp_path):
+    content = _content(tmp_path)
+
+    unpublish_lesson("l2", content_dir=content)
+
+    row = load_lessons(content).set_index("lesson_id").loc["l2"]
+    assert row["status"] == "draft"
+    assert row["approved_lug"] == "APPROVED_TEXT_2"
+    assert "l2" not in learner_lessons(content_dir=content)["lesson_id"].tolist()
+
+
+def test_reset_lesson_clears_only_the_working_copy(tmp_path):
+    content = _content(tmp_path)
+    save_lesson_edit("l1", "WORKING_TEXT_1", "WORKING_TITLE_1", content_dir=content)
+
+    reset_lesson_to_draft("l1", content_dir=content)
+
+    row = load_lessons(content).set_index("lesson_id").loc["l1"]
+    assert row["edited_lug"] == ""
+    assert row["title_lug_edited"] == ""
+    assert row["draft_lug"] == "DRAFT_TEXT_1"
+    assert row["status"] == "draft"
+
+
+def test_reset_module_clears_the_working_name(tmp_path):
+    content = _content(tmp_path)
+    save_module_edit("m1", "MODULE_WORKING_NAME", content_dir=content)
+
+    reset_module_to_draft("m1", content_dir=content)
+
+    row = load_modules(content).set_index("module_id").loc["m1"]
+    assert row["module_lug_edited"] == ""
+    assert row["module_lug_approved"] == "NAME_ONE"
+
+
+def test_lesson_status_labels():
+    base = {
+        "status": "approved",
+        "edited_lug": "SAME TEXT",
+        "approved_lug": "SAME TEXT",
+        "title_lug_edited": "SAME TITLE",
+        "title_lug_approved": "SAME TITLE",
+    }
+
+    assert lesson_status(base) == "Approved"
+    assert lesson_status({**base, "status": "draft"}) == "Draft"
+    assert lesson_status({**base, "edited_lug": "CHANGED TEXT"}) == "Approved, edited since"
+    assert lesson_status({**base, "title_lug_edited": "CHANGED TITLE"}) == "Approved, edited since"
