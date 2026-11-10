@@ -16,7 +16,7 @@ Source: `scope.md > Who It's For`, `The Core Loop`, `The Unique Kernel`.
 3. They tap the course and see the three built modules, listed first to last.
 4. They choose a module and see its lessons: each lesson title, which lessons are done, and how far through the module they are.
 5. They open a lesson. It opens in Luganda. One button switches to English and the same button switches back; their position in the lesson is kept.
-6. When they reach the end of the lesson, it is marked done automatically and their progress is saved on that device.
+6. At the end of the lesson they tap **Finish lesson**; it is marked done and their progress is saved on that device.
 7. When they come back, they land on the lesson list with their progress shown, not inside the lesson.
 
 ### Andy's path (review)
@@ -74,7 +74,7 @@ A book, not a generic AI app: academia simplified, easy to understand, with an A
   - [ ] The learner never sees a draft or unapproved Luganda.
 
 - **Completion and resume** — progress lives on the device.
-  - [ ] Reaching the end of a lesson marks it done automatically.
+  - [ ] Tapping **Finish lesson** at the end marks the lesson done.
   - [ ] Returning later lands on the lesson list with progress shown, and lessons can be continued from there.
   - [ ] **Start fresh** clears progress on that device, after a confirmation.
 
@@ -130,7 +130,7 @@ A book, not a generic AI app: academia simplified, easy to understand, with an A
 
 ## What We're Building
 
-- The learner app: welcome, course home, modules, lesson list, lesson reading with language switch, automatic completion, device progress, Start fresh, approved-only rule.
+- The learner app: welcome, course home, modules, lesson list, lesson reading with language switch, Finish lesson completion, device progress, Start fresh, approved-only rule.
 - The review page: grouped list with status tags, English/Luganda comparison, key-term flags, working copy, Save edits, Reset to NLLB draft, Approve, Unpublish.
 - The approved-only rule, proven by a test.
 - The visual identity: book feel, tech blue and Africa brown, logo, teacher graphic, AI-brain visual, and Andy's supplied Luganda strings.

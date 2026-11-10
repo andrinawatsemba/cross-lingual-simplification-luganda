@@ -24,7 +24,7 @@ Andy's side:
 The learner's side:
 1. They open Soma and pick a module.
 2. They read the lesson one language at a time, starting in Luganda; one button switches to English and back.
-3. Reaching the end marks it done, and they come back for the next lesson.
+3. They tap Finish lesson at the end, and they come back for the next lesson.
 
 ## Inspiration & Identity
 The name is Soma. The first screen should feel like a book: academia simplified, easy to understand, with an African context. Calm and readable, not a generic AI app.

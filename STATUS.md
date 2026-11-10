@@ -9,6 +9,7 @@ Last updated: 2026-11-10. Andy: tick or edit the "Check" boxes yourself. They ar
 - Agent setup v2: AGENTS.md + Devpost skills in .agents/skills + seeded devpost/ docs.
 - 2-scope approved (2026-11-10): app named Soma; devpost/scope.md is `status: approved`.
 - 3-prd approved (2026-11-10): devpost/prd.md is `status: approved`; scope aligned to one-language-at-a-time.
+- 4-spec approved (2026-11-10): devpost/spec.md is `status: approved`; two CSVs (content/modules.csv, content/course.csv), approved-only loader, Finish lesson button.
 
 ## Pilot findings (Andy's own reading as a Luganda speaker)
 - NLLB alone: good Luganda, a few word mistakes ("cat" came out as a different word).
