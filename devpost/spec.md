@@ -113,7 +113,7 @@ PRD ref: `prd.md > Review page`.
 
 PRD ref: `prd.md > Look and Feel`.
 
-### Tests — `tests/test_learner_visibility.py`, `tests/test_review_flow.py`
+### Tests — `tests/test_learner_visibility.py`, `tests/test_review_flow.py`, `tests/test_progress.py`
 - Learner visibility: with a temporary pair of CSVs containing a draft lesson, an edited-but-approved lesson, and an approved lesson, the learner view returns only the approved lesson, and no draft or working-copy text appears anywhere.
 - Hidden module: a module without an approved name or without approved lessons never appears.
 - Review flow: save edits leaves approved untouched; approve copies working copy; unpublish hides the lesson; reset restores the NLLB draft.
@@ -194,7 +194,8 @@ cross-lingual-simplification-luganda/
 │   └── error_tagging.py       # existing glossary helpers (reused)
 ├── tests/
 │   ├── test_learner_visibility.py
-│   └── test_review_flow.py
+│   ├── test_review_flow.py
+│   └── test_progress.py
 └── devpost/                   # planning docs
 ```
 

@@ -1,45 +1,52 @@
-"""Prototype (report 3.8): pick an AI-basics topic, see the English text, the checked simple
-Luganda text, and its key terms. Reads saved results, so no GPU is needed.
+"""Slice 1 learner app: reads approved content only.
 
-  streamlit run prototype/app.py
+  python -m streamlit run prototype/app.py
 """
+import sys
 from pathlib import Path
 
-import pandas as pd
 import streamlit as st
 
-CONTENT = Path(__file__).resolve().parents[1] / "results" / "prototype_content.csv"
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
-st.set_page_config(page_title="AI basics in simple Luganda", layout="centered")
-st.title("AI basics in simple Luganda")
-st.caption("A research demo. It shows evaluated outputs only. It is not a general translation tool.")
+from src.course_store import ContentError, learner_lessons, learner_modules
 
-if not CONTENT.exists():
-    st.warning("No content yet. Run `python -m src.build_prototype_content` first.")
+st.set_page_config(page_title="Soma", layout="centered")
+st.title("Soma")
+
+try:
+    modules = learner_modules()
+except ContentError:
+    st.info("[LUG: lessons are being prepared]")
     st.stop()
 
-df = pd.read_csv(CONTENT, dtype=str, keep_default_na=False)
-dev = st.sidebar.checkbox("Developer mode: show rows not yet checked", value=False)
-if not dev:
-    df = df[df["checked"].str.lower() == "yes"]
-if df.empty:
-    st.info("No checked explanations yet. A Luganda speaker must mark rows `yes` in results/prototype_content.csv.")
+if modules.empty:
+    st.info("[LUG: lessons are being prepared]")
     st.stop()
 
-topic = st.selectbox("Choose a topic", df["topic"].tolist())
-row = df[df["topic"] == topic].iloc[0]
+labels = dict(zip(modules["module_id"], modules["module_lug_approved"]))
+chosen = st.session_state.get("module_id")
+if chosen not in labels:
+    chosen = None
+    st.session_state.pop("module_id", None)
 
-left, right = st.columns(2)
-with left:
-    st.subheader("English")
-    st.write(row["english"])
-with right:
-    st.subheader("Luganda")
-    st.write(row["luganda"])
-    if row["checked"].lower() != "yes":
-        st.caption("Not yet checked by a Luganda speaker.")
+if chosen is None:
+    for module_id, label in labels.items():
+        if st.button(label, key=f"module_{module_id}"):
+            st.session_state["module_id"] = module_id
+            st.rerun()
+    st.stop()
 
-if row["key_terms"]:
-    st.subheader("Key terms")
-    for term in row["key_terms"].split(" | "):
-        st.markdown(f"- {term}")
+lessons = learner_lessons(chosen)
+st.subheader(labels[chosen])
+if st.button("[LUG: back]"):
+    st.session_state.pop("module_id", None)
+    st.rerun()
+
+if lessons.empty:
+    st.info("[LUG: lessons are being prepared]")
+else:
+    for row in lessons.itertuples():
+        st.markdown(f"- {row.title_lug_approved}")
