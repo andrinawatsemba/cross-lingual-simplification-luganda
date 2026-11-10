@@ -3,30 +3,45 @@
 Last updated: 2026-11-10. Andy: tick or edit the "Check" boxes yourself. They are unconfirmed.
 
 ## Done
-- Repo on GitHub (private): scripts, config, Kaggle notebooks, tests (18 passing).
+- Repo on GitHub (private): scripts, config, Kaggle notebooks, tests (48 passing).
 - Kaggle works (GPU T4 x2, Internet on).
 - Pilot run twice on 10 pilot texts. Evidence kept in outputs/pilot_v1 and outputs/pilot.
 - Agent setup v2: AGENTS.md + Devpost skills in .agents/skills + seeded devpost/ docs.
 - 2-scope approved (2026-11-10): app named Soma; devpost/scope.md is `status: approved`.
 - 3-prd approved (2026-11-10): devpost/prd.md is `status: approved`; scope aligned to one-language-at-a-time.
 - 4-spec approved (2026-11-10): devpost/spec.md is `status: approved`; two CSVs (content/modules.csv, content/course.csv), approved-only loader, Finish lesson button.
+- 5-build in fast mode, all 6 slices committed on `agent/soma-build` (2026-11-10):
+  1. approved-only content store + hidden-draft test
+  2. review page, save working copy, approve
+  3. review safety rails (key terms, Reset, Unpublish, edited since, empty draft)
+  4. NLLB draft translator (`--model base|finetuned`, fake-translator tests)
+  5. Soma screens, modules, lesson list, assets
+  6. lesson reading, Finish lesson, resume, Start fresh
+- Content files are Andy's: content/modules.csv (3 modules) and content/course.csv (18 English lessons), all status=draft with empty Luganda cells.
 
 ## Pilot findings (Andy's own reading as a Luganda speaker)
 - NLLB alone: good Luganda, a few word mistakes ("cat" came out as a different word).
 - Qwen confuses Luganda with Swahili. Decision: NLLB only.
 
 ## Where we are in the workflow
-- [ ] 1-start (profile confirmed)
-- [ ] 2-scope approved
-- [ ] 3-prd approved
-- [ ] 4-spec approved
-- [ ] 5-build checklist approved, slices ticked in devpost/checklist.md
+- [x] 1-start (profile confirmed)
+- [x] 2-scope approved
+- [x] 3-prd approved
+- [x] 4-spec approved
+- [x] 5-build checklist approved, slices ticked in devpost/checklist.md
 - [ ] 6-ship (README, demo script, deploy)
+
+## Open for Andy (learner checks, not done yet)
+- [ ] Slice 5 look: colours, pictures, wording; title switch to English and back
+- [ ] Slice 6: open a lesson, switch language, Finish lesson, see the tick, reopen app, Start fresh
+- [ ] Kaggle: paste the draft cell from spec.md (`python -m src.translate_course --model base`), then review real drafts in prototype/review.py
+- [ ] Luganda UI placeholders still say [LUG: ...]: back, Finish lesson, Start fresh, confirmation note, Yes, Cancel, lessons are being prepared
 
 ## Parallel track (Andy, not the agent)
 - [ ] Pilot/test split applied and pushed
 - [ ] Kimera and SALT downloaded, licences read, saved as CSV with columns en,lug
-- [ ] content/course.csv: 8-10 English lessons written
+- [x] content/course.csv: 18 English lessons in 3 modules written and pushed (2026-11-10)
+- [ ] Generate Luganda drafts on Kaggle, then review them in the review page
 - [ ] Fine-tune NLLB on Kaggle, compare with base (FLORES + Andy reads pilot sentences)
 - [ ] Andy reviews and approves lessons
 

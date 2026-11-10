@@ -36,15 +36,24 @@ Progress files: devpost/learner-profile.md (seeded, gitignored), scope.md, prd.m
 - Do NOT install anything without asking Andy first, and say how big it is. Never install torch, transformers, peft, bitsandbytes, tensorflow, or any model. requirements.txt is the laptop list.
 - Do NOT download datasets, models or large files. Do not create files over 5 MB.
 - Do NOT start servers or long-running programs yourself. Tell Andy the command, she runs it.
-- The learner app reads status=approved rows only. This is the kernel; a test must prove it.
+- The learner app reads only rows that are approved AND have approved Luganda text. This is the kernel; a test must prove it.
 - No new folders or moves without asking. No deleting files; ask first.
 - Do not copy hackathon docs (React, FastAPI, Gemini, mascot) into this project. They belong to a different app.
 
-## Data format: content/course.csv (one row per lesson)
-columns: lesson_id, module, module_order, lesson_order, title_en, text_en, draft_lug, approved_lug, status, key_terms, reviewed_at
+## Data format: content/modules.csv and content/course.csv
+
+modules.csv, one row per module:
+module_id, module_order, module_en, module_lug_draft, module_lug_edited, module_lug_approved, status
+
+course.csv, one row per lesson:
+lesson_id, module_id, lesson_order, title_en, title_lug_draft, title_lug_edited, title_lug_approved, text_en, draft_lug, edited_lug, approved_lug, status, key_terms, reviewed_at
+
+- Both files start with a byte-order mark from the spreadsheet; always read them with `utf-8-sig`.
 - status is "draft" or "approved". Default "draft".
-- draft_lug is written by NLLB (Kaggle). approved_lug is written ONLY by Andy through the review page. Never merge the two columns.
+- The three Luganda stages stay separate. Cells ending in `_draft` are written by NLLB (Kaggle) and only into empty cells. Cells ending in `_edited` are Andy's working copy. Cells ending in `_approved` are written ONLY by Andy through the review page. Never merge the columns.
+- A module or lesson is visible to learners only when its row is approved AND its approved Luganda text is not empty.
 - key_terms: English terms from data/glossary/glossary.csv found in the lesson.
+- Device progress lives in data/progress.json (gitignored), shape {"completed": [...], "last_module": "M1"}.
 
 ## Decisions already made (do not reopen)
 - NLLB-200 distilled 600M only. Qwen is not used (it confused Luganda with Swahili).
@@ -69,6 +78,8 @@ columns: lesson_id, module, module_order, lesson_order, title_en, text_en, draft
 - App: `streamlit run prototype/app.py`
 
 ## Where things are
+- src/course_store.py (approved-only reader, review writes), src/progress.py (data/progress.json), src/translate_course.py (NLLB drafts, Kaggle only)
+- prototype/app.py (learner app), prototype/review.py (Andy's review page), prototype/ui.py (palette, CSS, assets in prototype/assets/)
 - src/models.py (NLLB wrapper), src/error_tagging.py (glossary hints: auto_hints), src/prepare_parallel.py, overlap_check.py, finetune_nllb.py, eval_translation.py
 - notebooks/02_finetune_and_phase2_kaggle.ipynb: fine-tuning on Kaggle
 - config/settings.yaml: all settings. README.md: folder map.
