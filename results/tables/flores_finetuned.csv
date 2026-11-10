@@ -1,0 +1,3 @@
+model,direction,BLEU,chrF++
+finetuned,en->lug,6.8,35.79
+finetuned,lug->en,18.35,40.47
