@@ -39,7 +39,7 @@ Build mode: fast
   Learner check: Open an approved lesson, change a word without approving, and confirm the learner app still shows the old text while the review list says `Approved, edited since`. Then try Unpublish and Reset.
   Commit: `Add review safety rails and key-term hints`
 
-- [ ] **4. NLLB fills the empty draft cells**
+- [x] **4. NLLB fills the empty draft cells**
   Becomes usable: One command on Kaggle fills the empty Luganda drafts — lesson text, lesson titles and module names — from the English, using base NLLB by default; on this laptop a fake translator proves the script never overwrites Andy's work.
   Why now: The 18 English lessons exist and their draft cells are empty. Drafts are the material Andy reviews, and they must land without touching edited or approved fields.
   PRD ref: `prd.md > The Core Journey` (Andy's path 1)

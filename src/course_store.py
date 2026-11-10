@@ -111,6 +111,14 @@ def _write(df: pd.DataFrame, path: Path, columns: list[str]) -> None:
     os.replace(tmp, path)
 
 
+def write_lessons(lessons: pd.DataFrame, content_dir: Path = CONTENT_DIR) -> None:
+    _write(lessons, Path(content_dir) / "course.csv", LESSON_COLUMNS)
+
+
+def write_modules(modules: pd.DataFrame, content_dir: Path = CONTENT_DIR) -> None:
+    _write(modules, Path(content_dir) / "modules.csv", MODULE_COLUMNS)
+
+
 def _update_lesson(lesson_id: str, updates: dict, content_dir: Path) -> None:
     path = Path(content_dir) / "course.csv"
     lessons = load_lessons(content_dir)
