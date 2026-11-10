@@ -49,7 +49,7 @@ Build mode: fast
   Learner check: On Kaggle, paste the cell from the spec (`--model base`). Confirm the CSVs come back with drafts filled and that your edited/approved columns and statuses are unchanged.
   Commit: `Add NLLB draft translator with fake-translator tests`
 
-- [ ] **5. The Soma screens, modules and lesson list**
+- [x] **5. The Soma screens, modules and lesson list**
   Becomes usable: Welcome shows SOMA, the logo, `yiga mululimi lwo`, the teacher illustration and `tugende tusome`; the course home shows `knowledge is power` with `Okumanya Manyi`, `emisomo`, the AI-brain image and the course button; the three modules appear in order and each shows its approved lessons with titles in the chosen language and done/total progress.
   Why now: With approved content possible and drafts on the way, the learner can now walk the front half of the journey in Soma's own look.
   PRD ref: `prd.md > Screens and Layout` (Welcome, Course home, Modules, Lesson list); `prd.md > Look and Feel`; `prd.md > Features and Behavior > Learner app`
@@ -96,3 +96,4 @@ Activity mode: [not started]
 - Fast mode and four remaining slices — Andy asked to keep the build short after the 18 English lessons landed; the welcome and course screens merged with the module list.
 - Content CSVs start with a byte-order mark from the spreadsheet — the store now reads `utf-8-sig`, otherwise the first column name would hide.
 - A translation slice added before the learner screens — the drafts must exist before Andy can review, and the script must never overwrite her working copies.
+- The two illustrations are drawn with Pillow instead of an image generator — the image service was unavailable; the simple flat teacher and AI-brain keep the agreed palette and can be replaced later without code changes.

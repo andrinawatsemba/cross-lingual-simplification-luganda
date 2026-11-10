@@ -27,6 +27,9 @@ ratings/completed/*
 # Personal learning context
 /devpost/learner-profile.md
 
+# Learner progress lives on the device
+data/progress.json
+
 # Secrets
 .env
 .env.*
