@@ -23,8 +23,8 @@ Andy's side:
 
 The learner's side:
 1. They open Soma and pick a module.
-2. They read the lesson in English and approved Luganda, side by side.
-3. They tick it done and come back for the next lesson.
+2. They read the lesson one language at a time, starting in Luganda; one button switches to English and back.
+3. Reaching the end marks it done, and they come back for the next lesson.
 
 ## Inspiration & Identity
 The name is Soma. The first screen should feel like a book: academia simplified, easy to understand, with an African context. Calm and readable, not a generic AI app.
@@ -33,7 +33,7 @@ The name is Soma. The first screen should feel like a book: academia simplified,
 Andy's UCU research asks whether simple Luganda explanations of AI basics can reach people with no computer experience. The pilot showed Qwen cannot write Luganda (it mixes it with Swahili) and NLLB can, with some word mistakes. So the human check is the product, not a nice extra.
 
 ## What "Working" Looks Like
-In about a minute: open Soma, pick a module, read an approved lesson in English and Luganda, tick it done. Then on the review page: see a draft, fix a word, approve it, and watch it appear in the learner app.
+In about a minute: open Soma, pick a module, read an approved lesson in Luganda (with a switch to English), finish it, and see it marked done. Then on the review page: see a draft, fix a word, approve it, and watch it appear in the learner app.
 
 The moment that proves it: a draft is not visible to the learner, Andy approves it, and it appears.
 
