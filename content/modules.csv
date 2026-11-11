@@ -1,4 +1,4 @@
 module_id,module_order,module_en,module_lug_draft,module_lug_edited,module_lug_approved,status
 M1,1,Discovering Artificial Intelligence,Okuzuula Obumanyirivu obw'Olukoola,Okuzuula Obukugu bw’amagezi obukolebwa kompyuta,Okuzuula Obukugu bw’amagezi obukolebwa kompyuta,approved
 M2,2,How Does AI Work?,AI Ekola Etya?,AI Ekola Etya?,AI Ekola Etya?,approved
-M3,3,Understanding Generative AI,Okutegeera AI ey'Obutonde,,,draft
+M3,3,Understanding Generative AI,Okutegeera AI ey'Obutonde,Okutegeera Generative AI,Okutegeera Generative AI,approved
