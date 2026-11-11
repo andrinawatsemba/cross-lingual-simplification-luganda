@@ -35,6 +35,10 @@ data/progress.json
 .env.*
 !.env.example
 
+# Generated learner-site files
+web/node_modules/
+web/dist/
+
 # Heavy things that must never land in the repo
 models/
 *.safetensors
