@@ -106,7 +106,7 @@ def section(text: str) -> None:
 
 def empty_state() -> None:
     st.markdown(
-        '<div class="soma-empty">[LUG: lessons are being prepared]</div>',
+        '<div class="soma-empty">Amasomo gategekebwa</div>',
         unsafe_allow_html=True,
     )
 

@@ -67,7 +67,7 @@ def initial_screen() -> str:
 def top_bar(back_screen: str | None = None) -> None:
     with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
         if back_screen is not None:
-            label = "[LUG: back]" if ui.language() == "lug" else "Back"
+            label = "Emabega" if ui.language() == "lug" else "Back"
             if st.button(label, key=f"back_{back_screen}"):
                 go_back(back_screen)
         ui.language_button()
@@ -88,7 +88,7 @@ def lesson_title(row) -> str:
 def start_fresh() -> None:
     lang = ui.language()
     if not st.session_state.get("confirm_fresh"):
-        label = "Start fresh" if lang == "eng" else "[LUG: Start fresh]"
+        label = "Start fresh" if lang == "eng" else "Tandika obuggya"
         if st.sidebar.button(label, key="fresh"):
             st.session_state["confirm_fresh"] = True
             st.rerun()
@@ -96,10 +96,10 @@ def start_fresh() -> None:
     note = (
         "This clears your progress on this device."
         if lang == "eng"
-        else "[LUG: This clears your progress on this device.]"
+        else "Kino kijja okusiimuula by’otuseeko ku kyuma kino."
     )
-    yes = "Yes, start fresh" if lang == "eng" else "[LUG: Yes, start fresh]"
-    no = "Cancel" if lang == "eng" else "[LUG: Cancel]"
+    yes = "Yes, start fresh" if lang == "eng" else "Yee, tandika buggya"
+    no = "Cancel" if lang == "eng" else "Sazaamu"
     st.sidebar.warning(note)
     if st.sidebar.button(yes, key="fresh_yes"):
         clear_progress()
@@ -205,7 +205,7 @@ def lesson_screen() -> None:
     text = lesson["approved_lug"] if ui.language() == "lug" else lesson["text_en"]
     st.markdown(f'<div class="soma-reading">{html.escape(text)}</div>', unsafe_allow_html=True)
 
-    finish = "Finish lesson" if ui.language() == "eng" else "[LUG: Finish lesson]"
+    finish = "Finish lesson" if ui.language() == "eng" else "Maliriza essomo"
     if st.button(finish, key="finish"):
         done = set(load_progress()["completed"]) | {lesson_id}
         save_progress(done, module_id)
