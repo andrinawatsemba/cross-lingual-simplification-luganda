@@ -21,7 +21,7 @@ Stage 0 (the Streamlit learner app, six slices) is complete; its checklist stays
   Learner check: Open `web/public/data/approved.json` and confirm it lists 3 modules and 18 lessons, every version says `approved`, and no draft text appears. Tell me if anything looks out of place.
   Commit: `Add approved-only export and safety tests`
 
-- [ ] **2. Approve and Unpublish update the site data**
+- [x] **2. Approve and Unpublish update the site data**
   Becomes usable: Clicking Approve or Unpublish on the review page rewrites the site data straight away and shows `Site data updated: N lessons live.` Save edits stays silent, a failed export keeps the approval and warns with the manual command, and `python -m src.export_approved` still works alone.
   Why now: This closes the publish loop before any screen exists, so the site always reads a file the review page can actually update; the failure path is tested while the code is small.
   PRD ref: `prd.md > The Core Journey` (Andy's path 3–7); `prd.md > Features and Behavior > Review page` (Approving and unpublishing)

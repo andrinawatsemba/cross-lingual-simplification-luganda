@@ -15,7 +15,6 @@ if str(ROOT) not in sys.path:
 from src.common import read_csv
 from src.course_store import (
     ContentError,
-    approve_lesson,
     approve_module,
     lesson_status,
     load_modules,
@@ -24,9 +23,9 @@ from src.course_store import (
     review_rows,
     save_lesson_edit,
     save_module_edit,
-    unpublish_lesson,
 )
 from src.error_tagging import auto_hints, load_glossary
+from src.review_actions import approve_and_export, site_message, unpublish_and_export
 
 st.set_page_config(page_title="Soma review", layout="wide")
 
@@ -63,8 +62,12 @@ except (FileNotFoundError, KeyError):
     glossary = []
 
 flash = st.session_state.pop("review_flash", None)
+flash_kind = st.session_state.pop("review_flash_kind", "success")
 if flash:
-    st.success(flash)
+    if flash_kind == "warning":
+        st.warning(flash)
+    else:
+        st.success(flash)
 
 if rows.empty:
     st.info("No lessons yet. Add rows to content/course.csv, then reload this page.")
@@ -175,8 +178,11 @@ if save_clicked or reset_clicked or approve_clicked or unpublish_clicked:
         st.session_state["review_flash"] = "Working copy cleared. The NLLB draft is back in the box."
         st.rerun()
     elif unpublish_clicked:
-        unpublish_lesson(open_id)
-        st.session_state["review_flash"] = "Unpublished. Learners can no longer see this lesson."
+        result = unpublish_and_export(open_id)
+        st.session_state["review_flash"] = (
+            site_message(result["lessons"]) if result["ok"] else result["error"]
+        )
+        st.session_state["review_flash_kind"] = "success" if result["ok"] else "warning"
         st.rerun()
     elif not title.strip() or not text.strip():
         st.warning("The Luganda title and text cannot be empty.")
@@ -186,6 +192,9 @@ if save_clicked or reset_clicked or approve_clicked or unpublish_clicked:
         st.rerun()
     else:
         save_lesson_edit(open_id, text, title)
-        approve_lesson(open_id)
-        st.session_state["review_flash"] = "Approved. This lesson is now visible to learners."
+        result = approve_and_export(open_id)
+        st.session_state["review_flash"] = (
+            site_message(result["lessons"]) if result["ok"] else result["error"]
+        )
+        st.session_state["review_flash_kind"] = "success" if result["ok"] else "warning"
         st.rerun()
