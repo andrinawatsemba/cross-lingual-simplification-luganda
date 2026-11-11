@@ -7,71 +7,63 @@ status: approved
 
 Build mode: fast
 
+Stage 0 (the Streamlit learner app, six slices) is complete; its checklist stays in git history.
+
 ## Slices
 
-- [x] **1. Approved lessons appear; drafts never do**
-  Becomes usable: `content/modules.csv` and `content/course.csv` exist with their headers, and a running learner page lists only approved lessons — or the friendly "lessons are being prepared" screen when nothing is approved.
-  Why now: The kernel is the product. Proving it on the first slice, with a test, means every later screen is built on a rule that already holds.
-  PRD ref: `prd.md > Features and Behavior > Learner app` (Lesson list); `prd.md > States and Boundaries` (Nothing approved yet, Drafts)
-  Spec ref: `spec.md > Components` (Shared content store), `spec.md > Data Model` (Visibility rules), `spec.md > File Structure`
-  Build: Create the two content CSVs with headers only. Add `src/course_store.py` with `load_modules`, `load_lessons`, `learner_modules`, `learner_lessons`, approved-only field selection, and a clear error for missing files or columns. Replace the pilot `prototype/app.py` with the minimal learner page (module buttons, approved lesson titles, empty state). Add `tests/test_learner_visibility.py` using temporary CSVs: a draft, a working copy that is not approved, and an approved lesson.
-  Verify (mechanical): `python -m pytest -q tests/test_learner_visibility.py` passes; a small python check confirms the learner loader returns no draft or working-copy text.
-  Learner check: Open the learner app and confirm it shows the "lessons are being prepared" message, not a draft or an error.
-  Commit: `Add approved-only content store and hidden-draft test`
+- [x] **1. The export proves the kernel**
+  Becomes usable: `python -m src.export_approved` writes `web/public/data/approved.json` with approved versions only, and a test proves no draft, working copy, status or review date can reach it — including when nothing is approved.
+  Why now: This is the kernel's enforcement point and every screen reads that file. Andy asked for this slice before any screens, and the test is the evidence the rule holds.
+  PRD ref: `prd.md > Product Decisions` (Stage 1 platform decisions); `prd.md > What We're Building`
+  Spec ref: `spec.md > Components` (Export, Shared content store); `spec.md > Data Model` (`approved.json`, Visibility rules); `spec.md > File Structure`
+  Build: Add `src/export_approved.py` with `export_approved(output_path=..., content_dir=...)`: read both CSVs through `src/course_store.py`, keep approved modules and lessons with approved Luganda, write English and Luganda versions each marked `stage: "approved"`, split `key_terms` on `;`, fall back to the English title when the approved Luganda title is empty, refuse any value containing `[LUG:`, write atomically, and return the live lesson count. Add a CLI that prints the count. Add `tests/test_export_approved.py` for approved-only fields, zero approved, the multilingual shape, the placeholder guard, the old file surviving a failed export, the default path, and the committed `web/public/data/approved.json` (read-only key allow-list, every stage approved, and equal to a fresh export from `content/`). Generate and commit `web/public/data/approved.json` from Andy's approved content.
+  Verify (mechanical): `python -m pytest -q` passes; `python -m src.export_approved` reports 18 lessons live; a small python check prints the top-level keys and the module and lesson counts, and searches the file for `status`, `reviewed_at`, `draft_lug` and `edited_lug`.
+  Learner check: Open `web/public/data/approved.json` and confirm it lists 3 modules and 18 lessons, every version says `approved`, and no draft text appears. Tell me if anything looks out of place.
+  Commit: `Add approved-only export and safety tests`
 
-- [x] **2. You can review a draft, save your text, and approve it**
-  Becomes usable: The review page lists lessons grouped by module with status tags, opens one with English left and Luganda right, saves your working copy, and approves it — after which the lesson appears in the learner app.
-  Why now: This is the other half of the kernel and the moment that proves the product: a draft that was invisible becomes visible only after your Approve.
-  PRD ref: `prd.md > The Core Journey` (Andy's path 2–5); `prd.md > Features and Behavior > Review page`
-  Spec ref: `spec.md > Components` (Review page), `spec.md > Data Model` (working copy and approved fields)
-  Build: Add the write side of `src/course_store.py` — `review_rows`, `save_lesson_edit`, `approve_lesson`, `save_module_edit`, `approve_module` — with atomic CSV writes and `reviewed_at`, plus the module-name editor above each group. Add `prototype/review.py` with the grouped list (drafts first), the comparison view, a text box that opens on the working copy or the draft, Save edits and Approve. Add `tests/test_review_flow.py` proving save leaves the approved field untouched and approve copies the working copy.
-  Verify (mechanical): `python -m pytest -q tests/test_review_flow.py` passes; a python check on a temporary CSV shows the learner view gaining the lesson only after `approve_lesson`.
-  Learner check: Put one test lesson in `content/course.csv` (your English, your Luganda as the draft). Open the review page, fix a word, Save, Approve, then open the learner app and confirm the lesson now appears. Tell me if the side-by-side is easy to read.
-  Commit: `Add review page and approval flow`
+- [ ] **2. Approve and Unpublish update the site data**
+  Becomes usable: Clicking Approve or Unpublish on the review page rewrites the site data straight away and shows `Site data updated: N lessons live.` Save edits stays silent, a failed export keeps the approval and warns with the manual command, and `python -m src.export_approved` still works alone.
+  Why now: This closes the publish loop before any screen exists, so the site always reads a file the review page can actually update; the failure path is tested while the code is small.
+  PRD ref: `prd.md > The Core Journey` (Andy's path 3–7); `prd.md > Features and Behavior > Review page` (Approving and unpublishing)
+  Spec ref: `spec.md > Components` (Publish actions, Review page); `spec.md > Important Failure Modes`
+  Build: Add `src/review_actions.py` with `approve_and_export(lesson_id)` and `unpublish_and_export(lesson_id)` returning `{ok, lessons, error}`; call `src/course_store.py` then `src/export_approved.py`. Wire both buttons in `prototype/review.py` to the actions, show the live-count message on success and the warning plus `python -m src.export_approved` on failure, and leave Save edits on the existing path with no export. Add `tests/test_review_actions.py` for approve, unpublish, save-edits silence, and export failure keeping the decision.
+  Verify (mechanical): `python -m pytest -q` passes; a python check on temporary CSVs shows the live count falling after unpublish and rising after approve; the manual export still writes the same file.
+  Learner check: On the review page, click Approve on a lesson whose working copy already matches the approved text and confirm the live-count message. Click Save edits on another lesson and confirm no site message appears.
+  Commit: `Publish to the site data on approve and unpublish`
 
-- [x] **3. The review page has its safety rails**
-  Becomes usable: Key terms are flagged when missing, Reset brings the NLLB draft back, Unpublish hides a lesson immediately, re-editing an approved lesson shows `Approved, edited since` without changing what learners see, and a lesson with no machine draft opens an empty box with a clear note.
-  Why now: These behaviours protect the kernel once real lessons flow through it; they are cheaper to add while the review page is fresh.
-  PRD ref: `prd.md > Features and Behavior > Review page` (key-term strip, Reset, edited since); `prd.md > States and Boundaries` (Approved lesson being re-edited, Unpublished lesson)
-  Spec ref: `spec.md > Components` (Review page), `spec.md > Data Model` (Visibility rules), `spec.md > Important Failure Modes`
-  Build: Read the CSVs with `utf-8-sig` so the spreadsheet's byte-order mark does not hide the first column. Add `unpublish_lesson`, `reset_lesson_to_draft`, `reset_module_to_draft` and `lesson_status`. Add the key-term strip using `src/error_tagging.py`, the `Approved, edited since` tag, the Unpublish and Reset buttons, and the empty-draft note for lessons and module names. Add the zero-approved learner test and a BOM test.
-  Verify (mechanical): `python -m pytest -q` passes for unpublish, reset, edited-since, the zero-approved learner view and the BOM; a python check confirms an unpublished lesson leaves the learner view.
-  Learner check: Open an approved lesson, change a word without approving, and confirm the learner app still shows the old text while the review list says `Approved, edited since`. Then try Unpublish and Reset.
-  Commit: `Add review safety rails and key-term hints`
+- [ ] **3. The site opens in Soma's look**
+  Becomes usable: `npm run dev` shows the welcome screen (SOMA, logo, `yiga mululimi lwo`, teacher graphic, `tugende tusome`), the course home (`knowledge is power`, `Okumanya Manyi`, `emisomo`, AI-brain visual, the course button) and the three modules in order, all read from the real `approved.json` through `contentApi`. The empty state shows `Amasomo gategekebwa`.
+  Why now: This is the first visible end-to-end slice and the earliest point where Andy's look-and-feel feedback can shape the rest of the site.
+  PRD ref: `prd.md > Screens and Layout` (Welcome, Course home, Modules); `prd.md > Look and Feel`; `prd.md > Features and Behavior > Learner app` (Empty states)
+  Spec ref: `spec.md > Stack`; `spec.md > Where It Runs and How Someone Tries It`; `spec.md > Look and Feel`; `spec.md > Components` (Content API, Router, Learner app, Styling and assets)
+  Build: Report the exact `npm install` download size and wait for Andy's OK, then scaffold React + Vite in `web/` with only `react`, `react-dom`, `vite` and `@vitejs/plugin-react`; add `web/src/copy.js` with the existing labels; compress the logo, teacher and AI-brain images to WebP under the agreed size; add `contentApi.js` (fetch once, validate, empty course on a bad file), a minimal router for `#/`, `#/course` and `#/modules`, the mobile-first `styles.css`, and the welcome, course-home, modules and empty-state screens; gitignore `web/node_modules/` and `web/dist/`.
+  Verify (mechanical): `npm run build` completes with no errors; `npm test` passes whatever router or content tests exist; a small Node check loads the real export through `contentApi` and reports 3 modules and 18 lessons.
+  Learner check: Run `npm run dev`, open the site, and look at the welcome and course-home screens. Say what feels right or wrong about colours, pictures and wording.
+  Commit: `Add Soma site shell, welcome and course home`
 
-- [x] **4. NLLB fills the empty draft cells**
-  Becomes usable: One command on Kaggle fills the empty Luganda drafts — lesson text, lesson titles and module names — from the English, using base NLLB by default; on this laptop a fake translator proves the script never overwrites Andy's work.
-  Why now: The 18 English lessons exist and their draft cells are empty. Drafts are the material Andy reviews, and they must land without touching edited or approved fields.
-  PRD ref: `prd.md > The Core Journey` (Andy's path 1)
-  Spec ref: `spec.md > Components` (Draft translator), `spec.md > Where It Runs and How Someone Tries It`, `spec.md > External Services and Dependencies`
-  Build: Add `src/translate_course.py` with `--model base|finetuned` (default base), a `fill_empty_drafts(lessons, modules, translate)` function that touches only empty draft cells, and atomic writes through `src/course_store.py`. Add `tests/test_translation_script.py` with a fake translator; no torch or transformers import at module load.
-  Verify (mechanical): `python -m pytest -q tests/test_translation_script.py` passes; `python -m src.translate_course --help` shows the model option; a python check confirms no model is loaded locally.
-  Learner check: On Kaggle, paste the cell from the spec (`--model base`). Confirm the CSVs come back with drafts filled and that your edited/approved columns and statuses are unchanged.
-  Commit: `Add NLLB draft translator with fake-translator tests`
+- [ ] **4. A learner can read, finish and come back**
+  Becomes usable: A module opens its lesson list with titles in the chosen language and done/total progress; a lesson opens in Luganda, one button switches to English and back and keeps the reading position; `Maliriza essomo` marks it done, returns to the lesson list, and reopening the site lands on that list with ticks. Start fresh clears progress after a confirmation.
+  Why now: This closes the core journey on the real site; the earlier slices proved the data and the look, so this is the behavior a learner actually uses.
+  PRD ref: `prd.md > The Core Journey` (learner's path 3–7); `prd.md > Features and Behavior > Learner app` (Lesson list, Lesson reading, Completion and resume)
+  Spec ref: `spec.md > Components` (Content API, Learner app); `spec.md > Data Model` (Browser storage, Visibility rules); `spec.md > Important Failure Modes`
+  Build: Add the lesson list, lesson screen with the single language switch and `Maliriza essomo`, `soma.language` and `soma.progress` read/write through `contentApi`, resume to the last module's lesson list, Start fresh behind a confirmation, and the empty states. Keep screens presentational; no screen reads JSON or `localStorage` itself.
+  Verify (mechanical): `npm test` passes for the progress and language helpers; `npm run build` completes; a Node check finishes a lesson, reloads progress and clears it.
+  Learner check: Open a module, read a lesson in Luganda, switch to English and back, tap `Maliriza essomo`, see the tick, close and reopen the site, then try Start fresh.
+  Commit: `Add lesson reading, progress and Start fresh`
 
-- [x] **5. The Soma screens, modules and lesson list**
-  Becomes usable: Welcome shows SOMA, the logo, `yiga mululimi lwo`, the teacher illustration and `tugende tusome`; the course home shows `knowledge is power` with `Okumanya Manyi`, `emisomo`, the AI-brain image and the course button; the three modules appear in order and each shows its approved lessons with titles in the chosen language and done/total progress.
-  Why now: With approved content possible and drafts on the way, the learner can now walk the front half of the journey in Soma's own look.
-  PRD ref: `prd.md > Screens and Layout` (Welcome, Course home, Modules, Lesson list); `prd.md > Look and Feel`; `prd.md > Features and Behavior > Learner app`
-  Spec ref: `spec.md > Look and Feel`, `spec.md > Components` (Learner app, Styling and assets), `spec.md > Data Model` (`data/progress.json`)
-  Build: Add `prototype/ui.py` (palette, CSS, header and empty-state helpers); convert the attached logo to `prototype/assets/logo.png`, generate `teacher.png` and `ai_brain.png`, add the gentle CSS wave. Build the welcome and course-home screens, the module buttons (approved only, in `module_order`), the lesson list with done ticks and done/total, and the one-button title switch (Luganda default). Add `src/progress.py` with `load`.
-  Verify (mechanical): `python -m pytest -q` passes; a python check opens the three images, reports sizes, and confirms every asset is under 5 MB; a hidden-module check still passes.
-  Learner check: Run the learner app. Look at the welcome and course screens and say what feels right or wrong about colours, pictures and wording; switch titles to English and back.
-  Commit: `Add Soma screens, modules and lesson list`
-
-- [x] **6. A learner can read, finish and come back**
-  Becomes usable: A lesson opens in Luganda, one button switches to English and back, Finish lesson marks it done and saves progress on the device, the learner returns to the lesson list, and Start fresh clears progress after a confirmation.
-  Why now: This closes the core journey; every earlier slice is now reachable through the screens a learner actually uses.
-  PRD ref: `prd.md > The Core Journey` (learner's path 5–7); `prd.md > Features and Behavior > Learner app` (Lesson reading, Completion and resume)
-  Spec ref: `spec.md > Components` (Learner app, Progress store), `spec.md > Important Failure Modes`
-  Build: Add the lesson screen with the Luganda/English switch and Finish lesson at the end. Add `save` and `clear` to `src/progress.py`, the done tick on return, resume to the lesson list, and Start fresh in the sidebar behind a confirmation. Treat a missing or corrupt `progress.json` as empty. Extend the progress tests.
-  Verify (mechanical): `python -m pytest -q` passes; a python check finishes a lesson, reloads progress, and clears it.
-  Learner check: Open a lesson, switch languages, tap Finish lesson, go back and see it ticked; close and reopen the app to see progress kept; then use Start fresh and confirm it resets.
-  Commit: `Add lesson reading, Finish lesson and Start fresh`
+- [ ] **5. Every screen has a link and Back stays inside**
+  Becomes usable: Every screen has its hash link (`#/`, `#/course`, `#/modules`, `#/module/<id>`, `#/lesson/<id>`); a direct link opens the right screen, Back returns to the previous in-app screen, and a missing or unapproved link shows the friendly not-available screen with `[LUG: This lesson is not available.]` and an `Emabega` button — never a draft.
+  Why now: Links are cross-cutting and need the screens to exist; the not-available screen carries the last Luganda placeholder, so it lands after the visible journey works.
+  PRD ref: `prd.md > Features and Behavior > Learner app` (Links and Back); `prd.md > States and Boundaries`; `prd.md > Look and Feel` (Interface copy)
+  Spec ref: `spec.md > Components` (Router, Placeholder text — never content); `spec.md > Important Failure Modes`; `spec.md > Decisions and Open Issues`
+  Build: Finish `web/src/router.js` (`parseHash`, `routeHash`, `resolveRoute`, history entry, parent seeding for deep links), add the not-available screen, put the placeholder in the one `NOT_AVAILABLE_LUG` constant with `notAvailableMessage(lang)` and the `Emabega` back label in `copy.js`, add `web/src/router.test.js` and `web/src/copy.test.js`, and add the placeholder guard to the export test if any value can still carry it.
+  Verify (mechanical): `npm test` passes for every route shape, case-insensitive ids, invalid and unapproved links, deep-link Back, and the placeholder appearing nowhere except `copy.js`; `npm run build` completes; a small source scan finds `[LUG:` only in `copy.js`.
+  Learner check: Open `#/lesson/M1L2` directly, switch language and use Back; then open `#/lesson/NOPE` and confirm the not-available screen, the bracketed placeholder and the `Emabega` button.
+  Commit: `Add hash links, deep links and the not-available screen`
 
 ## Hands-on Checkpoints
 
-- [ ] Early usable behavior explored — after slice 4 (review loop with real drafts)
+- [ ] Early usable behavior explored — after slice 3, the first real site (welcome, course home, modules)
 - [ ] Final kick-the-tires exploration and feedback completed
 
 ## Final Review
@@ -91,9 +83,3 @@ Reflection: [not started]
 Activity mode: [not started]
 
 ## Revisions
-
-- Module-name approval moved from slice 3 to slice 2 — the learner app hides a module until its Luganda name is approved, so the approve-to-visible loop could not be seen end to end without it.
-- Fast mode and four remaining slices — Andy asked to keep the build short after the 18 English lessons landed; the welcome and course screens merged with the module list.
-- Content CSVs start with a byte-order mark from the spreadsheet — the store now reads `utf-8-sig`, otherwise the first column name would hide.
-- A translation slice added before the learner screens — the drafts must exist before Andy can review, and the script must never overwrite her working copies.
-- The two illustrations are drawn with Pillow instead of an image generator — the image service was unavailable; the simple flat teacher and AI-brain keep the agreed palette and can be replaced later without code changes.
