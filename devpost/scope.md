@@ -7,6 +7,8 @@ status: approved
 
 A small bilingual course on AI basics: simple English lessons, Luganda versions drafted by fine-tuned NLLB, and a Luganda speaker who approves every lesson before a learner can see it.
 
+> **Reopened 2026-11-11 — Stage 1 learner app moves to React.** The learner app becomes a mobile-first React web app (Vite, plain CSS, minimal dependencies) in `web/`, reading a static `approved.json` exported from the content. The Streamlit learner app stays unchanged until Andy says so; Streamlit remains only for the review page. No backend, database or accounts in Stage 1; progress and language choice live in the browser.
+
 ## The Unique Kernel
 Trust in the Luganda. A machine draft is never shown to a learner. Only text a Luganda speaker approved appears in the learner app. The review page shows the draft next to the English and flags missing key terms, so a wrong word gets caught before anyone learns it.
 
@@ -39,15 +41,30 @@ The moment that proves it: a draft is not visible to the learner, Andy approves 
 
 ## The POC Boundary
 - 8 to 10 lessons in 3 modules
-- A review page and a learner app, both Streamlit
-- The learner app shows only rows with status=approved, and a test proves it
+- A review page in Streamlit and a learner web app in React + Vite (`web/`)
+- The learner app shows only approved versions from `approved.json`, and a test proves the export contains nothing else
 - One reviewer for now: Andy
 - Base NLLB drafts are fine if fine-tuning is not ready; fine-tuned NLLB is a swap of one setting
+
+Stage 1 boundary:
+- Learner site is static: the only data source is `approved.json`; no backend, database or accounts
+- The export contains approved fields only — never a draft, working copy or status column — and the zero-approved case stays valid
+- `web/public/data/approved.json` is committed to the private repo; it contains approved text only, and a test checks that exact file
+- All content access goes through one module (`contentApi`), so a FastAPI + PostgreSQL backend can replace it later without touching the screens
+- A lesson is modelled as versions per language, each with a stage (draft, edited, approved); the current Luganda columns keep working
+- Progress and language choice live in the browser (`localStorage`)
+- Every screen has a hash link (`#/`, `#/course`, `#/modules`, `#/module/<id>`, `#/lesson/<id>`), so static hosting needs no server setup; the phone Back button returns to the previous screen, and a link to a missing or unapproved lesson shows a friendly not-available screen with an `Emabega` back button, never a draft. Its one Luganda sentence is still a visibly bracketed placeholder until Andy writes it, and the export refuses placeholders.
+- Approve and Unpublish on the review page update `approved.json` automatically and say how many lessons are live; Save edits never exports, and a manual export command remains as a fallback
+- The Streamlit learner app stays unchanged until Andy says so
+- Deploy only the built web app; the repo stays private
 
 ## Later
 - A second Luganda reviewer, who is available but not in the proof of concept
 - Approved pairs saved as training data for the next fine-tune
-- Audio, more modules, other Ugandan languages, deployment for real learners
+- Accounts and progress across devices
+- Personalized learning paths, quizzes and dashboards
+- More languages, and voice/audio in Luganda
+- Deployment for real learners, beyond the demo
 
 ## Explicitly Cut
 - Qwen or any other LLM writing Luganda. Pilot evidence: it confuses Luganda with Swahili.

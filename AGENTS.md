@@ -22,7 +22,7 @@ Progress files: devpost/learner-profile.md (seeded, gitignored), scope.md, prd.m
 ## Overrides: where THIS project differs from the skills (these win over the skills)
 1. Folder check (1-start): SKIP it. This repo is the project. devpost/learner-profile.md and devpost/scope.md already exist as seeds: read them, confirm with Andy in a few questions, do not redo the whole interview.
 2. Seeds are not approved. scope.md is `status: draft`. 2-scope must read it back, ask only the open questions, then Andy approves.
-3. Stack (4-spec): Python only. Streamlit for the review page and the learner app, pandas/CSV for data. NO Node, NO React, NO npm, NO database server, NO Docker. Do not propose them. Hosting: Streamlit Community Cloud or Hugging Face Spaces.
+3. Stack (4-spec): Python only outside `web/`. Streamlit for the review page, pandas/CSV for data. Exception: the Stage 1 learner app is a React + Vite site in `web/` with plain CSS and minimal dependencies; Node and npm are allowed only inside `web/`, and only after Andy approves the install size. `prototype/app.py` stays unchanged until Andy says so. NO database server, NO Docker. Do not propose them. Hosting: deploy only the built `web/` site; the repo stays private.
 4. Models: NLLB only, and it runs on Kaggle, never here. The app must run with NO model loaded (it only reads CSV files).
 5. Building (5-build): commit on branch agent/<task>, one commit per slice, as the skill says. Do NOT push. Show `git diff --stat` before each commit. Learn mode by default.
 6. Verification (5-build): allowed commands are `python -m pytest -q`, `python -m src.validate_data`, `streamlit run prototype/app.py` (Andy runs the app herself), and small python checks on CSV files. Nothing else heavy.
@@ -76,6 +76,7 @@ lesson_id, module_id, lesson_order, title_en, title_lug_draft, title_lug_edited,
 ## Commands (Windows, virtual environment active)
 - Tests: `python -m pytest -q`    Data check: `python -m src.validate_data`
 - App: `streamlit run prototype/app.py`
+- Web app (inside `web/`, after the approved `npm install`): `npm run dev` starts the local site; `npm run build` writes the deployable `web/dist/`
 
 ## Where things are
 - src/course_store.py (approved-only reader, review writes), src/progress.py (data/progress.json), src/translate_course.py (NLLB drafts, Kaggle only)
