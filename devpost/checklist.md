@@ -31,7 +31,7 @@ Stage 0 (the Streamlit learner app, six slices) is complete; its checklist stays
   Learner check: On the review page, click Approve on a lesson whose working copy already matches the approved text and confirm the live-count message. Click Save edits on another lesson and confirm no site message appears.
   Commit: `Publish to the site data on approve and unpublish`
 
-- [ ] **3. The site opens in Soma's look**
+- [x] **3. The site opens in Soma's look**
   Becomes usable: `npm run dev` shows the welcome screen (SOMA, logo, `yiga mululimi lwo`, teacher graphic, `tugende tusome`), the course home (`knowledge is power`, `Okumanya Manyi`, `emisomo`, AI-brain visual, the course button) and the three modules in order, all read from the real `approved.json` through `contentApi`. The empty state shows `Amasomo gategekebwa`.
   Why now: This is the first visible end-to-end slice and the earliest point where Andy's look-and-feel feedback can shape the rest of the site.
   PRD ref: `prd.md > Screens and Layout` (Welcome, Course home, Modules); `prd.md > Look and Feel`; `prd.md > Features and Behavior > Learner app` (Empty states)
@@ -46,7 +46,7 @@ Stage 0 (the Streamlit learner app, six slices) is complete; its checklist stays
   Why now: This closes the core journey on the real site; the earlier slices proved the data and the look, so this is the behavior a learner actually uses.
   PRD ref: `prd.md > The Core Journey` (learner's path 3–7); `prd.md > Features and Behavior > Learner app` (Lesson list, Lesson reading, Completion and resume)
   Spec ref: `spec.md > Components` (Content API, Learner app); `spec.md > Data Model` (Browser storage, Visibility rules); `spec.md > Important Failure Modes`
-  Build: Add the lesson list, lesson screen with the single language switch and `Maliriza essomo`, `soma.language` and `soma.progress` read/write through `contentApi`, resume to the last module's lesson list, Start fresh behind a confirmation, and the empty states. Keep screens presentational; no screen reads JSON or `localStorage` itself.
+  Build: Add done ticks and done/total progress to the existing lesson list, the lesson screen with the single language switch and `Maliriza essomo`, `soma.language` and `soma.progress` read/write through `contentApi`, resume to the last module's lesson list, Start fresh behind a confirmation, and the empty states. Keep screens presentational; no screen reads JSON or `localStorage` itself.
   Verify (mechanical): `npm test` passes for the progress and language helpers; `npm run build` completes; a Node check finishes a lesson, reloads progress and clears it.
   Learner check: Open a module, read a lesson in Luganda, switch to English and back, tap `Maliriza essomo`, see the tick, close and reopen the site, then try Start fresh.
   Commit: `Add lesson reading, progress and Start fresh`
@@ -83,3 +83,5 @@ Reflection: [not started]
 Activity mode: [not started]
 
 ## Revisions
+
+- The module screen shows its lesson titles read-only in slice 3, so a module button leads somewhere; slice 4 adds the done tick, progress and the tappable lesson.
