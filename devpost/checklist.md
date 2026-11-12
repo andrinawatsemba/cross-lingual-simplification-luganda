@@ -85,3 +85,5 @@ Activity mode: [not started]
 ## Revisions
 
 - The module screen shows its lesson titles read-only in slice 3, so a module button leads somewhere; slice 4 adds the done tick, progress and the tappable lesson.
+- Visual polish landed between slices 3 and 4 (2026-11-12): the supplied artwork replaces the slice-3 teacher and AI-brain pictures, cards show lesson counts, reading time and a thin progress bar, course home shows a Continue card when progress exists, and the grain overlay and celebration CSS are in place. The celebration is wired to `Maliriza essomo` in slice 4, not before. Look and Feel follows `devpost/visual-style.md`.
+- The old `web/src/assets/logo.webp`, `teacher.webp` and `ai_brain.webp` are unused since the visual polish. Ask Andy before removing them.

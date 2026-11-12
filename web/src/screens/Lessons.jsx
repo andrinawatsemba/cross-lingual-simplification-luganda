@@ -5,7 +5,7 @@ export default function Lessons({ copy, lang, module, onBack, onSwitchLanguage }
   return (
     <>
       <TopBar copy={copy} onBack={onBack} onSwitchLanguage={onSwitchLanguage} />
-      <main className="screen">
+      <main className="screen screen--reading">
         {module === null ? (
           <EmptyState copy={copy} />
         ) : (
@@ -14,7 +14,7 @@ export default function Lessons({ copy, lang, module, onBack, onSwitchLanguage }
             <ul className="card-list">
               {module.lessons.map((lesson) => (
                 <li key={lesson.id} className="card lesson-preview">
-                  {lesson.versions[lang].title}
+                  <span className="lesson-title">{lesson.versions[lang].title}</span>
                 </li>
               ))}
             </ul>

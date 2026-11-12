@@ -34,6 +34,24 @@ export const copy = {
   },
 };
 
+// Andy fills the Luganda. Never replace this with invented Luganda.
+export const CONTINUE_LUG = "[LUG: Continue where you left off]";
+
+export function continueLabel(lang) {
+  return lang === "lug" ? CONTINUE_LUG : "Continue where you left off";
+}
+
+// Luganda mode shows numbers only, so no English words leak in.
+export function cardFacts(lang, lessonCount, minutes) {
+  if (lang === "lug") return `${lessonCount} · ~${minutes} min`;
+  const lessons = lessonCount === 1 ? "lesson" : "lessons";
+  return `${lessonCount} ${lessons} · about ${minutes} min`;
+}
+
+export function progressFacts(lang, done, total) {
+  return lang === "lug" ? `${done} / ${total}` : `${done} of ${total} done`;
+}
+
 export function copyFor(lang) {
   return copy[lang] ?? copy[DEFAULT_LANGUAGE];
 }

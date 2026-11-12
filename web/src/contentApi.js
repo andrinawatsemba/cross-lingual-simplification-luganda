@@ -1,6 +1,7 @@
 export const DATA_URL = "/data/approved.json";
 export const DEFAULT_LANGUAGE = "lug";
 export const LANGUAGES = ["lug", "eng"];
+export const PROGRESS_KEY = "soma.progress";
 
 export function emptyCourse() {
   return {
@@ -90,10 +91,43 @@ function sameId(a, b) {
   return typeof a === "string" && typeof b === "string" && a.toLowerCase() === b.toLowerCase();
 }
 
-export function createContentApi({ fetchImpl, url = DATA_URL } = {}) {
+export function emptyProgress() {
+  return { completed: [], lastModule: null };
+}
+
+export function normalizeProgress(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return emptyProgress();
+  const completed = Array.isArray(raw.completed)
+    ? [...new Set(raw.completed.filter((id) => typeof id === "string" && id.trim() !== ""))]
+    : [];
+  const lastModule = text(raw.lastModule)?.trim() ?? null;
+  return { completed, lastModule };
+}
+
+// Words per minute used for the "about X min" facts.
+export const WORDS_PER_MINUTE = 60;
+
+export function readingMinutes(lessons, lang) {
+  return (Array.isArray(lessons) ? lessons : []).reduce((total, lesson) => {
+    const body = lesson?.versions?.[lang]?.text ?? "";
+    const words = body.trim() === "" ? 0 : body.trim().split(/\s+/).length;
+    return total + Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
+  }, 0);
+}
+
+function defaultStorage() {
+  try {
+    return globalThis.localStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function createContentApi({ fetchImpl, url = DATA_URL, storage } = {}) {
   let current = emptyCourse();
   let pending = null;
   const request = fetchImpl ?? ((resource, options) => globalThis.fetch(resource, options));
+  const store = storage ?? defaultStorage();
 
   async function load() {
     if (pending) return pending;
@@ -110,6 +144,46 @@ export function createContentApi({ fetchImpl, url = DATA_URL } = {}) {
     return pending;
   }
 
+  function readProgress() {
+    try {
+      const raw = store?.getItem(PROGRESS_KEY);
+      return raw ? normalizeProgress(JSON.parse(raw)) : emptyProgress();
+    } catch {
+      return emptyProgress();
+    }
+  }
+
+  function saveProgress(next) {
+    const clean = normalizeProgress(next);
+    try {
+      store?.setItem(PROGRESS_KEY, JSON.stringify(clean));
+    } catch {
+      // storage blocked: this visit still works, but nothing is kept
+    }
+    return clean;
+  }
+
+  function markLessonDone(lessonId, moduleId) {
+    const id = text(lessonId);
+    if (!id) return readProgress();
+    const progress = readProgress();
+    const alreadyDone = progress.completed.some((entry) => sameId(entry, id));
+    const completed = alreadyDone ? progress.completed : [...progress.completed, id];
+    return saveProgress({
+      completed,
+      lastModule: text(moduleId) ?? progress.lastModule,
+    });
+  }
+
+  function clearProgress() {
+    try {
+      store?.removeItem(PROGRESS_KEY);
+    } catch {
+      // storage blocked: nothing to clear
+    }
+    return emptyProgress();
+  }
+
   return {
     load,
     getCourse: () => current,
@@ -117,6 +191,10 @@ export function createContentApi({ fetchImpl, url = DATA_URL } = {}) {
     getLessons,
     getModuleById,
     getLessonById,
+    getProgress: readProgress,
+    saveProgress,
+    markLessonDone,
+    clearProgress,
   };
 
   function getModuleById(id) {

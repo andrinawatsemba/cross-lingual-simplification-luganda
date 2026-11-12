@@ -1,0 +1,66 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import {
+  PROGRESS_KEY,
+  createContentApi,
+  normalizeProgress,
+  readingMinutes,
+} from "./contentApi.js";
+
+function memoryStorage(initial = {}) {
+  const data = new Map(Object.entries(initial));
+  return {
+    getItem: (key) => (data.has(key) ? data.get(key) : null),
+    setItem: (key, value) => data.set(key, String(value)),
+    removeItem: (key) => data.delete(key),
+    value: (key) => data.get(key),
+  };
+}
+
+function lesson(id, words) {
+  return { id, versions: { lug: { text: Array(words).fill("kigambo").join(" ") } } };
+}
+
+test("progress starts empty and normalises what is stored", () => {
+  assert.deepEqual(normalizeProgress(undefined), { completed: [], lastModule: null });
+  assert.deepEqual(normalizeProgress({ completed: ["m1l1", "m1l1", 7, " "], lastModule: " M1 " }), {
+    completed: ["m1l1"],
+    lastModule: "M1",
+  });
+});
+
+test("marking a lesson done keeps one copy and remembers the module", () => {
+  const storage = memoryStorage();
+  const api = createContentApi({ storage });
+
+  api.markLessonDone("M1L1", "M1");
+  api.markLessonDone("m1l1", "M1");
+  api.markLessonDone("M1L2", "M1");
+
+  assert.deepEqual(api.getProgress(), { completed: ["M1L1", "M1L2"], lastModule: "M1" });
+  const saved = JSON.parse(storage.value(PROGRESS_KEY));
+  assert.deepEqual(saved, { completed: ["M1L1", "M1L2"], lastModule: "M1" });
+});
+
+test("broken or missing progress falls back to empty", () => {
+  const storage = memoryStorage({ [PROGRESS_KEY]: "{not json" });
+  const api = createContentApi({ storage });
+  assert.deepEqual(api.getProgress(), { completed: [], lastModule: null });
+});
+
+test("clearProgress removes the stored key", () => {
+  const storage = memoryStorage();
+  const api = createContentApi({ storage });
+  api.markLessonDone("M2L1", "M2");
+  api.clearProgress();
+  assert.deepEqual(api.getProgress(), { completed: [], lastModule: null });
+  assert.equal(storage.value(PROGRESS_KEY), undefined);
+});
+
+test("reading time counts words at 60 per minute, at least one minute", () => {
+  assert.equal(readingMinutes([lesson("a", 10)], "lug"), 1);
+  assert.equal(readingMinutes([lesson("a", 61)], "lug"), 2);
+  assert.equal(readingMinutes([lesson("a", 60), lesson("b", 120)], "lug"), 1 + 2);
+  assert.equal(readingMinutes([], "lug"), 0);
+});

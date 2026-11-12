@@ -1,6 +1,6 @@
 # STATUS (update at the end of every session)
 
-Last updated: 2026-11-11. Andy: tick or edit the "Check" boxes yourself. They are unconfirmed.
+Last updated: 2026-11-12. Andy: tick or edit the "Check" boxes yourself. They are unconfirmed.
 
 ## Done
 - Repo on GitHub (private): scripts, config, Kaggle notebooks, tests (48 passing).
@@ -19,6 +19,10 @@ Last updated: 2026-11-11. Andy: tick or edit the "Check" boxes yourself. They ar
   6. lesson reading, Finish lesson, resume, Start fresh
 - Reopened and re-approved 2-scope, 3-prd and 4-spec on 2026-11-11 for Stage 1: learner app becomes React + Vite in `web/` reading an exported `approved.json`; Streamlit stays for the review page; old Streamlit learner app unchanged. All three are `status: approved`.
 - Content files are Andy's: content/modules.csv (3 modules) and content/course.csv (18 lessons), all approved by Andy; NLLB drafts and her edited copies are filled.
+- Stage 1 slice 3 committed on `agent/react-plan` (`8420dfc`, `57d29db`, `3108975`); not pushed.
+- Visual polish (2026-11-12, between slices 3 and 4): `devpost/visual-style.md` added and linked from AGENTS.md; `src/prepare_visuals.py` prepares the pictures from `web/art-originals/` (gitignored) into `web/src/assets/visuals/`; `visuals.js` + `Art` fallback; navy top bar and welcome hero, course-home hero card, module cards with cover, facts (`6 · ~10 min`) and a thin progress bar, Continue card, not-available art in the empty state, grain overlay with an off switch, and celebration CSS ready for slice 4. New progress helpers and reading-time estimate (60 words per minute) live in `contentApi.js`; 18 web tests pass; `npm run build` passes.
+- Build sizes (dist): pictures 733 KB in total; welcome is the heaviest screen at about 553 KB raw (logo 192 KB + hero 122 KB + JS 232 KB + CSS 7 KB), about 395 KB with JS/CSS gzipped. Logo is the 256-colour PNG (192 KB); the true-colour 448 KB copy is in `web/art-originals/compare/` for comparison only.
+- `module-1-cover` is 1008x1061, so it is centre-cropped to 1008x1008 (13 px off the top and 13 px off the bottom) and resized to 800x800; module 2 and 3 are already square. Previews: `web/art-originals/crop-previews/`.
 
 ## Pilot findings (Andy's own reading as a Luganda speaker)
 - NLLB alone: good Luganda, a few word mistakes ("cat" came out as a different word).
@@ -31,15 +35,22 @@ Last updated: 2026-11-11. Andy: tick or edit the "Check" boxes yourself. They ar
 - [x] 3-prd approved
 - [x] 4-spec approved
 - [x] 5-build Stage 0 checklist approved, all 6 slices ticked
-- [ ] 5-build Stage 1 (React site): plan and slice 1 next
+- [x] 5-build Stage 1 slices 1–3 (export, publish loop, first screens)
+- [ ] 5-build Stage 1 slice 4: lesson reading, Finish lesson (wires the celebration), resume, Start fresh; next
+- [ ] 5-build Stage 1 slice 5: hash links, Back, not-available screen
 - [ ] 6-ship (README, demo script, deploy)
 
 ## Open for Andy (learner checks, not done yet)
+- [ ] Visual polish look: run `npm run dev` in `web/` and look at the welcome, course home, modules and empty state. The browser was not re-checked after the restyle, so please check colours, picture crops and card wording.
+- [ ] Logo: compare `web/art-originals/compare/logo-512-truecolor.png` with the 256-colour `web/src/assets/visuals/logo.png`; tell me if the gradients look banded.
+- [ ] Module 1 crop: check `web/art-originals/crop-previews/module-1-cover-preview.png`.
+- [ ] Gold and teal: `#E2C485` and `#3FBFAF` are sampled from the art. Send the exact values when you have them.
 - [ ] Slice 5 look: colours, pictures, wording; title switch to English and back
 - [ ] Slice 6: open a lesson, switch language, Finish lesson, see the tick, reopen app, Start fresh
 - [ ] Kaggle: paste the draft cell from spec.md (`python -m src.translate_course --model base`), then review real drafts in prototype/review.py
 - [ ] **Luganda labels still to fill:**
   - `[LUG: This lesson is not available.]` — not-available screen, Luganda mode only. Replace the placeholder with Andy's sentence; nothing else may guess it.
+  - `[LUG: Continue where you left off]` — the new Continue card on course home (`CONTINUE_LUG` in `web/src/copy.js`). Only the label needs Luganda; the card facts show numbers only in Luganda mode.
   (Supplied already, 2026-11-11: Emabega, Maliriza essomo, Tandika obuggya, Sazaamu, Yee, tandika buggya, Amasomo gategekebwa, Kino kijja okusiimuula by’otuseeko ku kyuma kino.)
 
 ## Parallel track (Andy, not the agent)

@@ -84,3 +84,4 @@ lesson_id, module_id, lesson_order, title_en, title_lug_draft, title_lug_edited,
 - src/models.py (NLLB wrapper), src/error_tagging.py (glossary hints: auto_hints), src/prepare_parallel.py, overlap_check.py, finetune_nllb.py, eval_translation.py
 - notebooks/02_finetune_and_phase2_kaggle.ipynb: fine-tuning on Kaggle
 - config/settings.yaml: all settings. README.md: folder map.
+- devpost/visual-style.md: the agreed look for the learner site. src/prepare_visuals.py prepares pictures into web/src/assets/visuals/ (originals in web/art-originals/, local only).

@@ -39,6 +39,9 @@ data/progress.json
 web/node_modules/
 web/dist/
 
+# Full-size artwork stays local; prepared copies live in web/src/assets/visuals/
+web/art-originals/
+
 # Heavy things that must never land in the repo
 models/
 *.safetensors
