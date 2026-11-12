@@ -37,7 +37,7 @@ All Luganda text (glossary, approvals). Product decisions: name, look, what a le
 Keep steps small and exact. Never leave a step open-ended. Protect laptop resources.
 
 ## Review Format
-not established (suggest markdown only, to save free-agent quota)
+markdown
 
 ## Notes and Open Questions
 - Hard constraints live in AGENTS.md (no heavy installs, no local model runs, never write Luganda).
