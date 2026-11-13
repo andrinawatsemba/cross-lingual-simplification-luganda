@@ -25,6 +25,7 @@ Last updated: 2026-11-13. Andy: tick or edit the "Check" boxes yourself. They ar
 - Stage 1 slice 4 (2026-11-12): lesson reading with one language at a time, `Maliriza essomo` with the CSS celebration, ticks and `1 / 6` progress on the lesson list, Start fresh at the bottom of that list behind the existing confirmation, the language choice now survives a reload (`soma.language`), and opening the site with no hash goes to the last lesson list. Verified in the browser: welcome → home → modules → lesson → switch language (scroll stays) → Finish (✓, then list with tick) → reopen at no hash resumes → Start fresh clears progress and returns to welcome. Console clean; 20 web tests, 60 Python tests and `npm run build` pass.
 - `module-1-cover` is 1008x1061, so it is centre-cropped to 1008x1008 (13 px off the top and 13 px off the bottom) and resized to 800x800; module 2 and 3 are already square. Previews: `web/art-originals/crop-previews/`.
 - Stage 1 slice 5 (2026-11-13): every screen has its hash link, a direct link opens the right screen and seeds its parent so Back stays in the app, and a missing or unapproved link shows the not-available screen with Andy's sentence `[Lino Essomo Teliliwo: This lesson is not available.]`, `Emabega` and a course button. `resolveRoute` uses `sameId`, so ids match whatever the case; nothing resolves to a draft. Browser-verified: `#/lesson/m1l2` after a real load, language switch, Back, `#/lesson/NOPE`, `#/module/NOPE`, `#/nope`, Back from an unresolved link; console clean. 24 web tests and `npm run build` pass.
+- Stage 1 final review (2026-11-13): Andy walked the whole site at phone and desktop width and said it "looks good and clean". No changes requested. 24 web tests, 60 Python tests, `npm run build` and the approved-only export (3 modules, 18 lessons, all with approved Luganda) pass. `python -m src.validate_data` still flags empty `data/test_texts/texts.csv`; that is the Kaggle evaluation set, not the learner site.
 
 ## Pilot findings (Andy's own reading as a Luganda speaker)
 - NLLB alone: good Luganda, a few word mistakes ("cat" came out as a different word).
@@ -38,15 +39,16 @@ Last updated: 2026-11-13. Andy: tick or edit the "Check" boxes yourself. They ar
 - [x] 4-spec approved
 - [x] 5-build Stage 0 checklist approved, all 6 slices ticked
 - [x] 5-build Stage 1 slices 1–5 (export, publish loop, first screens, lesson reading and progress, links and not-available)
-- [ ] 5-build final review and code tour; then 6-ship (README, demo script, deploy)
+- [x] Final review (2026-11-13): whole site walked, no changes requested. Pushed `agent/react-plan` to GitHub (`2c78349`).
+- [ ] Code tour and app map (`devpost/app-map.html`), then optional 6-ship (README, demo script, deploy)
 
 ## Open for Andy (learner checks, not done yet)
-- [ ] Visual polish look: run `npm run dev` in `web/` and look at the welcome, course home, modules and empty state. The browser was not re-checked after the restyle, so please check colours, picture crops and card wording.
+- [x] Visual polish look: checked 2026-11-13; Andy: "it all looks good and clean".
 - [ ] Logo: compare `web/art-originals/compare/logo-512-truecolor.png` with the 256-colour `web/src/assets/visuals/logo.png`; tell me if the gradients look banded.
 - [ ] Module 1 crop: check `web/art-originals/crop-previews/module-1-cover-preview.png`.
 - [ ] Gold and teal: `#E2C485` and `#3FBFAF` are sampled from the art. Send the exact values when you have them.
-- [ ] Slice 5 look: open `#/lesson/m1l2` directly, switch language, use Back, then open `#/lesson/NOPE` and check the message and `Emabega`
-- [ ] Slice 6: open a lesson, switch language, Finish lesson, see the tick, reopen app, Start fresh
+- [x] Slice 5 look: checked 2026-11-13, "all is well".
+- [x] Journey: checked 2026-11-13 during the final walk (lesson, language switch, Finish, tick, reopen, Start fresh).
 - [ ] Kaggle: paste the draft cell from spec.md (`python -m src.translate_course --model base`), then review real drafts in prototype/review.py
 - [ ] **Luganda labels still to fill:**
   - `[LUG: Continue where you left off]` — the new Continue card on course home (`CONTINUE_LUG` in `web/src/copy.js`). Only the label needs Luganda; the card facts show numbers only in Luganda mode.

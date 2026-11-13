@@ -64,11 +64,12 @@ Stage 0 (the Streamlit learner app, six slices) is complete; its checklist stays
 ## Hands-on Checkpoints
 
 - [x] Early usable behavior explored — after slice 3, the first real site (welcome, course home, modules)
-- [ ] Final kick-the-tires exploration and feedback completed
+- [x] Final kick-the-tires exploration and feedback completed — 2026-11-13, whole site walked at phone and desktop width; Andy: "it all looks good and clean"
 
 ## Final Review
 
-- [ ] Final review complete — feedback resolved and learner confirms ready to ship
+- [x] Final review complete — feedback resolved and learner confirms ready to ship
+  - No changes requested. Mechanical check at final review: 24 web tests, 60 Python tests, `npm run build`, and the approved-only export (3 modules, 18 lessons, Luganda on every one). `python -m src.validate_data` still reports `data/test_texts/texts.csv` empty; that file feeds Kaggle evaluation, not the learner site, and is left for Andy.
 
 ## Code Tour and App Map
 
