@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 
 import { contentApi } from "./contentApi.js";
-import { copyFor, nextLanguage } from "./copy.js";
-import { parseHash, routeHash } from "./router.js";
+import { copyFor, nextLanguage, notAvailableMessage } from "./copy.js";
+import { parseHash, resolveRoute, routeHash } from "./router.js";
 import CourseHome from "./screens/CourseHome.jsx";
 import Lesson from "./screens/Lesson.jsx";
 import Lessons from "./screens/Lessons.jsx";
 import Modules from "./screens/Modules.jsx";
+import NotAvailable from "./screens/NotAvailable.jsx";
 import Welcome from "./screens/Welcome.jsx";
 
 function continueTarget(modules, progress) {
@@ -33,6 +34,29 @@ function resumeRoute(modules) {
   return { name: "module", id: module.id };
 }
 
+function parentHash(route, resolved) {
+  if (route.name === "lesson" && resolved.name === "lesson") {
+    return routeHash({ name: "module", id: resolved.module.id });
+  }
+  if (route.name === "module" && resolved.name === "module") {
+    return routeHash({ name: "modules" });
+  }
+  if (route.name === "lesson" || route.name === "module" || route.name === "notFound") {
+    return routeHash({ name: "home" });
+  }
+  return null;
+}
+
+// A directly opened link gets its parent behind it, so Back stays inside Soma.
+function seedParent(hash, course) {
+  if (hash === "") return;
+  const route = parseHash(hash);
+  const parent = parentHash(route, resolveRoute(course, route));
+  if (!parent || parent === hash) return;
+  window.history.replaceState(null, "", parent);
+  window.history.pushState(null, "", hash);
+}
+
 export default function App() {
   const [course, setCourse] = useState(null);
   const [route, setRoute] = useState(() => parseHash(window.location.hash));
@@ -40,9 +64,11 @@ export default function App() {
   const [progress, setProgress] = useState(() => contentApi.getProgress());
 
   useEffect(() => {
+    const initialHash = window.location.hash;
     contentApi.load().then((loaded) => {
       const resumed = resumeRoute(loaded.modules);
       if (resumed) setRoute(resumed);
+      else seedParent(initialHash, loaded);
       setCourse(loaded);
     });
   }, []);
@@ -74,8 +100,9 @@ export default function App() {
     window.location.hash = routeHash({ name: "welcome" });
   };
 
+  const resolved = resolveRoute(course, route);
   let screen = <Welcome copy={copy} />;
-  if (route.name === "home") {
+  if (resolved.name === "home") {
     screen = (
       <CourseHome
         copy={copy}
@@ -86,7 +113,7 @@ export default function App() {
         onSwitchLanguage={switchLanguage}
       />
     );
-  } else if (route.name === "modules") {
+  } else if (resolved.name === "modules") {
     screen = (
       <Modules
         copy={copy}
@@ -97,27 +124,35 @@ export default function App() {
         onSwitchLanguage={switchLanguage}
       />
     );
-  } else if (route.name === "module") {
+  } else if (resolved.name === "module") {
     screen = (
       <Lessons
         copy={copy}
         lang={lang}
-        module={contentApi.getModuleById(route.id)}
+        module={resolved.module}
         progress={progress}
         onStartFresh={startFresh}
         onBack={goBack}
         onSwitchLanguage={switchLanguage}
       />
     );
-  } else if (route.name === "lesson") {
-    const lesson = contentApi.getLessonById(route.id);
+  } else if (resolved.name === "lesson") {
     screen = (
       <Lesson
         copy={copy}
         lang={lang}
-        lesson={lesson}
-        module={lesson ? contentApi.getModuleById(lesson.moduleId) : null}
+        lesson={resolved.lesson}
+        module={resolved.module}
         onMarkDone={markDone}
+        onBack={goBack}
+        onSwitchLanguage={switchLanguage}
+      />
+    );
+  } else if (resolved.name === "notAvailable") {
+    screen = (
+      <NotAvailable
+        copy={copy}
+        message={notAvailableMessage(lang)}
         onBack={goBack}
         onSwitchLanguage={switchLanguage}
       />

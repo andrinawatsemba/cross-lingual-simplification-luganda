@@ -2,7 +2,6 @@ import { useState } from "react";
 
 import { progressFacts } from "../copy.js";
 import { routeHash } from "../router.js";
-import EmptyState from "./EmptyState.jsx";
 import TopBar from "./TopBar.jsx";
 
 function doneCount(module, completed) {
@@ -20,17 +19,6 @@ export default function Lessons({
   onSwitchLanguage,
 }) {
   const [confirmFresh, setConfirmFresh] = useState(false);
-
-  if (module === null) {
-    return (
-      <>
-        <TopBar copy={copy} onBack={onBack} onSwitchLanguage={onSwitchLanguage} />
-        <main className="screen">
-          <EmptyState copy={copy} />
-        </main>
-      </>
-    );
-  }
 
   const total = module.lessons.length;
   const done = doneCount(module, progress.completed);

@@ -37,6 +37,13 @@ export const copy = {
 // Andy fills the Luganda. Never replace this with invented Luganda.
 export const CONTINUE_LUG = "[LUG: Continue where you left off]";
 
+// Andy's sentence for a lesson or module that is not available (supplied 2026-11-12).
+export const NOT_AVAILABLE_LUG = "[Lino Essomo Teliliwo: This lesson is not available.]";
+
+export function notAvailableMessage(lang) {
+  return lang === "lug" ? NOT_AVAILABLE_LUG : "This lesson is not available.";
+}
+
 export function continueLabel(lang) {
   return lang === "lug" ? CONTINUE_LUG : "Continue where you left off";
 }

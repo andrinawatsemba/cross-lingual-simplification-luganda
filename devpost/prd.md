@@ -39,7 +39,7 @@ The same five screens in Stage 1, rendered by the React web app. The journey bel
 - **Modules** — the three built modules, in order, each a button.
 - **Lesson list** — for the chosen module: lesson titles, done state, and progress through the module.
 - **Lesson** — one language at a time, with one switch button. Luganda opens first. The whole app follows the switch: titles and lessons are in the chosen language.
-- **Not available** — reached only by a link to a lesson or module that is missing or not approved. A friendly card, never a draft, with a back button labelled `Emabega` and a way back to the course. In English it says "This lesson is not available." In Luganda it shows the placeholder `[LUG: This lesson is not available.]` until Andy supplies her sentence; the placeholder is visibly marked and is never treated as lesson content.
+- **Not available** — reached only by a link to a lesson or module that is missing or not approved. A friendly card, never a draft, with a back button labelled `Emabega` and a way back to the course. In English it says "This lesson is not available." In Luganda it shows Andy's sentence `[Lino Essomo Teliliwo: This lesson is not available.]`, bracketed and visually secondary so it is never read as lesson content.
 
 Each screen has its own hash link: `#/` (welcome), `#/course`, `#/modules`, `#/module/<moduleId>`, `#/lesson/<lessonId>`. The phone Back button returns to the previous screen in the app, not out of it.
 
@@ -57,7 +57,7 @@ A book, not a generic AI app: academia simplified, easy to understand, with an A
 - **Palette**: tech blue `#1F4E79` and Africa brown `#8B5A2B` on a warm background `#FAF6EF`.
 - **Type**: serif headings, large simple body text for a beginner, generous spacing.
 - **Pictures**: your logo from the attached image, a welcoming African teacher graphic on the welcome screen, and an AI-brain visual on the course home. The logo and pictures are compressed for the web, keeping the same images.
-- **Interface copy**: every Luganda label is copied exactly from the current learner app — `yiga mululimi lwo`, `tugende tusome`, `Okumanya Manyi`, `emisomo`, `Artificial Intelligence (amagezi agakolebwa Kompyuta)`, `Emabega`, `Maliriza essomo`, `Tandika obuggya`, `Sazaamu`, `Yee, tandika buggya`, `Amasomo gategekebwa`, `Kino kijja okusiimuula by’otuseeko ku kyuma kino.` No Luganda is written or changed by the build. One new Luganda sentence is still missing: the not-available message. Its placeholder is `[LUG: This lesson is not available.]`, kept visibly bracketed so it cannot be read as real content, and Andy will supply the sentence.
+- **Interface copy**: every Luganda label is copied exactly from the current learner app — `yiga mululimi lwo`, `tugende tusome`, `Okumanya Manyi`, `emisomo`, `Artificial Intelligence (amagezi agakolebwa Kompyuta)`, `Emabega`, `Maliriza essomo`, `Tandika obuggya`, `Sazaamu`, `Yee, tandika buggya`, `Amasomo gategekebwa`, `Kino kijja okusiimuula by’otuseeko ku kyuma kino.` No Luganda is written or changed by the build. The not-available message, which was missing, is Andy's sentence `[Lino Essomo Teliliwo: This lesson is not available.]`, supplied 2026-11-12. Any other label Andy has not yet supplied stays in the `[LUG: ...]` placeholder form.
 
 ## Features and Behavior
 

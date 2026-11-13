@@ -51,14 +51,14 @@ Stage 0 (the Streamlit learner app, six slices) is complete; its checklist stays
   Learner check: Open a module, read a lesson in Luganda, switch to English and back, tap `Maliriza essomo`, see the tick, close and reopen the site, then try Start fresh.
   Commit: `Add lesson reading, progress and Start fresh`
 
-- [ ] **5. Every screen has a link and Back stays inside**
-  Becomes usable: Every screen has its hash link (`#/`, `#/course`, `#/modules`, `#/module/<id>`, `#/lesson/<id>`); a direct link opens the right screen, Back returns to the previous in-app screen, and a missing or unapproved link shows the friendly not-available screen with `[LUG: This lesson is not available.]` and an `Emabega` button — never a draft.
+- [x] **5. Every screen has a link and Back stays inside**
+  Becomes usable: Every screen has its hash link (`#/`, `#/course`, `#/modules`, `#/module/<id>`, `#/lesson/<id>`); a direct link opens the right screen, Back returns to the previous in-app screen, and a missing or unapproved link shows the friendly not-available screen with Andy's sentence `[Lino Essomo Teliliwo: This lesson is not available.]` and an `Emabega` button — never a draft.
   Why now: Links are cross-cutting and need the screens to exist; the not-available screen carries the last Luganda placeholder, so it lands after the visible journey works.
   PRD ref: `prd.md > Features and Behavior > Learner app` (Links and Back); `prd.md > States and Boundaries`; `prd.md > Look and Feel` (Interface copy)
   Spec ref: `spec.md > Components` (Router, Placeholder text — never content); `spec.md > Important Failure Modes`; `spec.md > Decisions and Open Issues`
-  Build: Finish `web/src/router.js` (`parseHash`, `routeHash`, `resolveRoute`, history entry, parent seeding for deep links), add the not-available screen, put the placeholder in the one `NOT_AVAILABLE_LUG` constant with `notAvailableMessage(lang)` and the `Emabega` back label in `copy.js`, add `web/src/router.test.js` and `web/src/copy.test.js`, and add the placeholder guard to the export test if any value can still carry it.
+  Build: Finish `web/src/router.js` (`parseHash`, `routeHash`, `resolveRoute`, history entry, parent seeding for deep links), add the not-available screen, put Andy's sentence in the one `NOT_AVAILABLE_LUG` constant with `notAvailableMessage(lang)` and the `Emabega` back label in `copy.js`, add `web/src/router.test.js` and `web/src/copy.test.js`, and add the placeholder guard to the export test if any value can still carry it.
   Verify (mechanical): `npm test` passes for every route shape, case-insensitive ids, invalid and unapproved links, deep-link Back, and the placeholder appearing nowhere except `copy.js`; `npm run build` completes; a small source scan finds `[LUG:` only in `copy.js`.
-  Learner check: Open `#/lesson/M1L2` directly, switch language and use Back; then open `#/lesson/NOPE` and confirm the not-available screen, the bracketed placeholder and the `Emabega` button.
+  Learner check: Open `#/lesson/M1L2` directly, switch language and use Back; then open `#/lesson/NOPE` and confirm the not-available screen, Andy's sentence and the `Emabega` button.
   Commit: `Add hash links, deep links and the not-available screen`
 
 ## Hands-on Checkpoints
@@ -88,3 +88,4 @@ Activity mode: [not started]
 - Visual polish landed between slices 3 and 4 (2026-11-12): the supplied artwork replaces the slice-3 teacher and AI-brain pictures, cards show lesson counts, reading time and a thin progress bar, course home shows a Continue card when progress exists, and the grain overlay and celebration CSS are in place. The celebration is wired to `Maliriza essomo` in slice 4, not before. Look and Feel follows `devpost/visual-style.md`.
 - The old `web/src/assets/logo.webp`, `teacher.webp` and `ai_brain.webp` are unused since the visual polish. Ask Andy before removing them.
 - Slice 4 placed Start fresh at the bottom of the lesson list, shown only when something is finished. Stage 0 kept it in a Streamlit sidebar, which the phone-sized site does not have; the wording and the confirmation are unchanged.
+- Andy supplied the not-available sentence on 2026-11-12: `[Lino Essomo Teliliwo: This lesson is not available.]`. Slice 5 now shows her sentence in Luganda mode instead of the planned `[LUG: ...]` placeholder; the square brackets are hers, so it is never mistaken for lesson content. `CONTINUE_LUG` remains the only `[LUG:` placeholder in the interface.

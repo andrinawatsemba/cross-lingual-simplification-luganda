@@ -532,6 +532,29 @@ a {
   font-size: 1.15rem;
 }
 
+/* Not available */
+
+.not-available {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+}
+
+.not-available-art {
+  width: min(260px, 74%);
+  border-radius: var(--radius);
+}
+
+.placeholder-text {
+  margin: 0;
+  padding: 0.9rem 1.1rem;
+  border: 1.5px dashed #b9a382;
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-style: italic;
+}
+
 /* CSS-only celebration, wired to Finish lesson in slice 4 */
 .celebrate {
   animation: soma-celebrate 900ms ease-out;

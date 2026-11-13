@@ -30,6 +30,31 @@ export function routeHash(route) {
   }
 }
 
+function sameId(a, b) {
+  return typeof a === "string" && typeof b === "string" && a.toLowerCase() === b.toLowerCase();
+}
+
+// Turns a parsed hash plus approved course data into the screen to show.
+// A missing module or lesson never resolves to content: it becomes notAvailable.
+export function resolveRoute(course, route) {
+  if (!route || route.name === "welcome") return { name: "welcome" };
+  if (route.name === "home" || route.name === "modules") return route;
+
+  const modules = Array.isArray(course?.modules) ? course.modules : [];
+  if (route.name === "module") {
+    const module = modules.find((entry) => sameId(entry.id, route.id));
+    return module ? { name: "module", module } : { name: "notAvailable" };
+  }
+  if (route.name === "lesson") {
+    for (const module of modules) {
+      const lesson = module.lessons.find((entry) => sameId(entry.id, route.id));
+      if (lesson) return { name: "lesson", module, lesson };
+    }
+    return { name: "notAvailable" };
+  }
+  return { name: "notAvailable" };
+}
+
 function idHash(screen, id) {
   return `#/${screen}/${encodeURIComponent(String(id ?? "").toLowerCase())}`;
 }

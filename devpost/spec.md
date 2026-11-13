@@ -97,7 +97,7 @@ Carried forward from `prd.md > Look and Feel` and `scope.md > Inspiration & Iden
 - **Palette**: tech blue `#1F4E79`, Africa brown `#8B5A2B`, warm background `#FAF6EF`. CSS custom properties hold the palette and spacing.
 - **Type**: serif headings (Georgia with a system serif fallback), large simple body text (about 18–20 px), a calm reading width.
 - **Pictures**: the same logo, teacher and AI-brain images, compressed for the web (target roughly under 150 KB each, WebP), served from `web/src/assets/`. The teacher keeps the gentle bob and the brain the gentle breathe, using CSS.
-- **Interface copy**: short and plain. Every Luganda label is copied exactly from the current learner app: `yiga mululimi lwo`, `tugende tusome`, `Okumanya Manyi`, `emisomo`, `Artificial Intelligence (amagezi agakolebwa Kompyuta)`, `Emabega`, `Maliriza essomo`, `Tandika obuggya`, `Sazaamu`, `Yee, tandika buggya`, `Amasomo gategekebwa`, `Kino kijja okusiimuula by’otuseeko ku kyuma kino.` The build never writes or changes Luganda. The only new Luganda sentence still missing is the not-available message; until Andy writes it, Luganda mode shows the exact placeholder `[LUG: This lesson is not available.]` in a visibly bracketed placeholder style.
+- **Interface copy**: short and plain. Every Luganda label is copied exactly from the current learner app: `yiga mululimi lwo`, `tugende tusome`, `Okumanya Manyi`, `emisomo`, `Artificial Intelligence (amagezi agakolebwa Kompyuta)`, `Emabega`, `Maliriza essomo`, `Tandika obuggya`, `Sazaamu`, `Yee, tandika buggya`, `Amasomo gategekebwa`, `Kino kijja okusiimuula by’otuseeko ku kyuma kino.` The build never writes or changes Luganda. Andy supplied the not-available message on 2026-11-12; Luganda mode shows it exactly as `[Lino Essomo Teliliwo: This lesson is not available.]` in a visibly bracketed style.
 - The review page keeps its Streamlit styling; the Stage 0 Streamlit learner app keeps its current styling.
 
 ## Components
@@ -164,17 +164,18 @@ PRD ref: `prd.md > Product Decisions` (Stage 1 platform decisions).
 - `parseHash()` returns a route object or a not-found route; `routeHash()` builds links; `resolveRoute(course, route)` returns the screen with its approved data, or the not-available state.
 - Navigation sets `window.location.hash`, which adds a history entry; a `hashchange` listener re-resolves. The phone Back button therefore moves through screens rather than leaving the app.
 - A direct deep link seeds its parent in history (for example the module list before a lesson), so Back always has an in-app destination.
-- `notAvailable` renders the friendly card with a back button labelled `Emabega` and the course button. In Luganda mode its message is the placeholder `[LUG: This lesson is not available.]`; in English mode it is "This lesson is not available." No lesson text is passed to it, so a draft cannot leak through a route.
+- `notAvailable` renders the friendly card with a back button labelled `Emabega` and the course button. In Luganda mode its message is Andy's sentence `[Lino Essomo Teliliwo: This lesson is not available.]`; in English mode it is "This lesson is not available." No lesson text is passed to it, so a draft cannot leak through a route.
 - Finish lesson routes to `#/module/<id>`; Start fresh routes to `#/`.
 
 PRD ref: `prd.md > Learner app` (Links and Back), `prd.md > States and Boundaries`.
 
 ### Placeholder text — never content
-- One constant, `NOT_AVAILABLE_LUG` in `web/src/copy.js`, holds exactly `[LUG: This lesson is not available.]`. It is the only string in `web/src/` allowed to contain `[LUG:`.
-- `copy.js` exports the labels for both languages (including the back label, `Emabega` / "Back") and `notAvailableMessage(lang)`: the placeholder for `"lug"`, "This lesson is not available." for `"eng"`. The screen only renders what those exports return.
-- It renders only on the not-available screen, only in Luganda mode, in a visibly distinct placeholder style (square brackets, muted text, dashed outline). It never appears in a lesson title or body and is never stored in `localStorage` or `approved.json`.
+- One constant, `NOT_AVAILABLE_LUG` in `web/src/copy.js`, holds Andy's sentence exactly: `[Lino Essomo Teliliwo: This lesson is not available.]` (supplied 2026-11-12). The square brackets are part of her wording; the dashed outline and muted text are the screen's style, so it reads as a message rather than lesson content.
+- Any Luganda the interface still needs but Andy has not supplied keeps the `[LUG:` placeholder form. `CONTINUE_LUG` is the one left, and it is the only string in `web/src/` allowed to contain `[LUG:`.
+- `copy.js` exports the labels for both languages (including the back label, `Emabega` / "Back") and `notAvailableMessage(lang)`: Andy's sentence for `"lug"`, "This lesson is not available." for `"eng"`. The screen only renders what those exports return.
+- It renders only on the not-available screen, only in Luganda mode. It never appears in a lesson title or body and is never stored in `localStorage` or `approved.json`.
 - `src/export_approved.py` refuses any content value containing `[LUG:` and names the CSV column, so a forgotten placeholder can never reach learners.
-- Tests: `notAvailableMessage` returns the placeholder only for Luganda and plain English otherwise; a source scan finds `[LUG:` in `copy.js` only; the export rejects it.
+- Tests: `notAvailableMessage` returns Andy's exact sentence only for Luganda and plain English otherwise; a source scan finds `[LUG:` in `copy.js` only; the export rejects it.
 
 PRD ref: `prd.md > Look and Feel` (Interface copy), `prd.md > Learner app` (Links and Back).
 

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 
 import { routeHash } from "../router.js";
-import EmptyState from "./EmptyState.jsx";
 import TopBar from "./TopBar.jsx";
 
 function paragraphs(text) {
@@ -23,23 +22,12 @@ export default function Lesson({
   const [finished, setFinished] = useState(false);
 
   useEffect(() => {
-    if (!finished || module === null) return undefined;
+    if (!finished) return undefined;
     const timer = setTimeout(() => {
       window.location.hash = routeHash({ name: "module", id: module.id });
     }, 900);
     return () => clearTimeout(timer);
   }, [finished, module]);
-
-  if (lesson === null || module === null) {
-    return (
-      <>
-        <TopBar copy={copy} onBack={onBack} onSwitchLanguage={onSwitchLanguage} />
-        <main className="screen">
-          <EmptyState copy={copy} />
-        </main>
-      </>
-    );
-  }
 
   const version = lesson.versions[lang];
 
