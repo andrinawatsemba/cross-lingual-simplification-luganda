@@ -63,7 +63,7 @@ Stage 0 (the Streamlit learner app, six slices) is complete; its checklist stays
 
 ## Hands-on Checkpoints
 
-- [ ] Early usable behavior explored — after slice 3, the first real site (welcome, course home, modules)
+- [x] Early usable behavior explored — after slice 3, the first real site (welcome, course home, modules)
 - [ ] Final kick-the-tires exploration and feedback completed
 
 ## Final Review
