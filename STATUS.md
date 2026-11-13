@@ -22,6 +22,7 @@ Last updated: 2026-11-12. Andy: tick or edit the "Check" boxes yourself. They ar
 - Stage 1 slice 3 committed on `agent/react-plan` (`8420dfc`, `57d29db`, `3108975`); not pushed.
 - Visual polish (2026-11-12, between slices 3 and 4): `devpost/visual-style.md` added and linked from AGENTS.md; `src/prepare_visuals.py` prepares the pictures from `web/art-originals/` (gitignored) into `web/src/assets/visuals/`; `visuals.js` + `Art` fallback; navy top bar and welcome hero, course-home hero card, module cards with cover, facts (`6 · ~10 min`) and a thin progress bar, Continue card, not-available art in the empty state, grain overlay with an off switch, and celebration CSS ready for slice 4. New progress helpers and reading-time estimate (60 words per minute) live in `contentApi.js`; 18 web tests pass; `npm run build` passes.
 - Build sizes (dist): pictures 733 KB in total; welcome is the heaviest screen at about 553 KB raw (logo 192 KB + hero 122 KB + JS 232 KB + CSS 7 KB), about 395 KB with JS/CSS gzipped. Logo is the 256-colour PNG (192 KB); the true-colour 448 KB copy is in `web/art-originals/compare/` for comparison only.
+- Stage 1 slice 4 (2026-11-12): lesson reading with one language at a time, `Maliriza essomo` with the CSS celebration, ticks and `1 / 6` progress on the lesson list, Start fresh at the bottom of that list behind the existing confirmation, the language choice now survives a reload (`soma.language`), and opening the site with no hash goes to the last lesson list. Verified in the browser: welcome → home → modules → lesson → switch language (scroll stays) → Finish (✓, then list with tick) → reopen at no hash resumes → Start fresh clears progress and returns to welcome. Console clean; 20 web tests, 60 Python tests and `npm run build` pass.
 - `module-1-cover` is 1008x1061, so it is centre-cropped to 1008x1008 (13 px off the top and 13 px off the bottom) and resized to 800x800; module 2 and 3 are already square. Previews: `web/art-originals/crop-previews/`.
 
 ## Pilot findings (Andy's own reading as a Luganda speaker)
@@ -35,9 +36,8 @@ Last updated: 2026-11-12. Andy: tick or edit the "Check" boxes yourself. They ar
 - [x] 3-prd approved
 - [x] 4-spec approved
 - [x] 5-build Stage 0 checklist approved, all 6 slices ticked
-- [x] 5-build Stage 1 slices 1–3 (export, publish loop, first screens)
-- [ ] 5-build Stage 1 slice 4: lesson reading, Finish lesson (wires the celebration), resume, Start fresh; next
-- [ ] 5-build Stage 1 slice 5: hash links, Back, not-available screen
+- [x] 5-build Stage 1 slices 1–4 (export, publish loop, first screens, lesson reading and progress)
+- [ ] 5-build Stage 1 slice 5: hash links, Back, not-available screen; next
 - [ ] 6-ship (README, demo script, deploy)
 
 ## Open for Andy (learner checks, not done yet)

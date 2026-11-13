@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  LANGUAGE_KEY,
   PROGRESS_KEY,
   createContentApi,
   normalizeProgress,
@@ -63,4 +64,22 @@ test("reading time counts words at 60 per minute, at least one minute", () => {
   assert.equal(readingMinutes([lesson("a", 61)], "lug"), 2);
   assert.equal(readingMinutes([lesson("a", 60), lesson("b", 120)], "lug"), 1 + 2);
   assert.equal(readingMinutes([], "lug"), 0);
+});
+
+test("the language choice starts in Luganda and survives a reload", () => {
+  const storage = memoryStorage();
+  const first = createContentApi({ storage });
+  assert.equal(first.getLanguage(), "lug");
+
+  first.setLanguage("eng");
+  assert.equal(storage.value(LANGUAGE_KEY), "eng");
+  assert.equal(createContentApi({ storage }).getLanguage(), "eng");
+
+  first.setLanguage("fr");
+  assert.equal(first.getLanguage(), "lug");
+});
+
+test("a corrupt saved language falls back to Luganda", () => {
+  const storage = memoryStorage({ [LANGUAGE_KEY]: "sw" });
+  assert.equal(createContentApi({ storage }).getLanguage(), "lug");
 });

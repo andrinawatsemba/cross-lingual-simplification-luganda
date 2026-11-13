@@ -2,6 +2,7 @@ export const DATA_URL = "/data/approved.json";
 export const DEFAULT_LANGUAGE = "lug";
 export const LANGUAGES = ["lug", "eng"];
 export const PROGRESS_KEY = "soma.progress";
+export const LANGUAGE_KEY = "soma.language";
 
 export function emptyCourse() {
   return {
@@ -184,6 +185,25 @@ export function createContentApi({ fetchImpl, url = DATA_URL, storage } = {}) {
     return emptyProgress();
   }
 
+  function readLanguage() {
+    try {
+      const saved = store?.getItem(LANGUAGE_KEY);
+      return LANGUAGES.includes(saved) ? saved : DEFAULT_LANGUAGE;
+    } catch {
+      return DEFAULT_LANGUAGE;
+    }
+  }
+
+  function saveLanguage(lang) {
+    const next = LANGUAGES.includes(lang) ? lang : DEFAULT_LANGUAGE;
+    try {
+      store?.setItem(LANGUAGE_KEY, next);
+    } catch {
+      // storage blocked: this visit still works, but the choice is not kept
+    }
+    return next;
+  }
+
   return {
     load,
     getCourse: () => current,
@@ -195,6 +215,8 @@ export function createContentApi({ fetchImpl, url = DATA_URL, storage } = {}) {
     saveProgress,
     markLessonDone,
     clearProgress,
+    getLanguage: readLanguage,
+    setLanguage: saveLanguage,
   };
 
   function getModuleById(id) {

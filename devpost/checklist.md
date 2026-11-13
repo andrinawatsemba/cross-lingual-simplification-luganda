@@ -41,7 +41,7 @@ Stage 0 (the Streamlit learner app, six slices) is complete; its checklist stays
   Learner check: Run `npm run dev`, open the site, and look at the welcome and course-home screens. Say what feels right or wrong about colours, pictures and wording.
   Commit: `Add Soma site shell, welcome and course home`
 
-- [ ] **4. A learner can read, finish and come back**
+- [x] **4. A learner can read, finish and come back**
   Becomes usable: A module opens its lesson list with titles in the chosen language and done/total progress; a lesson opens in Luganda, one button switches to English and back and keeps the reading position; `Maliriza essomo` marks it done, returns to the lesson list, and reopening the site lands on that list with ticks. Start fresh clears progress after a confirmation.
   Why now: This closes the core journey on the real site; the earlier slices proved the data and the look, so this is the behavior a learner actually uses.
   PRD ref: `prd.md > The Core Journey` (learner's path 3–7); `prd.md > Features and Behavior > Learner app` (Lesson list, Lesson reading, Completion and resume)
@@ -87,3 +87,4 @@ Activity mode: [not started]
 - The module screen shows its lesson titles read-only in slice 3, so a module button leads somewhere; slice 4 adds the done tick, progress and the tappable lesson.
 - Visual polish landed between slices 3 and 4 (2026-11-12): the supplied artwork replaces the slice-3 teacher and AI-brain pictures, cards show lesson counts, reading time and a thin progress bar, course home shows a Continue card when progress exists, and the grain overlay and celebration CSS are in place. The celebration is wired to `Maliriza essomo` in slice 4, not before. Look and Feel follows `devpost/visual-style.md`.
 - The old `web/src/assets/logo.webp`, `teacher.webp` and `ai_brain.webp` are unused since the visual polish. Ask Andy before removing them.
+- Slice 4 placed Start fresh at the bottom of the lesson list, shown only when something is finished. Stage 0 kept it in a Streamlit sidebar, which the phone-sized site does not have; the wording and the confirmation are unchanged.
