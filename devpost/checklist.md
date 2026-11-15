@@ -73,15 +73,15 @@ Stage 0 (the Streamlit learner app, six slices) is complete; its checklist stays
 
 ## Code Tour and App Map
 
-- [ ] Learning activity complete — guided route, focused alternative, prior practice connected, or brief recap
-- [ ] Optional edit and transfer reflection addressed — offered/declined/already covered/not applicable as appropriate
-- [ ] `devpost/app-map.html` generated from finished code, checked, and shown, including a project-grounded practice to reuse
+- [x] Learning activity complete — guided route, focused alternative, prior practice connected, or brief recap
+- [x] Optional edit and transfer reflection addressed — offered (the app-map practice), not yet taken
+- [x] `devpost/app-map.html` generated from finished code, checked, and shown, including a project-grounded practice to reuse
 
-Activity and evidence: [not started]
-Route and stops: [not started]
-Edit outcome: [not started]
-Reflection: [not started]
-Activity mode: [not started]
+Activity and evidence: Guided code tour given in the session on 2026-11-15: export gate (`src/export_approved.py:59`, `_checked` line 33) → client load (`web/src/contentApi.js:20`) → route (`web/src/router.js:39`, `web/src/App.jsx:103`) → lesson (`web/src/screens/Lesson.jsx:32` and `handleFinish`) → tests (`tests/test_export_approved.py`, `web/src/copy.test.js`). `devpost/app-map.html` created, checked in the browser (structure confirmed), shown, and committed as `7b61f30`.
+Route and stops: `web/src/main.jsx` → `web/src/App.jsx` → `web/src/contentApi.js` → `web/src/router.js` → `web/src/screens/Lesson.jsx` → `src/export_approved.py` + its tests. Reference-only for the app map's file table.
+Edit outcome: Optional edit offered through the app-map practice (trace M1L2, add one notAvailable test case); not yet tried, so nothing changed.
+Reflection: Offered with the practice; no personal answer recorded here.
+Activity mode: Live chat tour with browser-checked app map; practice available to run at any time.
 
 ## Revisions
 

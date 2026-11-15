@@ -1,6 +1,6 @@
 # STATUS (update at the end of every session)
 
-Last updated: 2026-11-13. Andy: tick or edit the "Check" boxes yourself. They are unconfirmed.
+Last updated: 2026-11-15. Andy: tick or edit the "Check" boxes yourself. They are unconfirmed.
 
 ## Done
 - Repo on GitHub (private): scripts, config, Kaggle notebooks, tests (48 passing).
@@ -26,6 +26,7 @@ Last updated: 2026-11-13. Andy: tick or edit the "Check" boxes yourself. They ar
 - `module-1-cover` is 1008x1061, so it is centre-cropped to 1008x1008 (13 px off the top and 13 px off the bottom) and resized to 800x800; module 2 and 3 are already square. Previews: `web/art-originals/crop-previews/`.
 - Stage 1 slice 5 (2026-11-13): every screen has its hash link, a direct link opens the right screen and seeds its parent so Back stays in the app, and a missing or unapproved link shows the not-available screen with Andy's sentence `[Lino Essomo Teliliwo: This lesson is not available.]`, `Emabega` and a course button. `resolveRoute` uses `sameId`, so ids match whatever the case; nothing resolves to a draft. Browser-verified: `#/lesson/m1l2` after a real load, language switch, Back, `#/lesson/NOPE`, `#/module/NOPE`, `#/nope`, Back from an unresolved link; console clean. 24 web tests and `npm run build` pass.
 - Stage 1 final review (2026-11-13): Andy walked the whole site at phone and desktop width and said it "looks good and clean". No changes requested. 24 web tests, 60 Python tests, `npm run build` and the approved-only export (3 modules, 18 lessons, all with approved Luganda) pass. `python -m src.validate_data` still flags empty `data/test_texts/texts.csv`; that is the Kaggle evaluation set, not the learner site.
+- Hosting config (2026-11-15): `wrangler.jsonc` at the repo root (`name: soma`, `compatibility_date: 2026-11-01`, static `assets` from `./web/dist`, no server code, no SPA fallback because the site uses a hash router). `npm run build` confirmed `web/dist/index.html` exists. `agent/react-plan` was merged fast-forward into `main` and `main` was pushed to `7b61f30` with Andy's OK. `web/dist/` is gitignored, so Cloudflare must run the build itself (install and `npm run build` inside `web/`) rather than serve committed output.
 
 ## Pilot findings (Andy's own reading as a Luganda speaker)
 - NLLB alone: good Luganda, a few word mistakes ("cat" came out as a different word).
@@ -40,7 +41,9 @@ Last updated: 2026-11-13. Andy: tick or edit the "Check" boxes yourself. They ar
 - [x] 5-build Stage 0 checklist approved, all 6 slices ticked
 - [x] 5-build Stage 1 slices 1–5 (export, publish loop, first screens, lesson reading and progress, links and not-available)
 - [x] Final review (2026-11-13): whole site walked, no changes requested. Pushed `agent/react-plan` to GitHub (`2c78349`).
-- [ ] Code tour and app map (`devpost/app-map.html`), then optional 6-ship (README, demo script, deploy)
+- [x] Code tour and app map: guided tour given and `devpost/app-map.html` committed (`7b61f30`); optional practice offered, not yet taken.
+- [x] Cloudflare static config at the root, `main` merged and pushed (`7b61f30`, 2026-11-15).
+- [ ] Optional 6-ship: README run steps, demo script, and the actual Cloudflare deploy run (repo stays private).
 
 ## Open for Andy (learner checks, not done yet)
 - [x] Visual polish look: checked 2026-11-13; Andy: "it all looks good and clean".
