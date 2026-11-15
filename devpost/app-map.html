@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Soma — App Map (Stage 1 learner site)</title>
+<style>
+  :root {
+    --navy: #0c2334;
+    --navy-soft: #1d3b52;
+    --cream: #faf6ef;
+    --paper: #fffdf8;
+    --ink: #1c2a33;
+    --muted: #5d6b74;
+    --gold: #e2c485;
+    --teal: #3fbfaf;
+    --line: #ddcfb4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: 17px/1.55 Georgia, "Times New Roman", serif;
+  }
+  header {
+    background: var(--navy);
+    color: #fdf8ee;
+    padding: 2.4rem 1.2rem 2rem;
+  }
+  header .inner, main { max-width: 980px; margin: 0 auto; }
+  header p { color: #d8e2e8; max-width: 62ch; }
+  .eyebrow {
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 0.5rem;
+  }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 0.6rem; line-height: 1.2; }
+  h2 { font-size: 1.35rem; margin: 0 0 0.8rem; }
+  h3 { font-size: 1.05rem; margin: 1.2rem 0 0.4rem; }
+  main { padding: 1.6rem 1.2rem 4rem; }
+  section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.3rem 1.3rem 1.4rem;
+    margin: 1.1rem 0;
+  }
+  p { margin: 0.5rem 0; }
+  .lead { font-size: 1.05rem; }
+  .muted { color: var(--muted); }
+  .journey {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0.6rem 0 0.2rem;
+  }
+  .step {
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 0.82rem;
+    background: var(--navy);
+    color: #fffdf6;
+    border-radius: 999px;
+    padding: 0.42rem 0.85rem;
+  }
+  .step small { display: block; color: var(--gold); font-size: 0.68rem; }
+  .arrow { color: var(--muted); font-family: Verdana, Arial, sans-serif; }
+  .branch {
+    margin-top: 0.7rem;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 0.85rem;
+    color: var(--navy-soft);
+  }
+  .branch .step { background: var(--paper); color: var(--navy); border: 1.5px dashed var(--muted); }
+  figure { margin: 0.8rem 0 0.2rem; overflow-x: auto; }
+  svg { max-width: 100%; height: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-top: 0.6rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--line); }
+  th { font-family: Verdana, Arial, sans-serif; font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  code, .file {
+    font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+    font-size: 0.86em;
+    background: #f2ebdd;
+    border-radius: 5px;
+    padding: 0.08em 0.34em;
+  }
+  .gate {
+    border-left: 5px solid var(--teal);
+    background: #f0faf8;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin: 0.7rem 0;
+  }
+  .gate strong { color: var(--navy); }
+  ol, ul { padding-left: 1.3rem; }
+  li { margin: 0.35rem 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
+  .script {
+    background: var(--navy);
+    color: #f6f1e6;
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin-top: 0.7rem;
+  }
+  .script p { quotes: "“" "”"; }
+  .script p::before { content: open-quote; }
+  .script p::after { content: close-quote; }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 1.4rem; text-align: center; }
+  .tag {
+    display: inline-block;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 4px;
+    padding: 0.14rem 0.42rem;
+    margin-right: 0.35rem;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <p class="eyebrow">Soma · Stage 1 learner site · 13 November 2026</p>
+    <h1>App map: one JSON file, five screens, one gate</h1>
+    <p class="lead">The learner site is a small React page. It reads one exported file, <code>web/public/data/approved.json</code>, and shows lessons one language at a time. The Python pipeline decides what goes into that file; the site never sees a draft.</p>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <h2>The learner journey</h2>
+  <div class="journey" aria-label="Welcome, course home, modules, lesson list, lesson">
+    <span class="step">Welcome<small>#/</small></span>
+    <span class="arrow">→</span>
+    <span class="step">Course home<small>#/course</small></span>
+    <span class="arrow">→</span>
+    <span class="step">Modules<small>#/modules</small></span>
+    <span class="arrow">→</span>
+    <span class="step">Lesson list<small>#/module/m1</small></span>
+    <span class="arrow">→</span>
+    <span class="step">Lesson<small>#/lesson/m1l2</small></span>
+  </div>
+  <p class="branch">Any missing or unapproved link branches to the same friendly screen: <span class="step">Not available<small>Andy's sentence · Emabega</small></span></p>
+  <p class="muted">Back always stays in the app. A link opened directly puts its parent behind it first, so Back has somewhere to go.</p>
+</section>
+
+<section>
+  <h2>Where the lesson text comes from</h2>
+  <figure>
+    <svg viewBox="0 0 900 250" role="img" aria-labelledby="flow-title flow-desc">
+      <title id="flow-title">Data flow from the CSVs through the export gate to the React screens</title>
+      <desc id="flow-desc">content/modules.csv and content/course.csv feed src/export_approved.py, which writes web/public/data/approved.json. The React app loads it through contentApi.js and renders screens chosen by the hash router.</desc>
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 z" fill="#5d6b74" />
+        </marker>
+      </defs>
+      <g font-family="Verdana, Arial, sans-serif" font-size="12">
+        <rect x="8" y="60" width="150" height="66" rx="10" fill="#f2ebdd" stroke="#ddcfb4" />
+        <text x="83" y="86" text-anchor="middle" fill="#1c2a33">content/modules.csv</text>
+        <text x="83" y="104" text-anchor="middle" fill="#5d6b74">content/course.csv</text>
+        <text x="83" y="119" text-anchor="middle" fill="#5d6b74">draft · edited · approved</text>
+
+        <rect x="205" y="52" width="168" height="82" rx="10" fill="#f0faf8" stroke="#3fbfaf" stroke-width="2" />
+        <text x="289" y="78" text-anchor="middle" fill="#0c2334" font-weight="bold">src/export_approved.py</text>
+        <text x="289" y="98" text-anchor="middle" fill="#1c2a33">keeps approved rows only</text>
+        <text x="289" y="114" text-anchor="middle" fill="#1c2a33">refuses [LUG: placeholders</text>
+
+        <rect x="420" y="60" width="176" height="66" rx="10" fill="#f2ebdd" stroke="#ddcfb4" />
+        <text x="508" y="86" text-anchor="middle" fill="#1c2a33">web/public/data</text>
+        <text x="508" y="104" text-anchor="middle" fill="#1c2a33">approved.json</text>
+        <text x="508" y="119" text-anchor="middle" fill="#5d6b74">3 modules · 18 lessons</text>
+
+        <rect x="645" y="60" width="110" height="66" rx="10" fill="#f2ebdd" stroke="#ddcfb4" />
+        <text x="700" y="86" text-anchor="middle" fill="#1c2a33">contentApi.js</text>
+        <text x="700" y="104" text-anchor="middle" fill="#5d6b74">fetch · storage</text>
+
+        <rect x="790" y="60" width="102" height="66" rx="10" fill="#0c2334" />
+        <text x="841" y="86" text-anchor="middle" fill="#fdf8ee">App.jsx</text>
+        <text x="841" y="104" text-anchor="middle" fill="#e2c485">screens</text>
+
+        <line x1="158" y1="93" x2="198" y2="93" stroke="#5d6b74" stroke-width="1.6" marker-end="url(#arrowhead)" />
+        <line x1="373" y1="93" x2="413" y2="93" stroke="#5d6b74" stroke-width="1.6" marker-end="url(#arrowhead)" />
+        <line x1="596" y1="93" x2="638" y2="93" stroke="#5d6b74" stroke-width="1.6" marker-end="url(#arrowhead)" />
+        <line x1="755" y1="93" x2="783" y2="93" stroke="#5d6b74" stroke-width="1.6" marker-end="url(#arrowhead)" />
+
+        <text x="450" y="186" text-anchor="middle" fill="#5d6b74">No server and no model at run time. The site only reads one static JSON file.</text>
+        <text x="450" y="208" text-anchor="middle" fill="#5d6b74">Progress and language live in the browser (soma.progress, soma.language) and never travel back up this flow.</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="gate">
+    <strong>The gate is the kernel.</strong> The site cannot show a draft because drafts are not in the file. <code>src/export_approved.py</code> builds it from rows that are approved and have approved Luganda, and it refuses any content containing <code>[LUG:</code>. Tests: <code>tests/test_export_approved.py</code> and <code>web/src/copy.test.js</code>.
+  </div>
+</section>
+
+<section>
+  <h2>What each piece does</h2>
+  <table>
+    <thead>
+      <tr><th>File</th><th>Job</th><th>Say it in one line</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="file">web/src/main.jsx</span></td>
+        <td>Starts React and loads the stylesheet.</td>
+        <td>"The front door; it only mounts the app."</td>
+      </tr>
+      <tr>
+        <td><span class="file">web/src/App.jsx</span></td>
+        <td>Holds course, language, progress and the current route; picks one screen and passes it what it needs.</td>
+        <td>"One conductor: it reads the link, loads the data once, and renders one screen."</td>
+      </tr>
+      <tr>
+        <td><span class="file">web/src/contentApi.js</span></td>
+        <td>The only doorway to data. Loads <code>approved.json</code>, estimates reading time, and reads/writes <code>soma.progress</code> and <code>soma.language</code>.</td>
+        <td>"If it touches data or the browser's storage, it happens here."</td>
+      </tr>
+      <tr>
+        <td><span class="file">web/src/router.js</span></td>
+        <td>Turns the hash into a route, builds links, and resolves a route against the approved course. A miss becomes <code>notAvailable</code>.</td>
+        <td>"The link either finds approved content or it finds the friendly message. Never a draft."</td>
+      </tr>
+      <tr>
+        <td><span class="file">web/src/copy.js</span></td>
+        <td>All labels for both languages, the reading facts, and Andy's not-available sentence.</td>
+        <td>"One place for words; no screen invents its own."</td>
+      </tr>
+      <tr>
+        <td><span class="file">web/src/screens/</span></td>
+        <td>Welcome, CourseHome, Modules, Lessons, Lesson, NotAvailable, TopBar, EmptyState. Each draws one screen from props.</td>
+        <td>"Screens are dumb on purpose: they display what App hands them."</td>
+      </tr>
+      <tr>
+        <td><span class="file">web/src/visuals.js</span> + <span class="file">Art.jsx</span></td>
+        <td>Names each picture slot with size, alt text and a fallback, and draws a placeholder block if a file is missing.</td>
+        <td>"Pictures fail quietly; the lesson still works."</td>
+      </tr>
+      <tr>
+        <td><span class="file">src/prepare_visuals.py</span></td>
+        <td>Centre-crops and compresses the originals into <code>web/src/assets/visuals/</code> under the size limits.</td>
+        <td>"A build-time tool, not part of the site."</td>
+      </tr>
+      <tr>
+        <td><span class="file">src/export_approved.py</span></td>
+        <td>Reads the CSVs through <code>course_store</code>, keeps approved rows with approved Luganda, refuses <code>[LUG:</code>, writes the JSON.</td>
+        <td>"The gate between Andy's review and the learner."</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>The lesson screen, step by step</h2>
+  <ol>
+    <li>App resolves <code>#/lesson/m1l2</code> with <code>resolveRoute</code>. If the lesson is not in the approved file, it stops at the not-available screen.</li>
+    <li><code>Lesson.jsx</code> picks <code>lesson.versions[lang]</code> — Luganda or English, one at a time. There is no mixed view.</li>
+    <li>The switch button changes <code>lang</code> in App, so titles and body change together, and the scroll position is kept.</li>
+    <li><code>Maliriza essomo</code> calls <code>markLessonDone</code>, which writes the lesson id and its module to <code>soma.progress</code>.</li>
+    <li>After the short celebration the app routes to that module's lesson list, which now shows the tick and the count.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Two separate data paths</h2>
+  <div class="cols">
+    <div>
+      <h3><span class="tag">Read only</span> Lesson content</h3>
+      <p><code>approved.json</code> → <code>contentApi.load()</code> → screens. It is static; editing a CSV does nothing until <code>python -m src.export_approved</code> runs again.</p>
+    </div>
+    <div>
+      <h3><span class="tag">Browser only</span> Progress and language</h3>
+      <p><code>localStorage</code> keys <code>soma.progress</code> and <code>soma.language</code>. They never reach the CSVs, the export or a server. Clearing site data resets them.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Explain it in 60 seconds (presentation script)</h2>
+  <div class="script">
+    <p>Soma is a small static site that shows a beginner AI course in Luganda or English, one language at a time. It never talks to a model. All it reads is one JSON file exported from the review pipeline. That file contains only lessons Andy approved, so a machine draft cannot appear on a learner's screen. Progress is kept in the browser, and every screen has a link, so Back and shared links behave like a normal site. The machine drafts come from a fine-tuned NLLB model on Kaggle; Andy approves them through a separate review page that learners never see.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Practice: trace one lesson through the gate</h2>
+  <p>Use a lesson you already know, <code>M1L2</code>, and prove the kernel yourself. About ten minutes.</p>
+  <ol>
+    <li>Open <code>content/course.csv</code> and find the row where <code>lesson_id</code> is <code>M1L2</code>. Check two things: <code>status</code> is <code>approved</code>, and <code>approved_lug</code> is not empty. That is the whole visibility rule.</li>
+    <li>Open <code>web/public/data/approved.json</code> and find <code>M1L2</code>. Notice what is missing: no <code>draft_lug</code>, no <code>edited_lug</code>, no <code>status</code>, no review date. The export drops everything learners must not see.</li>
+    <li>In <code>web/src/router.test.js</code>, add one case of your own: resolve a lesson id that does not exist and assert the route is <code>notAvailable</code>. Run <code>npm test</code> inside <code>web/</code>. Delete your case afterwards, or keep it if it adds value.</li>
+    <li>Start the site with <code>npm run dev</code> and open <code>#/lesson/m1l2</code> directly, then <code>#/lesson/zzz</code>. Say out loud which branch of <code>resolveRoute</code> produced each screen.</li>
+  </ol>
+  <p class="muted">Reuse this pattern for Stage 2: before trusting any new screen, ask which file it reads and which test proves a draft cannot reach it.</p>
+</section>
+
+<section>
+  <h2>How to run it</h2>
+  <ul>
+    <li>Export the data: <code>python -m src.export_approved</code></li>
+    <li>Start the site: <code>cd web</code> then <code>npm run dev</code> (opens on <code>http://localhost:5173/</code>)</li>
+    <li>Web tests: <code>npm test</code> inside <code>web/</code></li>
+    <li>Build the deployable site: <code>npm run build</code> (writes <code>web/dist/</code>)</li>
+    <li>Review page (Andy only): <code>streamlit run prototype/review.py</code></li>
+  </ul>
+</section>
+
+<footer>
+  Generated from commit <code>dd945e4</code> on <code>agent/react-plan</code>. Files and tests named here are the ones that exist in the repository.
+</footer>
+
+</main>
+</body>
+</html>
