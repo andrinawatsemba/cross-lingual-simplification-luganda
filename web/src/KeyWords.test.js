@@ -53,5 +53,8 @@ test("a lesson without key terms renders nothing", () => {
 });
 
 function escapeHtml(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#x27;" };
+  return value
+    .replace(/[&<>"']/g, (char) => entities[char])
+    .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }

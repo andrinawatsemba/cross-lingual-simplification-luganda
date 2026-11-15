@@ -40,8 +40,8 @@ export const CONTINUE_LUG = "Tandikira we wakoma";
 // Andy's sentence for a lesson or module that is not available (supplied 2026-11-12).
 export const NOT_AVAILABLE_LUG = "[Lino Essomo Teliliwo: This lesson is not available.]";
 
-// Andy fills the Luganda heading for the key words panel.
-export const KEY_WORDS_LUG = "[LUG: Key words]";
+// Andy supplied the key words heading (2026-11-15).
+export const KEY_WORDS_LUG = "Ebigambo eby'omugaso";
 
 export function notAvailableMessage(lang) {
   return lang === "lug" ? NOT_AVAILABLE_LUG : "This lesson is not available.";

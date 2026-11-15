@@ -39,9 +39,9 @@ test("the not-available message is Andy's sentence, still visually bracketed", (
   assert.equal(notAvailableMessage("eng"), "This lesson is not available.");
 });
 
-test("the key words label waits for Andy's Luganda", () => {
+test("the key words label is Andy's Luganda", () => {
+  assert.equal(KEY_WORDS_LUG, "Ebigambo eby'omugaso");
   assert.equal(keyWordsLabel("lug"), KEY_WORDS_LUG);
-  assert.match(KEY_WORDS_LUG, /^\[LUG: .+\]$/);
   assert.equal(keyWordsLabel("eng"), "Key words");
 });
 
@@ -60,5 +60,7 @@ test("bracketed Luganda text lives only in copy.js", () => {
   const hits = sourceFiles(src)
     .filter((path) => readFileSync(path, "utf8").includes("[LUG:"))
     .map((path) => basename(path));
-  assert.deepEqual(hits, ["copy.js"]);
+  // Every label is supplied now, so this may be empty; a new placeholder
+  // must still live in copy.js.
+  assert.ok(hits.every((name) => name === "copy.js"), hits.join(", "));
 });
