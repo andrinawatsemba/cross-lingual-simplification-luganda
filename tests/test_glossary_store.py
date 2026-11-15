@@ -213,7 +213,7 @@ def test_term_status_labels():
     )
 
 
-def test_committed_glossary_matches_the_course_terms_and_has_no_luganda():
+def test_committed_glossary_matches_the_course_and_follows_the_trust_rules():
     terms = load_glossary_terms()
     lessons = load_lessons()
 
@@ -227,13 +227,21 @@ def test_committed_glossary_matches_the_course_terms_and_has_no_luganda():
     assert terms["term_id"].is_unique
     assert set(terms["term_en"]) == course_terms
     assert (terms["explain_en"].str.strip() != "").all()
-    assert (terms["handling"] == "").all()
-    assert (terms["status"] == "draft").all()
-    for column in (
-        "term_lug_draft", "term_lug_edited", "term_lug_approved",
-        "explain_lug_draft", "explain_lug_edited", "explain_lug_approved",
-    ):
-        assert (terms[column] == "").all(), column
+    assert set(terms["status"]) <= {"draft", "approved"}
+    assert set(terms["handling"]) <= {"", *GLOSSARY_HANDLINGS}
+
+    approved = terms[terms["status"] == "approved"]
+    drafts = terms[terms["status"] == "draft"]
+    # An approved row must satisfy approve_term(): a handling choice and both
+    # approved Luganda sides, so nothing half-approved can reach learners.
+    assert (approved["handling"] != "").all()
+    assert (approved["term_lug_approved"].str.strip() != "").all()
+    assert (approved["explain_lug_approved"].str.strip() != "").all()
+    assert (approved["reviewed_at"].str.strip() != "").all()
+    # Drafts never carry approved Luganda or a review date.
+    for column in ("term_lug_approved", "explain_lug_approved"):
+        assert (drafts[column] == "").all(), column
+    assert (drafts["reviewed_at"] == "").all()
     assert set(GLOSSARY_HANDLINGS) == {
         "translated", "kept_english", "kept_english_with_hint"
     }
