@@ -26,9 +26,9 @@ test("progress facts show numbers only in Luganda", () => {
   assert.equal(progressFacts("eng", 2, 6), "2 of 6 done");
 });
 
-test("the continue label waits for Andy's Luganda", () => {
+test("the continue label is Andy's Luganda", () => {
+  assert.equal(CONTINUE_LUG, "Tandikira we wakoma");
   assert.equal(continueLabel("lug"), CONTINUE_LUG);
-  assert.match(CONTINUE_LUG, /^\[LUG: .+\]$/);
   assert.equal(continueLabel("eng"), "Continue where you left off");
 });
 

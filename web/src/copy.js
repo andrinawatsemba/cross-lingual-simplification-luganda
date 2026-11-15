@@ -34,8 +34,8 @@ export const copy = {
   },
 };
 
-// Andy fills the Luganda. Never replace this with invented Luganda.
-export const CONTINUE_LUG = "[LUG: Continue where you left off]";
+// Andy supplied the Continue card label (2026-11-15).
+export const CONTINUE_LUG = "Tandikira we wakoma";
 
 // Andy's sentence for a lesson or module that is not available (supplied 2026-11-12).
 export const NOT_AVAILABLE_LUG = "[Lino Essomo Teliliwo: This lesson is not available.]";
