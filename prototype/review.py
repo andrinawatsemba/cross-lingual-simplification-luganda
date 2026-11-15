@@ -14,18 +14,29 @@ if str(ROOT) not in sys.path:
 
 from src.common import read_csv
 from src.course_store import (
+    GLOSSARY_HANDLINGS,
     ContentError,
     approve_module,
     lesson_status,
+    load_glossary_terms,
     load_modules,
     reset_lesson_to_draft,
     reset_module_to_draft,
     review_rows,
     save_lesson_edit,
     save_module_edit,
+    save_term_edit,
+    term_status,
 )
 from src.error_tagging import auto_hints, load_glossary
-from src.review_actions import approve_and_export, site_message, unpublish_and_export
+from src.review_actions import (
+    approve_and_export,
+    approve_term_and_export,
+    site_message,
+    term_message,
+    unpublish_and_export,
+    unpublish_term_and_export,
+)
 
 st.set_page_config(page_title="Soma review", layout="wide")
 
@@ -44,6 +55,115 @@ def key_term_marks(english: str, luganda: str, glossary):
         for term, _variants in glossary
         if re.search(rf"\b{re.escape(term.lower())}\b", english.lower())
     ]
+
+
+HANDLING_LABELS = {
+    "": "No handling chosen",
+    "translated": "Translated into Luganda",
+    "kept_english": "Kept in English",
+    "kept_english_with_hint": "Kept in English, with a Luganda hint",
+}
+
+
+def term_tag(row) -> str:
+    handling = HANDLING_LABELS.get(str(row["handling"]).strip(), str(row["handling"]))
+    return f"{term_status(row)} · {handling}"
+
+
+def glossary_screen() -> None:
+    try:
+        terms = load_glossary_terms()
+    except ContentError as exc:
+        st.error(str(exc))
+        return
+
+    approved = sum(term_status(row._asdict()) != "Draft" for row in terms.itertuples())
+    st.header("Glossary")
+    st.caption(
+        f"{approved} of {len(terms)} terms approved. Each entry needs a handling "
+        "choice, a Luganda term and a Luganda explanation before Approve."
+    )
+
+    open_id = st.session_state.get("review_term_id")
+    if open_id not in set(terms["term_id"]):
+        open_id = None
+        st.session_state.pop("review_term_id", None)
+
+    if open_id is None:
+        for row in terms.itertuples():
+            name_col, tag_col = st.columns([4, 1])
+            if name_col.button(row.term_en, key=f"open_term_{row.term_id}"):
+                st.session_state["review_term_id"] = row.term_id
+                st.rerun()
+            tag_col.caption(term_tag(row._asdict()))
+        return
+
+    term = terms.set_index("term_id").loc[open_id]
+    if st.button("Back to all terms"):
+        st.session_state.pop("review_term_id", None)
+        st.rerun()
+
+    st.subheader(term["term_en"])
+    st.caption(term_tag(term))
+    st.markdown("**English explanation**")
+    st.write(term["explain_en"])
+    if not term["explain_lug_draft"].strip():
+        st.caption("No machine draft for this explanation.")
+
+    options = ["", *GLOSSARY_HANDLINGS]
+    current = term["handling"] if term["handling"] in options else ""
+    handling = st.selectbox(
+        "How this term is handled",
+        options,
+        index=options.index(current),
+        format_func=lambda value: HANDLING_LABELS[value],
+        key=f"handling_{open_id}",
+    )
+    term_box = st.text_input(
+        "Luganda term",
+        value=term["term_lug_edited"] or term["term_lug_draft"],
+        key=f"term_{open_id}",
+    )
+    explain_box = st.text_area(
+        "Luganda explanation",
+        value=term["explain_lug_edited"] or term["explain_lug_draft"],
+        key=f"explain_{open_id}",
+        height=140,
+    )
+
+    save_col, approve_col, unpublish_col = st.columns(3)
+    save_clicked = save_col.button("Save edit", key=f"term_save_{open_id}")
+    approve_clicked = approve_col.button("Approve", key=f"term_approve_{open_id}")
+    unpublish_clicked = False
+    if str(term["status"]).strip().lower() == "approved":
+        unpublish_clicked = unpublish_col.button("Unpublish", key=f"term_unpublish_{open_id}")
+
+    if not (save_clicked or approve_clicked or unpublish_clicked):
+        return
+
+    if unpublish_clicked:
+        result = unpublish_term_and_export(open_id)
+    elif save_clicked:
+        save_term_edit(open_id, handling, term_box, explain_box)
+        st.session_state["review_flash"] = "Saved your working copy. Learners see no change yet."
+        st.rerun()
+    elif not handling:
+        st.warning("Choose how this term is handled before approving it.")
+        return
+    elif not term_box.strip() or not explain_box.strip():
+        st.warning("The Luganda term and explanation cannot be empty.")
+        return
+    else:
+        save_term_edit(open_id, handling, term_box, explain_box)
+        result = approve_term_and_export(open_id)
+
+    st.session_state["review_flash"] = (
+        term_message("approved" if approve_clicked else "unpublished", result["lessons"])
+        if result["ok"]
+        else result["error"]
+    )
+    st.session_state["review_flash_kind"] = "success" if result["ok"] else "warning"
+    st.rerun()
 
 
 st.title("Soma review")
@@ -68,6 +188,11 @@ if flash:
         st.warning(flash)
     else:
         st.success(flash)
+
+view = st.sidebar.radio("View", ["Lessons", "Glossary"], key="review_view")
+if view == "Glossary":
+    glossary_screen()
+    st.stop()
 
 if rows.empty:
     st.info("No lessons yet. Add rows to content/course.csv, then reload this page.")

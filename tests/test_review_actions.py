@@ -7,6 +7,7 @@ import pytest
 
 from src import review_actions
 from src.course_store import (
+    GLOSSARY_COLUMNS,
     LESSON_COLUMNS,
     MODULE_COLUMNS,
     load_lessons,
@@ -28,6 +29,9 @@ def _write(tmp_path: Path, modules, lessons) -> Path:
     )
     pd.DataFrame(lessons, columns=LESSON_COLUMNS).to_csv(
         tmp_path / "course.csv", index=False, encoding="utf-8-sig"
+    )
+    pd.DataFrame(columns=GLOSSARY_COLUMNS).to_csv(
+        tmp_path / "glossary.csv", index=False, encoding="utf-8-sig"
     )
     return tmp_path
 
