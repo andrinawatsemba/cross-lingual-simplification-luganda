@@ -57,7 +57,16 @@
               "title": "amagezi Kye Ki?",
               "text": "amagezi kwe kuba n'obusobozi obw'okuyiga, okutegeera obubaka, okugonjoola ebizibu, n'okusalawo. Abantu bakozesa amagezi buli lunaku. Ng'ekyokulabirako, osobola okukozesa amagezi ng'oyiga okufumba emmere empya. Era okikozesa bw'olowooza ku kkubo erimu oba bw'olowooza ku kizibu ekimu. Okutegeera era kutuyamba okutegeera ebintu n'okuyigira ku bintu bye tulabye. Okutegeera amagezi g'abantu kutuyamba okutegeera Obukugu bw’amagezi obukolebwa kompyuta.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "Amagezi amakole",
+                  "explanation": "Enkola za kompyuta eziyinza okukola ebintu ebyetagisa abantu  okulowooza, gamba ng'okutegeera olulimi oba okutegeera ebifaananyi."
+                },
+                {
+                  "term": "Amagezi g'omuntu",
+                  "explanation": "Engeri abantu gye bayigamu, gye balowoozaamu, gye bejjukiramu era gye basalawo nga bakozesa ebirowoozo byabwe n'okumanya kwabwe."
+                }
+              ]
             }
           }
         },
@@ -118,7 +127,24 @@
               "title": "Amagezi agakozesebwa mu kompyuta (Artificial Intelligence) (AI) Kye Ki?",
               "text": "Artificial Intelligence, oluusi eyitibwa AI, tekinologiya aleetera kompyuta okukola emirimu egiyinza okwetaagisa omuntu okubaako ky'akolawo. Omulimu ogwo gukwata ku kumanya ebifaananyi, okutegeera olulimi, okunoonyereza ku ngeri ebintu gye bifaananamu, n'okuteebereza. AI ekola okuyitira mu programu za kompyuta n'obubaka. Kisobola okuyamba abantu okugonjoola ebizibu n'okutuukiriza emirimu mu bwangu. Kyokka, AI si muntu. Tekinologiya akolebwa abantu.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "Amagezi amakole",
+                  "explanation": "Enkola za kompyuta eziyinza okukola ebintu ebyetagisa abantu  okulowooza, gamba ng'okutegeera olulimi oba okutegeera ebifaananyi."
+                },
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                },
+                {
+                  "term": "Amagezi g'omuntu",
+                  "explanation": "Engeri abantu gye bayigamu, gye balowoozaamu, gye bejjukiramu era gye basalawo nga bakozesa ebirowoozo byabwe n'okumanya kwabwe."
+                },
+                {
+                  "term": "Bwiino",
+                  "explanation": "Ebitundu by'obubaka, gamba ng'ebigambo, ennamba, ebifaananyi, oba amaloboozi, kompyuta by'esobola okukuuma n'okukozesa."
+                }
+              ]
             }
           }
         },
@@ -169,7 +195,24 @@
               "title": "AI(amagezi gey'ekyuma) n’Amagezi g’Obuntu",
               "text": "Endowooza y'omuntu n'endowooza ey'ekyuma si kye kimu. Abantu bayiga nga bayita mu bye bayitamu, obusobozi bw’okuwulira n’okulaba, n’enkolagana yaabwe n’ebibali mu nsi.. Enkola ya AI esobola okuyigira ku mpisa eziri mu data era n'agoberera obulagirizi obukolebwa abantu. AI esobola okukola emirimu egimu mu bwangu okusinga abantu, gamba ng'okukebera ebiwandiiko bingi. Kyokka, abantu balina bye bayitamu, engeri gye beeyisaamu, n'engeri gye bategeeramu embeera y'abantu, era enkola za AI eziriwo kati teziyitamu bintu mu ngeri y’emu n’abantu.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "Amagezi amakole",
+                  "explanation": "Enkola za kompyuta eziyinza okukola ebintu ebyetagisa abantu  okulowooza, gamba ng'okutegeera olulimi oba okutegeera ebifaananyi."
+                },
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                },
+                {
+                  "term": "Amagezi g'omuntu",
+                  "explanation": "Engeri abantu gye bayigamu, gye balowoozaamu, gye bejjukiramu era gye basalawo nga bakozesa ebirowoozo byabwe n'okumanya kwabwe."
+                },
+                {
+                  "term": "Bwiino",
+                  "explanation": "Ebitundu by'obubaka, gamba ng'ebigambo, ennamba, ebifaananyi, oba amaloboozi, kompyuta by'esobola okukuuma n'okukozesa."
+                }
+              ]
             }
           }
         },
@@ -195,7 +238,12 @@
               "title": "Tulaba Wa AI?",
               "text": "AI ekyali kitundu kya mirimu mingi egikolebwa buli lunaku. Esimu esobola okukozesa AI okumanya amaaso go oba okulongoosa ekifaananyi. App y’okulaga amakubo eyinza okuyamba okukozesa ekkubo erisinga okwanguyira. Amaduuka agali ku yintaneeti gayinza okukulaga ebintu bye gasalawo nti oyinza okwagala, okusinziira ku bintu abantu bye balaba oba bye banoonya. Ebyokulabirako bino biraga nti AI tesangibwa mu laboratory zokka oba mu roboti ez’omulembe. Era ekozesebwa mu mpeereza eza bulijjo abantu ze bakozesa buli lunaku.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                }
+              ]
             }
           }
         },
@@ -256,7 +304,16 @@
               "title": "Kiki AI ky'Eyinza Okukola?",
               "text": "AI esobola okukola emirimu egy'enjawulo okusinziira ku ngeri gy'etegekeddwamu. Esobola okutegeera ebintu ebiri mu bifaananyi, okufuula ebigambo ebyawandiikibwa, okuvvuunula ennimi, n'okumanya engeri ebintu gye bifaananamu. Ebikozesebwa ebimu eby'obufuzi obw'obwenkanya bisobola okuddamu ebibuuzo oba okukola ebyawandiikibwa n'ebifaananyi. Enkola endala ziyamba okulagula embeera y'obudde oba okuzuula ebizibu ebiyinza okubaawo mu byuma. Obusobozi buno bufuula AI okuba ey'omuganyulo mu bifo bingi. Engeri omulimu gye gutambulamu yeesigamye ku mateeka n'e technologia ebikozesebwa.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                },
+                {
+                  "term": "Bwiino",
+                  "explanation": "Ebitundu by'obubaka, gamba ng'ebigambo, ennamba, ebifaananyi, oba amaloboozi, kompyuta by'esobola okukuuma n'okukozesa."
+                }
+              ]
             }
           }
         },
@@ -302,7 +359,16 @@
               "title": "Biki AI by’etayinza kukola?",
               "text": "AI eyinza okuba ey’omugaso, naye si ntuukirivu mu buli kimu. Eyinza obutategeera bulungi kibuuzo, okuwa amawulire agatali matuufu, oba okulemererwa okukola obulungi ng’aweeba ebyokulabilako tebimanyi. Teyinza bulijjo kumanya oba eky’okuddamu ky’ewadde kituufu. Enkola za AI ezimu nazo zisobola okuddamu ensobi oba okulaga obutali bwenkanya obuli mu data eyakozesebwa mu kuzimba. Eno ye nsonga lwaki abantu balina okukebera obulungi eby’okuddamu bya AI, naddala ebyo ebikulu. AI kye kimu ku bikozesebwa ebiyinza okuyamba abantu mu mirimu gyabwe, naye tekitegeeza nti abantu balina okulekera awo okulowooza.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                },
+                {
+                  "term": "Bwiino",
+                  "explanation": "Ebitundu by'obubaka, gamba ng'ebigambo, ennamba, ebifaananyi, oba amaloboozi, kompyuta by'esobola okukuuma n'okukozesa."
+                }
+              ]
             }
           }
         }
@@ -359,7 +425,16 @@
               "title": "Data Kye Ki?",
               "text": "Data kye kiyinza okuyitibwa amawulire agakuŋŋaanyiziddwa era agakozesebwa okutegeera ekintu. Kiiyinza okubaamu ennamba, ebigambo, ebifaananyi, amaloboozi oba ebipimo. Ng’ekyokulabirako, omulimi ayinza okuwandiika obungi bw’enkuba efudemba buli wiiki. Essomero liyinza okukuuma ebiwandiiko by’ebibuuzo n’obubonero bw’abayizi mu bigezo. Kompyuta zikozesa Data okukola emirimu mingi, omuli n’egya AI. Obulungi n’omugaso bw’enkola ya AI emirundi mingi bisinziira ku mutindo gwa Data eba eweereddwa.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                },
+                {
+                  "term": "Bwiino",
+                  "explanation": "Ebitundu by'obubaka, gamba ng'ebigambo, ennamba, ebifaananyi, oba amaloboozi, kompyuta by'esobola okukuuma n'okukozesa."
+                }
+              ]
             }
           }
         },
@@ -415,7 +490,16 @@
               "title": "Algorithm kye Ki?",
               "text": "Algorithm kye kitundu ky'ebigere oba ebiragiro ebikozesebwa okugonjoola ekizibu oba okumaliriza omulimu. Lowooza ku ky'okugoberera enkola. Okikola bw'otyo bw'otandika okuteekawo ebintu, n'obimalira, n'obikwataganya, era n'ofumba emmere mu ngeri emu oba endala. Ekyo kye kimu n'engeri enteekateeka gye yeeyisaamu. Kompyuta zikolera ku bulagirizi obugirimu okusobola okukola ebintu n'okufuna ebivaamu. Enkola ya AI ekozesa enkola ya algorithm ng'ekitundu ky'okuyiga n'okuteebereza.\n\nAlgorithm ye mitendera oba ebiragiro ebitegekeddwa obulungi era ebigobererwa okusobola okugonjoola ekizibu oba okukola omulimu. Ng’ekyokulabirako, omuntu bw’aba ayagala okufumba emmere, agoberera emitendera ng’okwoza ebirungo, okubisalasala, okubifumba n’okugattamu ebirungo ebirala. Mu ngeri y’emu, kompyuta zigoberera algorithms okukola emirimu egy’enjawulo. AI nayo ekozesa algorithms okuyiga okuva mu Data, okuzuula enkolagana wakati w’amawulire n’okuwa eby’okuddamu.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                },
+                {
+                  "term": "Emitendera gy'okukolamu ekintu",
+                  "explanation": "Algorithm ge mateeka oba emitendera egitegekeddwa obulungi kompyuta gy'egoberera okugonjoola ekizibu oba okukola omulimu ogumu—ng'ebiragiro by'okufumba emmere bwe bikulaga ky'olina okusooka okukola n'ekiddako okutuuka lw'eggya."
+                }
+              ]
             }
           }
         },
@@ -451,7 +535,12 @@
               "title": "AI Esobola Etya Okuzuula Ebyokulabirako?",
               "text": "Enkola ya AI esobola okunoonyereza ku byokulabirako bingi n'okumanya engeri omuntu gy'ayinza okukitegeera mu bwangu. Kuba akafaananyi ng'okulaga kompyuta ebifaananyi bingi eby'ebikonde ebikadde n'ebitali bikadde. Omutindo ogwo guyinza okukimanya nti langi n'engeri gye yeeyisaamu biyinza okuba eby'omuganyulo. Oluvannyuma asobola okukozesa ebifaananyi ebyo ng'akebera ekifaananyi ekirala. Okuzuula ebyokulabilako kye kimu ku bintu ebikulu ebikolebwa mu nkola ya AI. Ebivudde mu nkola eno bikyali bya kwesigama ku byokulabirako by'afuna.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                }
+              ]
             }
           }
         },
@@ -502,7 +591,20 @@
               "title": "Machine Learning kye Ki?",
               "text": "Machine Learning kitundu kya AI ekisobozesa kompyuta okuyiga enkola n’enkolagana eziri mu Data. Mu kifo ky’okuwandiika ebiragiro byonna ebiyinza okwetaagisa, abakola enkola zino bawa kompyuta ebyokulabirako ebiyamba enkola eyo okuzuula enkolagana ez’omugaso.\n\nNg’ekyokulabirako, kompyuta esobola okwekenneenya emiwendo gy’amayumba egyayita n’okuyiga ebintu ebiyinza okukosa omuwendo gw’ennyumba. Oluvannyuma esobola okukozesa bye yayiga okubalirira omuwendo gw’ennyumba endala.\n\nMachine Learning ekozesebwa mu kugabanya ebintu mu bibinja, okuteebereza ebiyinza okubaawo, n’okuteesa ku bintu oba empeereza abantu ze bayinza okwetaaga.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                },
+                {
+                  "term": "Bwiino",
+                  "explanation": "Ebitundu by'obubaka, gamba ng'ebigambo, ennamba, ebifaananyi, oba amaloboozi, kompyuta by'esobola okukuuma n'okukozesa."
+                },
+                {
+                  "term": "Okuyiga kwa kompyuta",
+                  "explanation": "kwe kuteeka obubaka (data) bungi mu kompyuta, n'eyiga okuzuula ebintu n'okusalawo ku bwayo nga teyetaaze muntu kugiragira buli kamu—ng'omwana bw'ayiga ng'alabira ku by'okulabirako."
+                }
+              ]
             }
           }
         },
@@ -548,7 +650,16 @@
               "title": "Enkola ya AI Etendekebwa Etya Okuyiga?",
               "text": "Okutendeka ye nkola ey’okuyamba AI model okuyiga okuva mu byokulabirako. Abakola enkola eno bateekateeka Data ne bagikozesa okutereeza model. Kino kiyamba model okuwa eby’okuddamu ebisingako obulungi ku mulimu oguliwo.\n\nNg’ekyokulabirako, model eyiga okutegeera ebifaananyi by’embwa yeetaaga ebifaananyi bingi ebiraga embwa. Mu kiseera ky’okutendeka, model egeraageranya ebyo by’evuddemu n’eby’okuddamu ebisuubirwa, n’oluvannyuma ne yeetereeza.\n\nOkutendeka tekitegeeza nti model ejja kuba ntuukirivu mu buli kimu. Model eyinza okukola ensobi ng’esanze embeera empya gye teyayigirako.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                },
+                {
+                  "term": "Bwiino",
+                  "explanation": "Ebitundu by'obubaka, gamba ng'ebigambo, ennamba, ebifaananyi, oba amaloboozi, kompyuta by'esobola okukuuma n'okukozesa."
+                }
+              ]
             }
           }
         },
@@ -594,7 +705,16 @@
               "title": "Eteebereza ya AI Kyekyi?",
               "text": "Okuteebereza kwa AI kwe kuteebereza okukolebwa enkola ya AI ng’esinziira ku nkola n’enkolagana bye yayiga okuva mu Data. Okuteebereza kuno tekitegeeza bulijjo kuteebereza bintu ebinaabaawo mu biseera eby’omu maaso. Ng’ekyokulabirako, enkola ya AI esobola okuteebereza oba email eri spam oba nedda, oba oba ekifaananyi kirimu ekintu ekigere. Enkola ey’okuteebereza embeera y’obudde nayo esobola okubalirira emikisa gy’enkuba okutonnya. Okuteebereza kwa AI kuyinza okuyamba abantu okusalawo, naye tekukakasa nti ekyo ekiteeberezeddwa kye kijja okubaawo. Obwesigwa bw’okuteebereza kuno businziira ku mutindo gwa Data, enkola ya AI, n’embeera mwe ekozesebwa.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                },
+                {
+                  "term": "Bwiino",
+                  "explanation": "Ebitundu by'obubaka, gamba ng'ebigambo, ennamba, ebifaananyi, oba amaloboozi, kompyuta by'esobola okukuuma n'okukozesa."
+                }
+              ]
             }
           }
         }
@@ -671,7 +791,24 @@
               "title": "Generative AI kye ki?",
               "text": "Generative AI kika kya artificial intelligence ekisobola okukola ebintu ebipya. Kisobola okufulumya ebigambo, ebifaananyi, ennyimba, amalobozi, oba koodi za kompyuta. Okugeza, omuntu asobola okusaba ekikozesebwa kya generative AI okuwandiika akagero akampi oba okukola ekifaananyi. Enkola eno ekozesa engeri n'enkola ze yayiga okuva mu bungi bw'ebikwata ku bintu (data) okufulumya ky'eddamu. Ekivaamu kiyinza okuba eky'omugaso, naye kirina okusooka okwekebejjebwa okukakasa oba kituufu era nga kisaana.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "Amagezi amakole",
+                  "explanation": "Enkola za kompyuta eziyinza okukola ebintu ebyetagisa abantu  okulowooza, gamba ng'okutegeera olulimi oba okutegeera ebifaananyi."
+                },
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                },
+                {
+                  "term": "Bwiino",
+                  "explanation": "Ebitundu by'obubaka, gamba ng'ebigambo, ennamba, ebifaananyi, oba amaloboozi, kompyuta by'esobola okukuuma n'okukozesa."
+                },
+                {
+                  "term": "AI etondawo ebintu ebipya",
+                  "explanation": "Generative AI ge magezi ga kompyuta agalina obusobozi okutondawo ebintu ebipya ebibadde tebiriiwo—ng'okuwandiika emboozi, okukuba ebifaananyi, okuyiiya ennyimba, oba okukola vidiyo—ng'esinziira ku by'ogisabye."
+                }
+              ]
             }
           }
         },
@@ -722,7 +859,16 @@
               "title": "Generative AI ekola etya ebigambo?",
               "text": "Generative AI erinaobusobozi bw'okukola ebigambo nga eyita mu kwekeneenya ekisabiddwa n'okufulumya ebigambo mu nteekateeka ennung'amivu. Ekozesa engeri n'enkola ze yayiga mu kutendekebwa okuteebereza ebigambo ebyetaagisa okugoberera ebiri mu kigambo. Kino kigiyamba okufulumya ennyinnyonola, ennyimpi, ebyafaayo oba ebigero, n'ebiddibwamu. Ebigambo bino biwulirika bulungi n'okuba ebyangu okutegeera kubanga enkolagana eno eyize ebintu bingi eby'enjawulo ebikwata ku lulimi. Naye, okuba nti ebigambo biwulirika bulungi tekitegeeza nti buli ky'ewandiise kituufu. Bulijjo wekebejje ebikulu ebifulumiziddwa.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                },
+                {
+                  "term": "AI etondawo ebintu ebipya",
+                  "explanation": "Generative AI ge magezi ga kompyuta agalina obusobozi okutondawo ebintu ebipya ebibadde tebiriiwo—ng'okuwandiika emboozi, okukuba ebifaananyi, okuyiiya ennyimba, oba okukola vidiyo—ng'esinziira ku by'ogisabye."
+                }
+              ]
             }
           }
         },
@@ -778,7 +924,12 @@
               "title": "Language Model kye Ki?",
               "text": "Language Model kika kya AI ekisomeseddwa okukolagana n'engeri y'ennimi. Kiyiga engeri n'enkola z'ebigambo n'ebigambo ebiteereddwa wamu okuva mu ebyokulabirako by'ebiwandiiko. Ezimu ku zi Language Model zisobola okuddamu ebibuuzo, okuwanvuya oba okuyimpiwaza ebiwandiiko, okukyusa ennimi, oba okuyamba okuwandiika obubaka. Model eno tetegeera lulimi mu ngeri omuntu gya lutegeeramu. Efulumya okuddamu ng'esinziira ku ngeri ze yayiga mu kutendekebwa.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                }
+              ]
             }
           }
         },
@@ -809,7 +960,12 @@
               "title": "Prompt Kyekyi?",
               "text": "Prompt kiragiro oba kibuuzo ky'owa AI. Okugeza, oyinza okusaba AI  okunnyonnyola ebikwata ku photosynthesis mu Lungereza. Prompt ennyonnyofu eyamba AI okufulumya eky'okuddamu ekisinga okwegwanyiza bye wetaaga. Prompt etali nnyonnyofu eyinza okuvaamu eky'okuddamu ekitali kya bulijjo oba ekitategeerekeka bulungi. Tewetaaga ngeri ya kitalo ey'ekikugu kuwandiika prompt. Olulimi lwa bulijjo olw'ennaku zonna lutera okuba olumala.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                }
+              ]
             }
           }
         },
@@ -840,7 +996,12 @@
               "title": "AI ekola etya ebifaananyi?",
               "text": "Ebikozesebwa bya AI ebimu bisobola okukola ebifaananyi okuva mu nnyinnyonola ewandiikibwa. Omuntu asobola okunyonyola omuntu, ekifo, ekintu, oba ebirabika, AI n'eufulumya ekifaananyi ng'esinziira ku kusaba okwo. Okugeza, omuntu asobola okusaba ekifaananyi ky'omulimi nga yekebejja ebirime. Ebinavaamu bisinziira ku nnyinnyonola gy'owadde n'ekikozesebwa kya AI ekikozeseddwa. Ebifaananyi ebifulumizibwa biyinza okuba eby'amagezi era eby'omugaso, naye biyinza okubaamu obutaffaali obw'enjawulo oba okulaga ebintu mu ngeri etali ntuufu.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                }
+              ]
             }
           }
         },
@@ -871,7 +1032,16 @@
               "title": "Generative AI gy'eyinza okuyamba",
               "text": "Generative AI esobola okuyamba mu mirimu mingi egya bulijjo. Eyinza okuyamba omuntu okuteekateeka enteekateeka y’essomo (lesson outline), okufunza ekiwandiiko ekiwanvu, okuwandiika email, oba okunnyonnyola ekintu ky’ataategeera bulungi. Era esobola okuyamba okuwa endowooza empya ng’omuntu atandika pulojekiti.\nEbikozesebwa bino biba bya mugaso nnyo abantu bwe bekenneenya n’okulambika ebyo bye bifulumya. Naye tebirina kuddira kifo kya kusalawo kw’omuntu, kulowooza kwe, oba okwebuuza ku bakugu ng’omulimu gwetaaga obukugu obw’enjawulo.",
               "stage": "approved",
-              "keyTerms": []
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze."
+                },
+                {
+                  "term": "AI etondawo ebintu ebipya",
+                  "explanation": "Generative AI ge magezi ga kompyuta agalina obusobozi okutondawo ebintu ebipya ebibadde tebiriiwo—ng'okuwandiika emboozi, okukuba ebifaananyi, okuyiiya ennyimba, oba okukola vidiyo—ng'esinziira ku by'ogisabye."
+                }
+              ]
             }
           }
         }
