@@ -6,9 +6,11 @@ import { fileURLToPath } from "node:url";
 
 import {
   CONTINUE_LUG,
+  KEY_WORDS_LUG,
   NOT_AVAILABLE_LUG,
   cardFacts,
   continueLabel,
+  keyWordsLabel,
   notAvailableMessage,
   progressFacts,
 } from "./copy.js";
@@ -35,6 +37,12 @@ test("the not-available message is Andy's sentence, still visually bracketed", (
   assert.match(NOT_AVAILABLE_LUG, /^\[.+\]$/);
   assert.equal(notAvailableMessage("lug"), NOT_AVAILABLE_LUG);
   assert.equal(notAvailableMessage("eng"), "This lesson is not available.");
+});
+
+test("the key words label waits for Andy's Luganda", () => {
+  assert.equal(keyWordsLabel("lug"), KEY_WORDS_LUG);
+  assert.match(KEY_WORDS_LUG, /^\[LUG: .+\]$/);
+  assert.equal(keyWordsLabel("eng"), "Key words");
 });
 
 function sourceFiles(dir) {

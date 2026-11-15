@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import KeyWords from "../KeyWords.js";
 import { routeHash } from "../router.js";
 import TopBar from "./TopBar.jsx";
 
@@ -49,6 +50,7 @@ export default function Lesson({
               {line}
             </p>
           ))}
+          <KeyWords lesson={lesson} lang={lang} />
         </article>
         <button
           type="button"

@@ -5,6 +5,7 @@ import {
   LANGUAGE_KEY,
   PROGRESS_KEY,
   createContentApi,
+  normalizeCourse,
   normalizeProgress,
   readingMinutes,
 } from "./contentApi.js";
@@ -83,3 +84,65 @@ test("a corrupt saved language falls back to Luganda", () => {
   const storage = memoryStorage({ [LANGUAGE_KEY]: "sw" });
   assert.equal(createContentApi({ storage }).getLanguage(), "lug");
 });
+
+function rawLesson(engTerms, lugTerms) {
+  return {
+    id: "M1L1",
+    order: 1,
+    keyTerms: ["AI", " "],
+    versions: {
+      eng: { title: "Title", text: "Text.", stage: "approved", keyTerms: engTerms },
+      lug: { title: "Title", text: "Text.", stage: "approved", keyTerms: lugTerms },
+    },
+  };
+}
+
+function rawCourse(raw) {
+  return {
+    modules: [
+      {
+        id: "M1",
+        order: 1,
+        versions: {
+          eng: { name: "Module", stage: "approved" },
+          lug: { name: "Module", stage: "approved" },
+        },
+        lessons: [raw],
+      },
+    ],
+  };
+}
+
+test("per-language key terms keep term and explanation and drop broken entries", () => {
+  const course = normalizeCourse(
+    rawCourse(
+      rawLesson(
+        [
+          { term: "AI", explanation: "Computer systems that can think." },
+          { term: "", explanation: "No term." },
+          { term: "AI", explanation: "  " },
+          "not an entry",
+        ],
+        [{ term: "LUG_TERM", explanation: "LUG_EXPLANATION" }],
+      ),
+    ),
+  );
+
+  const lesson = course.modules[0].lessons[0];
+  assert.deepEqual(lesson.keyTerms, ["AI"]);
+  assert.deepEqual(lesson.versions.eng.keyTerms, [
+    { term: "AI", explanation: "Computer systems that can think." },
+  ]);
+  assert.deepEqual(lesson.versions.lug.keyTerms, [
+    { term: "LUG_TERM", explanation: "LUG_EXPLANATION" },
+  ]);
+});
+
+test("older site data without per-language key terms normalises to empty lists", () => {
+  const course = normalizeCourse(rawCourse(rawLesson(undefined, undefined)));
+
+  const lesson = course.modules[0].lessons[0];
+  assert.deepEqual(lesson.versions.eng.keyTerms, []);
+  assert.deepEqual(lesson.versions.lug.keyTerms, []);
+});
+

@@ -498,6 +498,44 @@ a {
   margin-bottom: 0;
 }
 
+/* Key words, inside the cream reading card */
+
+.key-words {
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+
+.key-words-title {
+  margin: 0 0 0.6rem;
+  color: var(--copper);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.key-words-list {
+  margin: 0;
+}
+
+.key-words-term {
+  margin: 0;
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.key-words-explain {
+  margin: 0.15rem 0 0.9rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.key-words-list > :last-child {
+  margin-bottom: 0;
+}
+
 .finish-check {
   font-size: 1.4rem;
   line-height: 1;

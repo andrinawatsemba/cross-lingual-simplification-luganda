@@ -35,6 +35,20 @@ function keyTerms(value) {
   return Array.isArray(value) ? value.filter((term) => typeof term === "string" && term.trim() !== "") : [];
 }
 
+function keyTermEntries(value) {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((entry) => ({
+      term: text(entry?.term),
+      explanation: text(entry?.explanation),
+    }))
+    .filter((entry) => entry.term && entry.explanation);
+}
+
+function versionTerms(version) {
+  return version && version.stage === "approved" ? keyTermEntries(version.keyTerms) : [];
+}
+
 function normalizeLesson(raw, moduleId) {
   const id = text(raw?.id);
   const versions = raw?.versions ?? {};
@@ -49,8 +63,18 @@ function normalizeLesson(raw, moduleId) {
     order: order(raw.order),
     keyTerms: keyTerms(raw.keyTerms),
     versions: {
-      eng: { title: engTitle, text: engText, stage: "approved" },
-      lug: { title: lugTitle, text: lugText, stage: "approved" },
+      eng: {
+        title: engTitle,
+        text: engText,
+        stage: "approved",
+        keyTerms: versionTerms(versions.eng),
+      },
+      lug: {
+        title: lugTitle,
+        text: lugText,
+        stage: "approved",
+        keyTerms: versionTerms(versions.lug),
+      },
     },
   };
 }
