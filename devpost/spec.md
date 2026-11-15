@@ -30,7 +30,7 @@ PRD ref: `prd.md > The Core Journey`.
 2. `contentApi` validates the file and exposes modules, lessons and lookups by id to the screens. No screen fetches data, reads JSON or parses the hash itself.
 3. The welcome screen (`#/`) shows the three compressed images from `web/src/assets/`.
 4. Tapping `tugende tusome` moves to `#/course`; the course button goes to `#/modules`, a module to `#/module/<id>`, and a lesson to `#/lesson/<id>`. Each navigation adds a history entry.
-5. Opening a lesson shows the Luganda version's title and text (`stage: approved`). The language switch shows the English version. It is one language at a time, and the whole app follows the switch.
+5. Opening a lesson shows the Luganda version's title and text (`stage: approved`), with its key words panel underneath. The language switch shows the English version and its own key words. It is one language at a time, and the whole app follows the switch.
 6. A lesson opened directly by link is checked against approved-only data: an approved id shows the lesson; a missing or unapproved id shows the not-available screen, never a draft.
 7. **Finish lesson** writes the lesson id and `lastModule` into `localStorage`, then returns to `#/module/<id>`.
 8. The phone Back button goes to the previous screen. On a direct deep link, the app seeds the parent screen as the previous entry, so Back stays inside Soma.
@@ -38,13 +38,21 @@ PRD ref: `prd.md > The Core Journey`.
 10. If `modules` is empty or the file is missing, the site shows "Amasomo gategekebwa" and nothing else.
 
 **You review a lesson**
-1. `prototype/review.py` reads both CSVs and groups lessons by module, drafts first.
+1. `prototype/review.py` reads all three CSVs and groups lessons by module, drafts first.
 2. You open a lesson: English left, Luganda right (`edited_lug` if it exists, else `draft_lug`), key-term strip below.
 3. **Save edits** writes the text box into `edited_lug` (or `title_lug_edited`) and leaves everything else untouched.
 4. **Approve** copies `edited_lug` into `approved_lug`, copies `title_lug_edited` into `title_lug_approved`, and sets the lesson `status` to `approved`.
 5. **Unpublish** sets the lesson `status` back to `draft` and keeps the approved text stored.
 6. Editing an approved lesson changes only the working-copy fields; the learner keeps the last approved text, and the list shows `Approved, edited since`.
 7. After Approve or Unpublish, the page exports immediately and shows `Site data updated: N lessons live.` Save edits does not export. If the export fails, the approval is already saved, a warning says the site data did not update, and it names `python -m src.export_approved` as the fallback.
+
+**You review a key term**
+1. The sidebar switches the review page to the Glossary view, which lists every term with its status and handling choice.
+2. You open a term: the English term and explanation are on the left; on the right are the handling choice, the Luganda term box (working copy if present) and the Luganda explanation box (your working copy if present, else the NLLB draft).
+3. **Save edit** writes `handling`, `term_lug_edited` and `explain_lug_edited` and never exports.
+4. **Approve** refuses an empty handling choice or an empty Luganda term or explanation. Otherwise it copies both working copies into the approved columns, sets the term `status`, and exports immediately.
+5. **Unpublish** sets the term back to `draft` and keeps the approved Luganda; learners stop seeing it at once.
+6. If a term stays in English, you type the English word (or English plus a bracketed Luganda hint) into the Luganda term box and approve it like any other term. `handling` records that decision but never changes what is displayed.
 
 ## Stack
 
@@ -103,13 +111,13 @@ Carried forward from `prd.md > Look and Feel` and `scope.md > Inspiration & Iden
 ## Components
 
 ### Shared content store — `src/course_store.py`
-Reads and writes `content/modules.csv` and `content/course.csv`.
-- `load_modules()` / `load_lessons()` — read with all columns as text, check the expected headers, and raise a clear error if a file or column is missing.
-- `learner_modules()` / `learner_lessons(module_id)` — return only approved rows and only the approved fields. This is the kernel; the Stage 0 learner app and the export both go through it.
+Reads and writes `content/modules.csv`, `content/course.csv` and `content/glossary.csv`.
+- `load_modules()` / `load_lessons()` / `load_glossary_terms()` — read with all columns as text, check the expected headers, and raise a clear error if a file or column is missing.
+- `learner_modules()` / `learner_lessons(module_id)` / `learner_terms()` — return only approved rows and only the approved fields. This is the kernel; the Stage 0 learner app and the export both go through it. A term is visible only when its row is approved and both `term_lug_approved` and `explain_lug_approved` are non-empty.
 - `review_rows()` — the full rows for the review page, grouped by module with drafts first.
-- `save_lesson_edit()` / `save_module_edit()` — write the working-copy fields only.
-- `approve_lesson()` / `approve_module()` — copy working copies into approved fields, set status, set `reviewed_at`.
-- `unpublish_lesson()` — set status `draft`, keep the approved text.
+- `save_lesson_edit()` / `save_module_edit()` / `save_term_edit()` — write the working-copy fields only.
+- `approve_lesson()` / `approve_module()` / `approve_term()` — copy working copies into approved fields, set status, set `reviewed_at`. `approve_term()` refuses an empty or unknown `handling`, an empty Luganda term, or an empty Luganda explanation.
+- `unpublish_lesson()` / `unpublish_term()` — set status `draft`, keep the approved text.
 - `reset_lesson_to_draft()` / `reset_module_to_draft()` — reload the NLLB draft into the editor.
 - Every write goes to a temporary file and is then swapped into place, so a crash cannot leave a half-written CSV.
 - The CSVs may start with a byte-order mark because they were edited in a spreadsheet; reading them with `utf-8-sig` keeps the first column name intact.
@@ -119,17 +127,20 @@ PRD ref: `prd.md > Review page`, `prd.md > Learner app`.
 ### Draft translator — `src/translate_course.py`
 Fills the empty Luganda draft cells with NLLB, and does nothing else.
 - `--model` takes `base` (default) or `finetuned`, and picks `models.nllb` or `models.nllb_finetuned` from `config/settings.yaml`.
-- For each lesson it drafts `draft_lug` from `text_en` and `title_lug_draft` from `title_en`; for each module it drafts `module_lug_draft` from `module_en`.
-- It fills only cells that are empty. It never writes `edited_lug`, `approved_lug`, `title_lug_edited`, `title_lug_approved`, `module_lug_edited` or `module_lug_approved`, and never changes `status`.
+- For each lesson it drafts `draft_lug` from `text_en` and `title_lug_draft` from `title_en`; for each module it drafts `module_lug_draft` from `module_en`; for each glossary row it drafts `explain_lug_draft` from `explain_en`.
+- It never drafts the Luganda term form: whether a term is translated or kept in English is Andy's decision.
+- It fills only cells that are empty. It never writes `edited_lug`, `approved_lug`, `title_lug_edited`, `title_lug_approved`, `module_lug_edited`, `module_lug_approved`, `term_lug_edited`, `term_lug_approved`, `explain_lug_edited`, `explain_lug_approved`, or `handling`, and never changes `status`.
 - Translation runs on Kaggle (see **Where It Runs**). Locally the script is tested with a fake translator function, so no model is loaded on this laptop.
 
 PRD ref: `prd.md > The Core Journey` (Andy's path 1), `prd.md > Look and Feel` (Luganda titles follow the switch).
 
 ### Export — `src/export_approved.py`
 One command, `python -m src.export_approved`, turns the CSVs into the only file the learner site reads. The same work is available as a function, `export_approved()`, so the review page can call it.
-- Reads both CSVs through `src/course_store.py` and writes `web/public/data/approved.json` atomically (temporary file, then swap). That file is committed to the private repo; it is the site's data.
+- Reads all three CSVs through `src/course_store.py` and writes `web/public/data/approved.json` atomically (temporary file, then swap). That file is committed to the private repo; it is the site's data.
 - Selects only visible modules and lessons: a module with `status=approved`, a non-empty approved Luganda name, and at least one visible lesson; a lesson with `status=approved` and a non-empty `approved_lug`.
 - Emits an English version and a Luganda version per module and lesson, each an object with its text (or name) and `stage: "approved"`. The Luganda title falls back to the English title when `title_lug_approved` is empty, matching the Stage 0 app.
+- Adds `keyTerms` to each lesson version as a list of `{term, explanation}` objects. The English list uses `term_en` and `explain_en` for every term in `key_terms`. The Luganda list is built only from approved glossary rows whose `term_lug_approved` and `explain_lug_approved` are both non-empty — for every `handling` value — and a term that is not approved there is simply left out of the Luganda list, never replaced with English or a placeholder.
+- Keeps the lesson-level `keyTerms` list of English strings unchanged for backward compatibility.
 - Copies approved values only. `draft_lug`, `edited_lug`, `title_lug_draft`, `title_lug_edited`, `module_lug_draft`, `module_lug_edited`, the CSV `status` column and `reviewed_at` never appear in the file.
 - Zero approved lessons is still a valid file: `"modules": []`.
 - Returns the number of lessons written, which the review page uses in its message.
@@ -143,15 +154,17 @@ PRD ref: `prd.md > What We're Building`, `scope.md > The POC Boundary` (Stage 1 
 The small layer the review page calls after a decision, so the flow is testable without Streamlit.
 - `approve_and_export(lesson_id)` saves the approval through `course_store`, then calls `export_approved()`.
 - `unpublish_and_export(lesson_id)` does the same for Unpublish.
+- `approve_term_and_export(term_id)` / `unpublish_term_and_export(term_id)` do the same for a glossary entry.
 - Each returns `{ok, lessons, error}`: `lessons` is the live count on success; on failure `error` carries a short message for the page.
 - A failed export never rolls back the approval or the unpublish — the CSV decision stands, and the learner site keeps the last good `approved.json`.
-- `save_lesson_edit` is not part of these actions and never triggers an export.
+- `save_lesson_edit` and `save_term_edit` are not part of these actions and never trigger an export.
 
 PRD ref: `prd.md > Review page` (Approving and unpublishing).
 
 ### Content API — `web/src/contentApi.js`
 The only module the screens use for data.
 - Fetches `/data/approved.json` once, validates it, and exposes plain objects: the course, modules, a module's lessons, and one lesson.
+- Keeps each lesson version's `keyTerms` as a list of `{term, explanation}` objects, dropping entries missing either part; older site data without them normalises to an empty list.
 - Exposes lookups by id (`getModuleById`, `getLessonById`) that return only approved modules or lessons, or `null`. Route resolution uses these, so a draft id can never resolve.
 - Owns the learner's language choice and progress: reads and writes `localStorage` (`soma.language` and `soma.progress`), treats missing or corrupt values as Luganda and empty progress.
 - A missing or malformed `approved.json` returns an empty course, so the site shows the preparation screen instead of an error.
@@ -171,8 +184,8 @@ PRD ref: `prd.md > Learner app` (Links and Back), `prd.md > States and Boundarie
 
 ### Placeholder text — never content
 - One constant, `NOT_AVAILABLE_LUG` in `web/src/copy.js`, holds Andy's sentence exactly: `[Lino Essomo Teliliwo: This lesson is not available.]` (supplied 2026-11-12). The square brackets are part of her wording; the dashed outline and muted text are the screen's style, so it reads as a message rather than lesson content.
-- Any Luganda the interface still needs but Andy has not supplied keeps the `[LUG:` placeholder form. `CONTINUE_LUG` is the one left, and it is the only string in `web/src/` allowed to contain `[LUG:`.
-- `copy.js` exports the labels for both languages (including the back label, `Emabega` / "Back") and `notAvailableMessage(lang)`: Andy's sentence for `"lug"`, "This lesson is not available." for `"eng"`. The screen only renders what those exports return.
+- Any Luganda the interface still needs but Andy has not supplied keeps the `[LUG:` placeholder form. `CONTINUE_LUG` (the Continue card) and `KEY_WORDS_LUG` (the key words panel heading) are the two left, and `web/src/copy.js` is the only file allowed to contain `[LUG:`.
+- `copy.js` exports the labels for both languages (including the back label, `Emabega` / "Back"), `notAvailableMessage(lang)` and `keyWordsLabel(lang)`: Andy's sentence and heading for `"lug"`, plain English for `"eng"`. The screens only render what those exports return.
 - It renders only on the not-available screen, only in Luganda mode. It never appears in a lesson title or body and is never stored in `localStorage` or `approved.json`.
 - `src/export_approved.py` refuses any content value containing `[LUG:` and names the CSV column, so a forgotten placeholder can never reach learners.
 - Tests: `notAvailableMessage` returns Andy's exact sentence only for Luganda and plain English otherwise; a source scan finds `[LUG:` in `copy.js` only; the export rejects it.
@@ -194,7 +207,7 @@ React + Vite, plain CSS. `App.jsx` holds the current screen (`welcome`, `home`, 
 - Course home: tagline, `Okumanya Manyi`, `emisomo`, brain image, course button.
 - Modules: visible modules from `contentApi`, in order.
 - Lesson list: titles in the chosen language, tick for completed, done/total progress.
-- Lesson: one language at a time with a single switch button, text in the chosen version, **Maliriza essomo** at the bottom.
+- Lesson: one language at a time with a single switch button, text in the chosen version, a small **Key words** panel under the text showing each term in bold with its explanation directly below (current language only, hidden when empty), and **Maliriza essomo** at the bottom.
 - Not available: the friendly card with the `Emabega` back button and the placeholder/English message from `copy.js`; it never receives lesson text.
 - Empty state: when no module or lesson is visible, `Amasomo gategekebwa`.
 - Start fresh in the same place as today, behind a confirmation; it clears only progress.
@@ -216,6 +229,7 @@ One Streamlit file. The list groups lessons by module and sorts drafts first. Ea
 - Save edits writes the working copy only; it never triggers an export.
 - Approve and Unpublish call `src/review_actions.py`. On success the page shows `Site data updated: N lessons live.` (`1 lesson live` when the count is one). On failure it shows a clear warning: the approval is saved, the site data did not update, and Andy should run `python -m src.export_approved`. Nothing is rolled back.
 - Status tags: Draft, Approved, `Approved, edited since` (working copy differs from the approved field).
+- Glossary view, chosen in the sidebar: a list of every term with its status and `handling` choice; opening one shows the English term and explanation beside a `handling` choice and the Luganda term and explanation boxes (working copy if present, else the NLLB explanation). Save edit writes the working copy only and never exports; Approve and Unpublish call `src/review_actions.py` and export immediately. Approve refuses an empty handling choice or an empty Luganda term or explanation.
 
 PRD ref: `prd.md > Review page`.
 
@@ -228,15 +242,19 @@ PRD ref: `prd.md > Review page`.
 
 PRD ref: `prd.md > Look and Feel`.
 
-### Tests — `tests/test_review_actions.py`, `tests/test_export_approved.py`, `tests/test_learner_visibility.py`, `tests/test_review_flow.py`, `tests/test_progress.py`, `tests/test_translation_script.py`
+### Tests — `tests/test_review_actions.py`, `tests/test_export_approved.py`, `tests/test_glossary_store.py`, `tests/test_glossary_review.py`, `tests/test_learner_visibility.py`, `tests/test_review_flow.py`, `tests/test_progress.py`, `tests/test_translation_script.py`
 - Approve exports: `approve_and_export` sets the approval in the CSV and writes `approved.json`; the returned `lessons` count matches the lessons in the file.
 - Unpublish exports: `unpublish_and_export` removes the lesson from the file and returns the smaller count.
 - Save edits does not export: after `save_lesson_edit`, the `approved.json` bytes are unchanged and no export is attempted.
 - Export failure keeps the decision: with the export writer forced to raise, the lesson is still approved in the CSV, the action returns `ok: False` with an error, the old `approved.json` is untouched, and the manual `python -m src.export_approved` still succeeds afterwards.
 - Manual fallback: the CLI writes the same file from temporary content.
 - Export: with temporary CSVs holding an approved lesson, a draft lesson and an approved lesson with an edited working copy, the exported JSON contains the approved lesson only; no draft or working-copy text, no `status` or `reviewed_at` key appears anywhere in the file.
+- Export, key terms: English versions carry `{term, explanation}` for every lesson term; Luganda versions carry only glossary entries whose row is approved and whose Luganda term and explanation are both non-empty, for all three `handling` values; an entry with only the term approved is left out. A glossary placeholder in any language stops the export.
+- Glossary store: only empty cells load as `""` (not NaN), save edit leaves draft and approval untouched, approve copies both Luganda sides and sets `reviewed_at`, approve refuses an empty handling, an empty term or an empty explanation, unpublish keeps the approved Luganda, and an unknown term is refused.
+- Glossary review: Approve exports the term immediately; Unpublish removes it from the site but keeps the approved Luganda; a missing handling keeps the term draft and leaves the site file untouched; Save edit never exports.
 - The committed site file, exact path: the safety test reads the real `web/public/data/approved.json` without writing to it, checks every key against an allow-list of approved-only keys, checks every version says `stage: "approved"`, and fails if a draft, working-copy, status or review-date key appears.
-- The committed site file is current: a fresh export from `content/` into a temporary folder must equal the committed file; if it differs, the test fails and names `python -m src.export_approved`.
+- The committed site file is current: a fresh export from `content/` into a temporary folder must equal the committed file (line endings normalised); if it differs, the test fails and names `python -m src.export_approved`.
+- Key words panel: `web/src/KeyWords.test.js` renders the panel in both languages and proves it renders nothing when the current language has no approved entries; `contentApi` normalises `{term, explanation}` entries and drops incomplete ones.
 - Default output path: the export's default destination is exactly `web/public/data/approved.json`.
 - Export, zero approved: with lessons present but none approved, the file is still written and the `modules` list is empty — a valid file the site can read.
 - Export, multilingual shape: each included module and lesson has an English and a Luganda version, each marked `stage: "approved"`, and the Luganda title falls back to English when the approved title is empty.
@@ -245,7 +263,7 @@ PRD ref: `prd.md > Look and Feel`.
 - Zero approved lessons: with lessons present but none approved, the Streamlit learner view is empty — no error and no draft.
 - Hidden module: a module without an approved name or without approved lessons never appears.
 - Review flow: save edits leaves approved untouched; approve copies working copy; unpublish hides the lesson; reset restores the NLLB draft; an empty draft opens an empty box with the note.
-- Translation script: a fake translator returns a fixed marker; only empty draft cells are filled (lesson text, titles, module names), and edited or approved fields are never changed. The test never imports torch or transformers.
+- Translation script: a fake translator returns a fixed marker; only empty draft cells are filled (lesson text, titles, module names, glossary explanations), and edited or approved fields are never changed. The test never imports torch or transformers.
 - Progress (Stage 0): finish, reload, and start fresh behave as described.
 - Key terms: a missing glossary term is flagged; a present one is not.
 - Tests build their own temporary files and never write to `content/` or to `web/public/data/`.
@@ -294,11 +312,31 @@ PRD ref: `prd.md > Features and Behavior`, `scope.md > The POC Boundary`.
 | `key_terms` | glossary terms found in the lesson |
 | `reviewed_at` | last approval date |
 
+### `content/glossary.csv` — one row per glossary term
+
+| column | meaning |
+|---|---|
+| `term_id` | short slug, e.g. `machine-learning` |
+| `term_en` | the English term, matched exactly against `key_terms` |
+| `explain_en` | plain-English explanation; no approval needed |
+| `handling` | Andy's decision: `translated`, `kept_english` or `kept_english_with_hint`; a record only, it does not change what is displayed |
+| `term_lug_draft` | reserved for a model draft of the term form; empty today, because NLLB does not draft term forms |
+| `term_lug_edited` | Andy's working copy of the term |
+| `term_lug_approved` | the term learners may see |
+| `explain_lug_draft` | explanation NLLB drafted from `explain_en` |
+| `explain_lug_edited` | Andy's working copy of the explanation |
+| `explain_lug_approved` | the explanation learners may see |
+| `status` | `draft` or `approved` |
+| `reviewed_at` | last approval date |
+
+All 23 terms used in `course.csv` have a row, and no row is unused. Every Luganda cell starts empty; NLLB fills only empty `explain_lug_draft` cells on Kaggle, and only Andy writes the edited and approved cells.
+
 ### Visibility rules
 - A module is visible when `status` is `approved`, `module_lug_approved` is not empty, and at least one of its lessons is visible.
 - A lesson is visible when its `status` is `approved` and `approved_lug` is not empty.
-- The export reads only `approved_lug`, `title_lug_approved`, `module_lug_approved`, `title_en`, `text_en`, `module_en`, and `key_terms`; the Stage 0 Streamlit app reads the same approved fields through `course_store`. Neither reads `draft_lug`, `edited_lug`, any `*_draft`, or any `*_edited` for learner output.
-- The review page never writes `draft_lug`, `title_lug_draft`, or `module_lug_draft`.
+- A glossary term is visible in Luganda when its `status` is `approved`, `term_lug_approved` is not empty, and `explain_lug_approved` is not empty. This holds for every `handling` value; `handling` is only a record of Andy's decision.
+- The export reads only approved fields plus the English source fields (`title_en`, `text_en`, `module_en`, `term_en`, `explain_en`, `key_terms`); the Stage 0 Streamlit app reads the same approved fields through `course_store`. Neither reads `draft_lug`, `edited_lug`, any `*_draft`, or any `*_edited` for learner output.
+- The review page never writes `draft_lug`, `title_lug_draft`, `module_lug_draft` or `explain_lug_draft`.
 
 ### `web/public/data/approved.json` — the learner site's only data file
 Shape (values are placeholders, not real content):
@@ -322,8 +360,22 @@ Shape (values are placeholders, not real content):
           "order": 1,
           "keyTerms": ["<English glossary term>"],
           "versions": {
-            "eng": { "title": "<English title>", "text": "<English text>", "stage": "approved" },
-            "lug": { "title": "<approved Luganda title>", "text": "<approved Luganda text>", "stage": "approved" }
+            "eng": {
+              "title": "<English title>",
+              "text": "<English text>",
+              "stage": "approved",
+              "keyTerms": [
+                { "term": "<English term>", "explanation": "<plain-English explanation>" }
+              ]
+            },
+            "lug": {
+              "title": "<approved Luganda title>",
+              "text": "<approved Luganda text>",
+              "stage": "approved",
+              "keyTerms": [
+                { "term": "<approved Luganda term>", "explanation": "<approved Luganda explanation>" }
+              ]
+            }
           }
         }
       ]
@@ -333,7 +385,8 @@ Shape (values are placeholders, not real content):
 ```
 
 - Stage 1 writes `stage: "approved"` on every version. The shape leaves room for `draft` and `edited` versions later, but the exporter never emits them.
-- No `status`, `reviewed_at`, draft or working-copy key appears anywhere in the file.
+- `versions.<lang>.keyTerms` is always present; it is an empty list for a lesson whose terms have no approved Luganda. The lesson-level `keyTerms` list of English strings is kept from the first export, unchanged.
+- No `status`, `reviewed_at`, `handling`, draft or working-copy key appears anywhere in the file.
 - With nothing approved, the file is valid and reads `"modules": []`.
 - The file is generated by `src/export_approved.py`, never edited by hand.
 
@@ -360,7 +413,8 @@ Shape (values are placeholders, not real content):
 cross-lingual-simplification-luganda/
 ├── content/
 │   ├── modules.csv            # module names, three Luganda stages
-│   └── course.csv             # lessons, three Luganda stages
+│   ├── course.csv             # lessons, three Luganda stages
+│   └── glossary.csv           # key terms and explanations, three Luganda stages
 ├── data/
 │   └── progress.json          # Stage 0 device progress (gitignored)
 ├── prototype/
@@ -390,14 +444,18 @@ cross-lingual-simplification-luganda/
 │       ├── router.js          # hash routes, history, route resolution
 │       ├── router.test.js     # node:test, run with npm test
 │       ├── contentApi.js      # the only data doorway for screens
-│       ├── copy.js            # UI labels; holds the one [LUG: ...] placeholder
+│       ├── copy.js            # UI labels; holds the [LUG: ...] placeholders
 │       ├── copy.test.js       # node:test for the placeholder guard
+│       ├── KeyWords.js        # small term + explanation panel for a lesson
+│       ├── KeyWords.test.js   # node:test, renders both languages and empty
 │       ├── screens/           # welcome, home, modules, lessons, lesson, not available
 │       ├── styles.css         # mobile-first design system
 │       └── assets/            # compressed logo, teacher, AI brain
 ├── tests/
 │   ├── test_review_actions.py
 │   ├── test_export_approved.py
+│   ├── test_glossary_store.py
+│   ├── test_glossary_review.py
 │   ├── test_learner_visibility.py
 │   ├── test_review_flow.py
 │   ├── test_progress.py

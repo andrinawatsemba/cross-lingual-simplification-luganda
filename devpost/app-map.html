@@ -158,22 +158,24 @@
   <figure>
     <svg viewBox="0 0 900 250" role="img" aria-labelledby="flow-title flow-desc">
       <title id="flow-title">Data flow from the CSVs through the export gate to the React screens</title>
-      <desc id="flow-desc">content/modules.csv and content/course.csv feed src/export_approved.py, which writes web/public/data/approved.json. The React app loads it through contentApi.js and renders screens chosen by the hash router.</desc>
+      <desc id="flow-desc">content/modules.csv, content/course.csv and content/glossary.csv feed src/export_approved.py, which writes web/public/data/approved.json. The React app loads it through contentApi.js and renders screens chosen by the hash router, including the Key words panel on a lesson.</desc>
       <defs>
         <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
           <path d="M0,0 L8,4 L0,8 z" fill="#5d6b74" />
         </marker>
       </defs>
       <g font-family="Verdana, Arial, sans-serif" font-size="12">
-        <rect x="8" y="60" width="150" height="66" rx="10" fill="#f2ebdd" stroke="#ddcfb4" />
-        <text x="83" y="86" text-anchor="middle" fill="#1c2a33">content/modules.csv</text>
-        <text x="83" y="104" text-anchor="middle" fill="#5d6b74">content/course.csv</text>
-        <text x="83" y="119" text-anchor="middle" fill="#5d6b74">draft · edited · approved</text>
+        <rect x="8" y="46" width="150" height="96" rx="10" fill="#f2ebdd" stroke="#ddcfb4" />
+        <text x="83" y="70" text-anchor="middle" fill="#1c2a33">content/modules.csv</text>
+        <text x="83" y="86" text-anchor="middle" fill="#5d6b74">content/course.csv</text>
+        <text x="83" y="103" text-anchor="middle" fill="#5d6b74">content/glossary.csv</text>
+        <text x="83" y="122" text-anchor="middle" fill="#5d6b74">draft · edited · approved</text>
 
-        <rect x="205" y="52" width="168" height="82" rx="10" fill="#f0faf8" stroke="#3fbfaf" stroke-width="2" />
-        <text x="289" y="78" text-anchor="middle" fill="#0c2334" font-weight="bold">src/export_approved.py</text>
-        <text x="289" y="98" text-anchor="middle" fill="#1c2a33">keeps approved rows only</text>
-        <text x="289" y="114" text-anchor="middle" fill="#1c2a33">refuses [LUG: placeholders</text>
+        <rect x="205" y="46" width="168" height="96" rx="10" fill="#f0faf8" stroke="#3fbfaf" stroke-width="2" />
+        <text x="289" y="70" text-anchor="middle" fill="#0c2334" font-weight="bold">src/export_approved.py</text>
+        <text x="289" y="90" text-anchor="middle" fill="#1c2a33">keeps approved rows only</text>
+        <text x="289" y="106" text-anchor="middle" fill="#1c2a33">key words gated too</text>
+        <text x="289" y="122" text-anchor="middle" fill="#1c2a33">refuses [LUG: placeholders</text>
 
         <rect x="420" y="60" width="176" height="66" rx="10" fill="#f2ebdd" stroke="#ddcfb4" />
         <text x="508" y="86" text-anchor="middle" fill="#1c2a33">web/public/data</text>
@@ -199,7 +201,7 @@
     </svg>
   </figure>
   <div class="gate">
-    <strong>The gate is the kernel.</strong> The site cannot show a draft because drafts are not in the file. <code>src/export_approved.py</code> builds it from rows that are approved and have approved Luganda, and it refuses any content containing <code>[LUG:</code>. Tests: <code>tests/test_export_approved.py</code> and <code>web/src/copy.test.js</code>.
+    <strong>The gate is the kernel.</strong> The site cannot show a draft because drafts are not in the file. <code>src/export_approved.py</code> builds it from rows that are approved and have approved Luganda, and it refuses any content containing <code>[LUG:</code>. Key words pass the same gate twice: the English list always comes from <code>term_en</code> and <code>explain_en</code>, while a Luganda entry appears only when the term row is approved and both approved Luganda cells are filled. Tests: <code>tests/test_export_approved.py</code>, <code>tests/test_glossary_store.py</code> and <code>web/src/copy.test.js</code>.
   </div>
 </section>
 
@@ -222,7 +224,7 @@
       </tr>
       <tr>
         <td><span class="file">web/src/contentApi.js</span></td>
-        <td>The only doorway to data. Loads <code>approved.json</code>, estimates reading time, and reads/writes <code>soma.progress</code> and <code>soma.language</code>.</td>
+        <td>The only doorway to data. Loads <code>approved.json</code>, estimates reading time, reads/writes <code>soma.progress</code> and <code>soma.language</code>, and keeps each language's key words as <code>{term, explanation}</code> pairs.</td>
         <td>"If it touches data or the browser's storage, it happens here."</td>
       </tr>
       <tr>
@@ -232,13 +234,18 @@
       </tr>
       <tr>
         <td><span class="file">web/src/copy.js</span></td>
-        <td>All labels for both languages, the reading facts, and Andy's not-available sentence.</td>
+        <td>All labels for both languages, the reading facts, Andy's not-available sentence, and the key words heading.</td>
         <td>"One place for words; no screen invents its own."</td>
       </tr>
       <tr>
         <td><span class="file">web/src/screens/</span></td>
         <td>Welcome, CourseHome, Modules, Lessons, Lesson, NotAvailable, TopBar, EmptyState. Each draws one screen from props.</td>
         <td>"Screens are dumb on purpose: they display what App hands them."</td>
+      </tr>
+      <tr>
+        <td><span class="file">web/src/KeyWords.js</span></td>
+        <td>Draws the Key words panel from the current language's <code>{term, explanation}</code> list, or nothing when that list is empty.</td>
+        <td>"Terms with their explanations, only in the language on screen."</td>
       </tr>
       <tr>
         <td><span class="file">web/src/visuals.js</span> + <span class="file">Art.jsx</span></td>
@@ -251,8 +258,18 @@
         <td>"A build-time tool, not part of the site."</td>
       </tr>
       <tr>
+        <td><span class="file">content/glossary.csv</span></td>
+        <td>One row per key term: English term and explanation, Andy's handling note, and the same draft/edited/approved Luganda stages the lessons use.</td>
+        <td>"The key words, with the same trust rule as the lessons."</td>
+      </tr>
+      <tr>
+        <td><span class="file">src/course_store.py</span></td>
+        <td>Reads and writes the three CSVs, keeps the three Luganda stages apart, and refuses to approve a term without a handling choice and both Luganda boxes.</td>
+        <td>"The only code that touches the CSVs."</td>
+      </tr>
+      <tr>
         <td><span class="file">src/export_approved.py</span></td>
-        <td>Reads the CSVs through <code>course_store</code>, keeps approved rows with approved Luganda, refuses <code>[LUG:</code>, writes the JSON.</td>
+        <td>Reads the CSVs through <code>course_store</code>, keeps approved rows with approved Luganda, builds the per-language key words, refuses <code>[LUG:</code>, writes the JSON.</td>
         <td>"The gate between Andy's review and the learner."</td>
       </tr>
     </tbody>
@@ -264,7 +281,8 @@
   <ol>
     <li>App resolves <code>#/lesson/m1l2</code> with <code>resolveRoute</code>. If the lesson is not in the approved file, it stops at the not-available screen.</li>
     <li><code>Lesson.jsx</code> picks <code>lesson.versions[lang]</code> — Luganda or English, one at a time. There is no mixed view.</li>
-    <li>The switch button changes <code>lang</code> in App, so titles and body change together, and the scroll position is kept.</li>
+    <li><code>KeyWords</code> draws that language's <code>{term, explanation}</code> pairs under the text: the term in bold, the explanation directly below. A language with no approved entries draws nothing, so there is never an empty box or English text in Luganda mode.</li>
+    <li>The switch button changes <code>lang</code> in App, so titles, body and key words change together, and the scroll position is kept.</li>
     <li><code>Maliriza essomo</code> calls <code>markLessonDone</code>, which writes the lesson id and its module to <code>soma.progress</code>.</li>
     <li>After the short celebration the app routes to that module's lesson list, which now shows the tick and the count.</li>
   </ol>
@@ -274,8 +292,8 @@
   <h2>Two separate data paths</h2>
   <div class="cols">
     <div>
-      <h3><span class="tag">Read only</span> Lesson content</h3>
-      <p><code>approved.json</code> → <code>contentApi.load()</code> → screens. It is static; editing a CSV does nothing until <code>python -m src.export_approved</code> runs again.</p>
+      <h3><span class="tag">Read only</span> Lesson content and key words</h3>
+      <p><code>approved.json</code> → <code>contentApi.load()</code> → screens. It is static; editing a CSV does nothing until <code>python -m src.export_approved</code> runs again. Andy's review page (<code>prototype/review.py</code>) is what writes the CSVs: its Lessons view and its Glossary view both auto-export on Approve and Unpublish, so the site file follows her decisions.</p>
     </div>
     <div>
       <h3><span class="tag">Browser only</span> Progress and language</h3>
@@ -287,7 +305,7 @@
 <section>
   <h2>Explain it in 60 seconds (presentation script)</h2>
   <div class="script">
-    <p>Soma is a small static site that shows a beginner AI course in Luganda or English, one language at a time. It never talks to a model. All it reads is one JSON file exported from the review pipeline. That file contains only lessons Andy approved, so a machine draft cannot appear on a learner's screen. Progress is kept in the browser, and every screen has a link, so Back and shared links behave like a normal site. The machine drafts come from a fine-tuned NLLB model on Kaggle; Andy approves them through a separate review page that learners never see.</p>
+    <p>Soma is a small static site that shows a beginner AI course in Luganda or English, one language at a time, with the lesson's key words and their explanations under the text. It never talks to a model. All it reads is one JSON file exported from the review pipeline. That file contains only lessons Andy approved, so a machine draft cannot appear on a learner's screen. Key words follow the same rule: an English list always, and a Luganda list only when Andy has approved both the Luganda term and its explanation. Progress is kept in the browser, and every screen has a link, so Back and shared links behave like a normal site. The machine drafts come from a fine-tuned NLLB model on Kaggle; Andy approves them through a separate review page that learners never see.</p>
   </div>
 </section>
 
@@ -298,6 +316,7 @@
     <li>Open <code>content/course.csv</code> and find the row where <code>lesson_id</code> is <code>M1L2</code>. Check two things: <code>status</code> is <code>approved</code>, and <code>approved_lug</code> is not empty. That is the whole visibility rule.</li>
     <li>Open <code>web/public/data/approved.json</code> and find <code>M1L2</code>. Notice what is missing: no <code>draft_lug</code>, no <code>edited_lug</code>, no <code>status</code>, no review date. The export drops everything learners must not see.</li>
     <li>In <code>web/src/router.test.js</code>, add one case of your own: resolve a lesson id that does not exist and assert the route is <code>notAvailable</code>. Run <code>npm test</code> inside <code>web/</code>. Delete your case afterwards, or keep it if it adds value.</li>
+    <li>Open <code>content/glossary.csv</code> and find a term from that lesson in <code>key_terms</code>. Its <code>status</code> is <code>draft</code> and its Luganda cells are empty, so English mode shows the term and its explanation while Luganda mode shows no key words at all. That is the same kernel, applied to key words.</li>
     <li>Start the site with <code>npm run dev</code> and open <code>#/lesson/m1l2</code> directly, then <code>#/lesson/zzz</code>. Say out loud which branch of <code>resolveRoute</code> produced each screen.</li>
   </ol>
   <p class="muted">Reuse this pattern for Stage 2: before trusting any new screen, ask which file it reads and which test proves a draft cannot reach it.</p>
@@ -310,12 +329,12 @@
     <li>Start the site: <code>cd web</code> then <code>npm run dev</code> (opens on <code>http://localhost:5173/</code>)</li>
     <li>Web tests: <code>npm test</code> inside <code>web/</code></li>
     <li>Build the deployable site: <code>npm run build</code> (writes <code>web/dist/</code>)</li>
-    <li>Review page (Andy only): <code>streamlit run prototype/review.py</code></li>
+    <li>Review page (Andy only): <code>streamlit run prototype/review.py</code>; the sidebar switches between Lessons and Glossary</li>
   </ul>
 </section>
 
 <footer>
-  Generated from commit <code>dd945e4</code> on <code>agent/react-plan</code>. Files and tests named here are the ones that exist in the repository.
+  Generated from the Stage 1 build (<code>715158e</code> on <code>main</code>), with the glossary and Key words panel added on <code>agent/glossary</code> (2026-11-15). Files and tests named here are the ones that exist in the repository.
 </footer>
 
 </main>

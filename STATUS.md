@@ -27,6 +27,7 @@ Last updated: 2026-11-15. Andy: tick or edit the "Check" boxes yourself. They ar
 - Stage 1 slice 5 (2026-11-13): every screen has its hash link, a direct link opens the right screen and seeds its parent so Back stays in the app, and a missing or unapproved link shows the not-available screen with Andy's sentence `[Lino Essomo Teliliwo: This lesson is not available.]`, `Emabega` and a course button. `resolveRoute` uses `sameId`, so ids match whatever the case; nothing resolves to a draft. Browser-verified: `#/lesson/m1l2` after a real load, language switch, Back, `#/lesson/NOPE`, `#/module/NOPE`, `#/nope`, Back from an unresolved link; console clean. 24 web tests and `npm run build` pass.
 - Stage 1 final review (2026-11-13): Andy walked the whole site at phone and desktop width and said it "looks good and clean". No changes requested. 24 web tests, 60 Python tests, `npm run build` and the approved-only export (3 modules, 18 lessons, all with approved Luganda) pass. `python -m src.validate_data` still flags empty `data/test_texts/texts.csv`; that is the Kaggle evaluation set, not the learner site.
 - Hosting config (2026-11-15): `wrangler.jsonc` at the repo root (`name: soma`, `compatibility_date: 2026-11-01`, static `assets` from `./web/dist`, no server code, no SPA fallback because the site uses a hash router). `npm run build` confirmed `web/dist/index.html` exists. `agent/react-plan` was merged fast-forward into `main` and `main` was pushed to `7b61f30` with Andy's OK. `web/dist/` is gitignored, so Cloudflare must run the build itself (install and `npm run build` inside `web/`) rather than serve committed output.
+- Stage 1 slice 6, glossary / key terms (2026-11-15, branch `agent/glossary`, not pushed): `content/glossary.csv` (23 terms, Andy's English explanations imported by exact `term_en` from `content/glossary_explain_en_draft.csv`, which stays untracked and undeleted), store functions with the same three-stage pattern and approve guards, per-version `keyTerms` in the export (English for all terms; Luganda only when the row is approved and both Luganda fields are non-empty, for every `handling`), the review page's Glossary view, `explain_lug_draft` drafting on Kaggle, and the lesson Key words panel. Commits: `01ec470` (CSV), `fd2ceb2` (store), `1767965` (export + re-exported `approved.json`), `7253261` (review view), `e6b4580` (translator), `da231ac` (panel). 83 Python tests, 31 web tests, `npm run build` and the Streamlit AppTest of both review views pass. `data/glossary/glossary.csv` is unchanged and still feeds the old review hint strip; `content/glossary.csv` is the trusted glossary.
 
 ## Pilot findings (Andy's own reading as a Luganda speaker)
 - NLLB alone: good Luganda, a few word mistakes ("cat" came out as a different word).
@@ -40,6 +41,7 @@ Last updated: 2026-11-15. Andy: tick or edit the "Check" boxes yourself. They ar
 - [x] 4-spec approved
 - [x] 5-build Stage 0 checklist approved, all 6 slices ticked
 - [x] 5-build Stage 1 slices 1–5 (export, publish loop, first screens, lesson reading and progress, links and not-available)
+- [x] Stage 1 slice 6: glossary / key terms (2026-11-15, `agent/glossary`, not pushed)
 - [x] Final review (2026-11-13): whole site walked, no changes requested. Pushed `agent/react-plan` to GitHub (`2c78349`).
 - [x] Code tour and app map: guided tour given and `devpost/app-map.html` committed (`7b61f30`); optional practice offered, not yet taken.
 - [x] Cloudflare static config at the root, `main` merged and pushed (`7b61f30`, 2026-11-15).
@@ -53,8 +55,11 @@ Last updated: 2026-11-15. Andy: tick or edit the "Check" boxes yourself. They ar
 - [x] Slice 5 look: checked 2026-11-13, "all is well".
 - [x] Journey: checked 2026-11-13 during the final walk (lesson, language switch, Finish, tick, reopen, Start fresh).
 - [ ] Kaggle: paste the draft cell from spec.md (`python -m src.translate_course --model base`), then review real drafts in prototype/review.py
+- [ ] Key words (slice 6): check the panel on a lesson in English, then switch to Luganda and confirm nothing shows until a term is approved; try one term in the Glossary view (Save, Approve, Unpublish).
 - [ ] **Luganda labels still to fill:**
   - `[LUG: Continue where you left off]` — the new Continue card on course home (`CONTINUE_LUG` in `web/src/copy.js`). Only the label needs Luganda; the card facts show numbers only in Luganda mode.
+  - `[LUG: Key words]` — the heading of the new key words panel on the lesson screen (`KEY_WORDS_LUG` in `web/src/copy.js`). It only appears once a lesson has an approved Luganda term.
+  - The 23 glossary terms and their explanations: `content/glossary.csv` is ready, every Luganda cell is empty, and the review page's Glossary view is where you fill them.
   (Supplied already, 2026-11-11: Emabega, Maliriza essomo, Tandika obuggya, Sazaamu, Yee, tandika buggya, Amasomo gategekebwa, Kino kijja okusiimuula by’otuseeko ku kyuma kino. 2026-11-12: `[Lino Essomo Teliliwo: This lesson is not available.]` for the not-available screen.)
 
 ## Parallel track (Andy, not the agent)
