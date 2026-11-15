@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from src.course_store import LESSON_COLUMNS, MODULE_COLUMNS
+from src.course_store import GLOSSARY_COLUMNS, LESSON_COLUMNS, MODULE_COLUMNS
 from src.export_approved import DEFAULT_OUTPUT, ExportError, export_approved
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,13 +26,35 @@ def _lesson(**values):
     return _row(LESSON_COLUMNS, **values)
 
 
-def _write(tmp_path: Path, modules, lessons) -> Path:
+def _term(**values):
+    return _row(GLOSSARY_COLUMNS, **values)
+
+
+def _default_glossary():
+    return [
+        _term(
+            term_id="ai", term_en="AI", explain_en="AI_EN_EXPLAIN",
+            handling="kept_english", term_lug_approved="AI_LUG",
+            explain_lug_approved="AI_EXPLAIN", status="approved",
+        ),
+        _term(
+            term_id="data", term_en="data", explain_en="DATA_EN_EXPLAIN",
+            handling="translated", term_lug_draft="DATA_LUG_DRAFT", status="draft",
+        ),
+    ]
+
+
+def _write(tmp_path: Path, modules, lessons, glossary=None) -> Path:
     pd.DataFrame(modules, columns=MODULE_COLUMNS).to_csv(
         tmp_path / "modules.csv", index=False, encoding="utf-8-sig"
     )
     pd.DataFrame(lessons, columns=LESSON_COLUMNS).to_csv(
         tmp_path / "course.csv", index=False, encoding="utf-8-sig"
     )
+    pd.DataFrame(
+        _default_glossary() if glossary is None else glossary,
+        columns=GLOSSARY_COLUMNS,
+    ).to_csv(tmp_path / "glossary.csv", index=False, encoding="utf-8-sig")
     return tmp_path
 
 
@@ -100,13 +122,20 @@ def test_export_contains_approved_versions_only(tmp_path):
     serialized = json.dumps(data, ensure_ascii=False)
     for forbidden in (
         "DRAFT_TEXT", "WORKING_TEXT", "DRAFT_TITLE", "WORKING_TITLE",
-        "MODULE_DRAFT_NAME", "MODULE_WORKING_NAME",
+        "MODULE_DRAFT_NAME", "MODULE_WORKING_NAME", "DATA_LUG_DRAFT",
         "draft_lug", "edited_lug", "approved_lug", "reviewed_at", "status",
     ):
         assert forbidden not in serialized
 
     lesson = data["modules"][0]["lessons"][0]
     assert lesson["keyTerms"] == ["AI", "data"]
+    assert lesson["versions"]["eng"]["keyTerms"] == [
+        {"term": "AI", "explanation": "AI_EN_EXPLAIN"},
+        {"term": "data", "explanation": "DATA_EN_EXPLAIN"},
+    ]
+    assert lesson["versions"]["lug"]["keyTerms"] == [
+        {"term": "AI_LUG", "explanation": "AI_EXPLAIN"},
+    ]
     assert lesson["versions"]["lug"]["text"] == "APPROVED_TEXT"
     assert lesson["versions"]["lug"]["stage"] == "approved"
     assert lesson["versions"]["eng"]["stage"] == "approved"
@@ -162,6 +191,77 @@ def test_placeholder_in_english_stops_the_export(tmp_path):
         export_approved(output_path=tmp_path / "approved.json", content_dir=tmp_path)
 
 
+def test_placeholder_in_a_luganda_term_stops_the_export(tmp_path):
+    modules, lessons = _one_module(
+        lesson_id="l1", title_en="One", title_lug_approved="TITLE",
+        text_en="English one", approved_lug="APPROVED_TEXT",
+        key_terms="AI", status="approved",
+    )
+    glossary = [
+        _term(
+            term_id="ai", term_en="AI", explain_en="AI_EN_EXPLAIN",
+            handling="translated", term_lug_approved="[LUG: AI]",
+            explain_lug_approved="AI_EXPLAIN", status="approved",
+        ),
+    ]
+    _write(tmp_path, modules, lessons, glossary=glossary)
+
+    with pytest.raises(ExportError, match="term_lug_approved"):
+        export_approved(output_path=tmp_path / "approved.json", content_dir=tmp_path)
+
+
+def test_placeholder_in_an_english_explanation_stops_the_export(tmp_path):
+    modules, lessons = _one_module(
+        lesson_id="l1", title_en="One", title_lug_approved="TITLE",
+        text_en="English one", approved_lug="APPROVED_TEXT",
+        key_terms="AI", status="approved",
+    )
+    glossary = [
+        _term(
+            term_id="ai", term_en="AI",
+            explain_en="[LUG: not translated yet]", handling="translated",
+            status="draft",
+        ),
+    ]
+    _write(tmp_path, modules, lessons, glossary=glossary)
+
+    with pytest.raises(ExportError, match="explain_en"):
+        export_approved(output_path=tmp_path / "approved.json", content_dir=tmp_path)
+
+
+def test_luganda_terms_need_both_approved_sides_whatever_the_handling(tmp_path):
+    modules, lessons = _one_module(
+        lesson_id="l1", title_en="One", title_lug_approved="TITLE",
+        text_en="English one", approved_lug="APPROVED_TEXT", status="approved",
+        key_terms="translated;kept english;hinted;term only;explain only",
+    )
+    base = {"explain_en": "EN", "status": "approved"}
+    glossary = [
+        _term(term_id="t1", term_en="translated", handling="translated",
+              term_lug_approved="LUG_T1", explain_lug_approved="X1", **base),
+        _term(term_id="t2", term_en="kept english", handling="kept_english",
+              term_lug_approved="LUG_T2", explain_lug_approved="X2", **base),
+        _term(term_id="t3", term_en="hinted", handling="kept_english_with_hint",
+              term_lug_approved="LUG_T3", explain_lug_approved="X3", **base),
+        _term(term_id="t4", term_en="term only", handling="translated",
+              term_lug_approved="LUG_T4", explain_lug_approved="", **base),
+        _term(term_id="t5", term_en="explain only", handling="kept_english",
+              term_lug_approved="", explain_lug_approved="X5", **base),
+    ]
+    _write(tmp_path, modules, lessons, glossary=glossary)
+    output = tmp_path / "approved.json"
+
+    export_approved(output_path=output, content_dir=tmp_path)
+
+    lesson = json.loads(output.read_text(encoding="utf-8"))["modules"][0]["lessons"][0]
+    assert [entry["term"] for entry in lesson["versions"]["lug"]["keyTerms"]] == [
+        "LUG_T1", "LUG_T2", "LUG_T3",
+    ]
+    assert [entry["term"] for entry in lesson["versions"]["eng"]["keyTerms"]] == [
+        "translated", "kept english", "hinted", "term only", "explain only",
+    ]
+
+
 def test_default_output_is_the_site_file():
     assert DEFAULT_OUTPUT == ROOT.joinpath("web", "public", "data", "approved.json")
 
@@ -180,10 +280,14 @@ def test_committed_site_file_is_approved_only():
             assert version["stage"] == "approved"
         for lesson in module["lessons"]:
             assert set(lesson) == {"id", "order", "keyTerms", "versions"}
+            assert all(isinstance(term, str) for term in lesson["keyTerms"])
             assert set(lesson["versions"]) == {"eng", "lug"}
             for version in lesson["versions"].values():
-                assert set(version) == {"title", "text", "stage"}
+                assert set(version) == {"title", "text", "stage", "keyTerms"}
                 assert version["stage"] == "approved"
+                for entry in version["keyTerms"]:
+                    assert set(entry) == {"term", "explanation"}
+                    assert entry["term"] and entry["explanation"]
 
     assert "[LUG:" not in COMMITTED.read_text(encoding="utf-8")
 
@@ -192,5 +296,8 @@ def test_committed_site_file_is_current(tmp_path):
     fresh = tmp_path / "approved.json"
     export_approved(output_path=fresh, content_dir=ROOT / "content")
 
-    if fresh.read_bytes() != COMMITTED.read_bytes():
+    # git checks the file out with CRLF on Windows; compare the JSON content.
+    fresh_bytes = fresh.read_bytes().replace(b"\r\n", b"\n")
+    committed_bytes = COMMITTED.read_bytes().replace(b"\r\n", b"\n")
+    if fresh_bytes != committed_bytes:
         pytest.fail("web/public/data/approved.json is stale; run python -m src.export_approved")

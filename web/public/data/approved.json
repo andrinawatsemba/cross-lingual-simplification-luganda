@@ -33,12 +33,31 @@
             "eng": {
               "title": "What Is Intelligence?",
               "text": "Intelligence is the ability to learn, understand information, solve problems, and make decisions. Humans use intelligence every day. For example, you use intelligence when you learn to cook a new meal. You also use it when you remember a familiar road or solve a difficult problem. Intelligence also helps us recognize things and learn from experience. Understanding human intelligence gives us a starting point for understanding artificial intelligence.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "artificial intelligence",
+                  "explanation": "Computer systems that can do things that usually need human thinking, like understanding speech or recognising pictures."
+                },
+                {
+                  "term": "intelligence",
+                  "explanation": "The ability to learn, understand and solve problems."
+                },
+                {
+                  "term": "human intelligence",
+                  "explanation": "How people learn, think, remember and decide, using their minds and experience."
+                },
+                {
+                  "term": "information",
+                  "explanation": "Facts, news or details that tell us something."
+                }
+              ]
             },
             "lug": {
               "title": "amagezi Kye Ki?",
               "text": "amagezi kwe kuba n'obusobozi obw'okuyiga, okutegeera obubaka, okugonjoola ebizibu, n'okusalawo. Abantu bakozesa amagezi buli lunaku. Ng'ekyokulabirako, osobola okukozesa amagezi ng'oyiga okufumba emmere empya. Era okikozesa bw'olowooza ku kkubo erimu oba bw'olowooza ku kizibu ekimu. Okutegeera era kutuyamba okutegeera ebintu n'okuyigira ku bintu bye tulabye. Okutegeera amagezi g'abantu kutuyamba okutegeera Obukugu bw’amagezi obukolebwa kompyuta.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         },
@@ -59,12 +78,47 @@
             "eng": {
               "title": "What Is Artificial Intelligence?",
               "text": "Artificial Intelligence, often called AI, is technology that allows computers to perform tasks that usually require human intelligence. These tasks include recognizing pictures, understanding language, finding patterns, and making predictions. AI works through computer programs and data. It can help people solve problems and complete tasks faster. However, AI is not a human being. It is a technology designed and developed by people.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "artificial intelligence",
+                  "explanation": "Computer systems that can do things that usually need human thinking, like understanding speech or recognising pictures."
+                },
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "human intelligence",
+                  "explanation": "How people learn, think, remember and decide, using their minds and experience."
+                },
+                {
+                  "term": "data",
+                  "explanation": "Pieces of information, such as words, numbers, pictures or sounds, that a computer can store and use."
+                },
+                {
+                  "term": "prediction",
+                  "explanation": "A computer's best guess about what is true or what will happen next, based on what it has learned."
+                },
+                {
+                  "term": "pattern",
+                  "explanation": "Something that repeats or looks alike, which a computer can notice in lots of examples."
+                },
+                {
+                  "term": "computer",
+                  "explanation": "A machine that follows instructions to store information and help us with work, such as writing, counting and searching."
+                },
+                {
+                  "term": "technology",
+                  "explanation": "Tools and machines that people make to solve problems and make life easier."
+                }
+              ]
             },
             "lug": {
               "title": "Amagezi agakozesebwa mu kompyuta (Artificial Intelligence) (AI) Kye Ki?",
               "text": "Artificial Intelligence, oluusi eyitibwa AI, tekinologiya aleetera kompyuta okukola emirimu egiyinza okwetaagisa omuntu okubaako ky'akolawo. Omulimu ogwo gukwata ku kumanya ebifaananyi, okutegeera olulimi, okunoonyereza ku ngeri ebintu gye bifaananamu, n'okuteebereza. AI ekola okuyitira mu programu za kompyuta n'obubaka. Kisobola okuyamba abantu okugonjoola ebizibu n'okutuukiriza emirimu mu bwangu. Kyokka, AI si muntu. Tekinologiya akolebwa abantu.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         },
@@ -83,12 +137,39 @@
             "eng": {
               "title": "AI and Human Intelligence",
               "text": "Human intelligence and artificial intelligence are not the same. People learn through experience, feelings, senses, and interactions with the world. AI systems learn patterns from data and follow instructions created by people. AI can perform some tasks faster than humans, such as checking many documents. However, humans have personal experiences, emotions, and social understanding that current AI systems do not experience in the same way.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "artificial intelligence",
+                  "explanation": "Computer systems that can do things that usually need human thinking, like understanding speech or recognising pictures."
+                },
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "human intelligence",
+                  "explanation": "How people learn, think, remember and decide, using their minds and experience."
+                },
+                {
+                  "term": "data",
+                  "explanation": "Pieces of information, such as words, numbers, pictures or sounds, that a computer can store and use."
+                },
+                {
+                  "term": "pattern",
+                  "explanation": "Something that repeats or looks alike, which a computer can notice in lots of examples."
+                },
+                {
+                  "term": "instructions",
+                  "explanation": "Clear steps that tell a person or a computer what to do."
+                }
+              ]
             },
             "lug": {
               "title": "AI(amagezi gey'ekyuma) n’Amagezi g’Obuntu",
               "text": "Endowooza y'omuntu n'endowooza ey'ekyuma si kye kimu. Abantu bayiga nga bayita mu bye bayitamu, obusobozi bw’okuwulira n’okulaba, n’enkolagana yaabwe n’ebibali mu nsi.. Enkola ya AI esobola okuyigira ku mpisa eziri mu data era n'agoberera obulagirizi obukolebwa abantu. AI esobola okukola emirimu egimu mu bwangu okusinga abantu, gamba ng'okukebera ebiwandiiko bingi. Kyokka, abantu balina bye bayitamu, engeri gye beeyisaamu, n'engeri gye bategeeramu embeera y'abantu, era enkola za AI eziriwo kati teziyitamu bintu mu ngeri y’emu n’abantu.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         },
@@ -102,12 +183,19 @@
             "eng": {
               "title": "Where Do We See AI?",
               "text": "AI is already part of many everyday activities. A phone may use AI to recognize your face or improve a photograph. A navigation app may suggest a faster route. Online shops may recommend products based on what people view. These examples show that AI is not only found in laboratories or advanced robots. It is also used in ordinary services that people interact with regularly.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                }
+              ]
             },
             "lug": {
               "title": "Tulaba Wa AI?",
               "text": "AI ekyali kitundu kya mirimu mingi egikolebwa buli lunaku. Esimu esobola okukozesa AI okumanya amaaso go oba okulongoosa ekifaananyi. App y’okulaga amakubo eyinza okuyamba okukozesa ekkubo erisinga okwanguyira. Amaduuka agali ku yintaneeti gayinza okukulaga ebintu bye gasalawo nti oyinza okwagala, okusinziira ku bintu abantu bye balaba oba bye banoonya. Ebyokulabirako bino biraga nti AI tesangibwa mu laboratory zokka oba mu roboti ez’omulembe. Era ekozesebwa mu mpeereza eza bulijjo abantu ze bakozesa buli lunaku.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         },
@@ -128,12 +216,47 @@
             "eng": {
               "title": "What Can AI Do?",
               "text": "AI can perform different tasks depending on how it is designed. It can recognize objects in pictures, convert speech into text, translate languages, and identify patterns in information. Some AI tools can answer questions or create text and images. Other systems help predict weather or detect possible problems in machines. These abilities make AI useful in many fields. The type of task depends on the data and technology used.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "data",
+                  "explanation": "Pieces of information, such as words, numbers, pictures or sounds, that a computer can store and use."
+                },
+                {
+                  "term": "pattern",
+                  "explanation": "Something that repeats or looks alike, which a computer can notice in lots of examples."
+                },
+                {
+                  "term": "technology",
+                  "explanation": "Tools and machines that people make to solve problems and make life easier."
+                },
+                {
+                  "term": "information",
+                  "explanation": "Facts, news or details that tell us something."
+                },
+                {
+                  "term": "image",
+                  "explanation": "A picture, such as a photo or a drawing, that a computer can show or understand."
+                },
+                {
+                  "term": "speech",
+                  "explanation": "Spoken words. A computer can listen to speech and turn it into text, or speak words aloud."
+                },
+                {
+                  "term": "text",
+                  "explanation": "Written words, such as a message, a sentence or a page of a book."
+                }
+              ]
             },
             "lug": {
               "title": "Kiki AI ky'Eyinza Okukola?",
               "text": "AI esobola okukola emirimu egy'enjawulo okusinziira ku ngeri gy'etegekeddwamu. Esobola okutegeera ebintu ebiri mu bifaananyi, okufuula ebigambo ebyawandiikibwa, okuvvuunula ennimi, n'okumanya engeri ebintu gye bifaananamu. Ebikozesebwa ebimu eby'obufuzi obw'obwenkanya bisobola okuddamu ebibuuzo oba okukola ebyawandiikibwa n'ebifaananyi. Enkola endala ziyamba okulagula embeera y'obudde oba okuzuula ebizibu ebiyinza okubaawo mu byuma. Obusobozi buno bufuula AI okuba ey'omuganyulo mu bifo bingi. Engeri omulimu gye gutambulamu yeesigamye ku mateeka n'e technologia ebikozesebwa.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         },
@@ -151,12 +274,35 @@
             "eng": {
               "title": "What Are the Limits of AI?",
               "text": "AI can be useful, but it is not perfect. It may misunderstand a question, produce incorrect information, or fail when given unfamiliar examples. It does not automatically know whether an answer is true. Some systems also reflect mistakes or unfair patterns in the data used to develop them. This is why people should check important AI responses. AI is a tool that can support human work, not a reason to stop thinking.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "data",
+                  "explanation": "Pieces of information, such as words, numbers, pictures or sounds, that a computer can store and use."
+                },
+                {
+                  "term": "pattern",
+                  "explanation": "Something that repeats or looks alike, which a computer can notice in lots of examples."
+                },
+                {
+                  "term": "information",
+                  "explanation": "Facts, news or details that tell us something."
+                },
+                {
+                  "term": "mistake",
+                  "explanation": "Something that is wrong or not as it should be. AI can make mistakes, so we should check its answers."
+                }
+              ]
             },
             "lug": {
               "title": "Biki AI by’etayinza kukola?",
               "text": "AI eyinza okuba ey’omugaso, naye si ntuukirivu mu buli kimu. Eyinza obutategeera bulungi kibuuzo, okuwa amawulire agatali matuufu, oba okulemererwa okukola obulungi ng’aweeba ebyokulabilako tebimanyi. Teyinza bulijjo kumanya oba eky’okuddamu ky’ewadde kituufu. Enkola za AI ezimu nazo zisobola okuddamu ensobi oba okulaga obutali bwenkanya obuli mu data eyakozesebwa mu kuzimba. Eno ye nsonga lwaki abantu balina okukebera obulungi eby’okuddamu bya AI, naddala ebyo ebikulu. AI kye kimu ku bikozesebwa ebiyinza okuyamba abantu mu mirimu gyabwe, naye tekitegeeza nti abantu balina okulekera awo okulowooza.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         }
@@ -189,12 +335,31 @@
             "eng": {
               "title": "What Is Data?",
               "text": "Data is information that can be collected and used to understand something. It can include numbers, words, pictures, sounds, or measurements. For example, a farmer may record how much rain falls each week. A school may keep records of examination results. Computers use data to perform many tasks, including AI. The quality and usefulness of an AI system often depend on the quality of the data it receives.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "data",
+                  "explanation": "Pieces of information, such as words, numbers, pictures or sounds, that a computer can store and use."
+                },
+                {
+                  "term": "computer",
+                  "explanation": "A machine that follows instructions to store information and help us with work, such as writing, counting and searching."
+                },
+                {
+                  "term": "information",
+                  "explanation": "Facts, news or details that tell us something."
+                }
+              ]
             },
             "lug": {
               "title": "Data Kye Ki?",
               "text": "Data kye kiyinza okuyitibwa amawulire agakuŋŋaanyiziddwa era agakozesebwa okutegeera ekintu. Kiiyinza okubaamu ennamba, ebigambo, ebifaananyi, amaloboozi oba ebipimo. Ng’ekyokulabirako, omulimi ayinza okuwandiika obungi bw’enkuba efudemba buli wiiki. Essomero liyinza okukuuma ebiwandiiko by’ebibuuzo n’obubonero bw’abayizi mu bigezo. Kompyuta zikozesa Data okukola emirimu mingi, omuli n’egya AI. Obulungi n’omugaso bw’enkola ya AI emirundi mingi bisinziira ku mutindo gwa Data eba eweereddwa.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         },
@@ -214,12 +379,43 @@
             "eng": {
               "title": "What Is an Algorithm?",
               "text": "An algorithm is a set of steps or instructions used to solve a problem or complete a task. Think about following a recipe. You collect ingredients, measure them, mix them, and cook the food in a particular order. That is similar to how an algorithm works. Computers follow instructions to process information and produce results. AI systems use algorithms as part of the process of learning patterns and making predictions.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "algorithm",
+                  "explanation": "A list of steps a computer follows, one after another, to get a task done."
+                },
+                {
+                  "term": "prediction",
+                  "explanation": "A computer's best guess about what is true or what will happen next, based on what it has learned."
+                },
+                {
+                  "term": "pattern",
+                  "explanation": "Something that repeats or looks alike, which a computer can notice in lots of examples."
+                },
+                {
+                  "term": "computer",
+                  "explanation": "A machine that follows instructions to store information and help us with work, such as writing, counting and searching."
+                },
+                {
+                  "term": "information",
+                  "explanation": "Facts, news or details that tell us something."
+                },
+                {
+                  "term": "instructions",
+                  "explanation": "Clear steps that tell a person or a computer what to do."
+                }
+              ]
             },
             "lug": {
               "title": "Algorithm kye Ki?",
               "text": "Algorithm kye kitundu ky'ebigere oba ebiragiro ebikozesebwa okugonjoola ekizibu oba okumaliriza omulimu. Lowooza ku ky'okugoberera enkola. Okikola bw'otyo bw'otandika okuteekawo ebintu, n'obimalira, n'obikwataganya, era n'ofumba emmere mu ngeri emu oba endala. Ekyo kye kimu n'engeri enteekateeka gye yeeyisaamu. Kompyuta zikolera ku bulagirizi obugirimu okusobola okukola ebintu n'okufuna ebivaamu. Enkola ya AI ekozesa enkola ya algorithm ng'ekitundu ky'okuyiga n'okuteebereza.\n\nAlgorithm ye mitendera oba ebiragiro ebitegekeddwa obulungi era ebigobererwa okusobola okugonjoola ekizibu oba okukola omulimu. Ng’ekyokulabirako, omuntu bw’aba ayagala okufumba emmere, agoberera emitendera ng’okwoza ebirungo, okubisalasala, okubifumba n’okugattamu ebirungo ebirala. Mu ngeri y’emu, kompyuta zigoberera algorithms okukola emirimu egy’enjawulo. AI nayo ekozesa algorithms okuyiga okuva mu Data, okuzuula enkolagana wakati w’amawulire n’okuwa eby’okuddamu.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         },
@@ -235,12 +431,27 @@
             "eng": {
               "title": "How Does AI Find Patterns?",
               "text": "AI systems can examine many examples and identify patterns that may be difficult for a person to notice quickly. Imagine showing a computer many pictures of ripe and unripe bananas. The system may learn that color and appearance are useful clues. It can then use those patterns when examining another picture. Finding patterns is an important part of many AI systems. The system's results still depend on the examples it receives.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "pattern",
+                  "explanation": "Something that repeats or looks alike, which a computer can notice in lots of examples."
+                },
+                {
+                  "term": "computer",
+                  "explanation": "A machine that follows instructions to store information and help us with work, such as writing, counting and searching."
+                }
+              ]
             },
             "lug": {
               "title": "AI Esobola Etya Okuzuula Ebyokulabirako?",
               "text": "Enkola ya AI esobola okunoonyereza ku byokulabirako bingi n'okumanya engeri omuntu gy'ayinza okukitegeera mu bwangu. Kuba akafaananyi ng'okulaga kompyuta ebifaananyi bingi eby'ebikonde ebikadde n'ebitali bikadde. Omutindo ogwo guyinza okukimanya nti langi n'engeri gye yeeyisaamu biyinza okuba eby'omuganyulo. Oluvannyuma asobola okukozesa ebifaananyi ebyo ng'akebera ekifaananyi ekirala. Okuzuula ebyokulabilako kye kimu ku bintu ebikulu ebikolebwa mu nkola ya AI. Ebivudde mu nkola eno bikyali bya kwesigama ku byokulabirako by'afuna.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         },
@@ -259,12 +470,39 @@
             "eng": {
               "title": "What Is Machine Learning?",
               "text": "Machine learning is a branch of AI that allows computers to learn patterns from data. Instead of writing every possible instruction by hand, developers provide examples that help a system identify useful relationships. For example, a system can study previous house prices and learn which factors are related to price. It can then estimate the price of another house. Machine learning is used for classification, prediction, and recommendation tasks.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "data",
+                  "explanation": "Pieces of information, such as words, numbers, pictures or sounds, that a computer can store and use."
+                },
+                {
+                  "term": "machine learning",
+                  "explanation": "A way of teaching a computer by showing it many examples, so it learns without being given every rule."
+                },
+                {
+                  "term": "prediction",
+                  "explanation": "A computer's best guess about what is true or what will happen next, based on what it has learned."
+                },
+                {
+                  "term": "pattern",
+                  "explanation": "Something that repeats or looks alike, which a computer can notice in lots of examples."
+                },
+                {
+                  "term": "computer",
+                  "explanation": "A machine that follows instructions to store information and help us with work, such as writing, counting and searching."
+                }
+              ]
             },
             "lug": {
               "title": "Machine Learning kye Ki?",
               "text": "Machine Learning kitundu kya AI ekisobozesa kompyuta okuyiga enkola n’enkolagana eziri mu Data. Mu kifo ky’okuwandiika ebiragiro byonna ebiyinza okwetaagisa, abakola enkola zino bawa kompyuta ebyokulabirako ebiyamba enkola eyo okuzuula enkolagana ez’omugaso.\n\nNg’ekyokulabirako, kompyuta esobola okwekenneenya emiwendo gy’amayumba egyayita n’okuyiga ebintu ebiyinza okukosa omuwendo gw’ennyumba. Oluvannyuma esobola okukozesa bye yayiga okubalirira omuwendo gw’ennyumba endala.\n\nMachine Learning ekozesebwa mu kugabanya ebintu mu bibinja, okuteebereza ebiyinza okubaawo, n’okuteesa ku bintu oba empeereza abantu ze bayinza okwetaaga.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         },
@@ -282,12 +520,35 @@
             "eng": {
               "title": "How Is an AI System Trained?",
               "text": "Training is the process of helping an AI model learn from examples. Developers prepare data and use it to adjust the model. This makes its answers more useful for a particular task. For example, a model learning to recognize cats needs many suitable pictures. During training, it compares its outputs with expected answers and adjusts. Training does not guarantee perfection. The model may still make mistakes when it encounters new situations.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "data",
+                  "explanation": "Pieces of information, such as words, numbers, pictures or sounds, that a computer can store and use."
+                },
+                {
+                  "term": "training",
+                  "explanation": "Showing a computer many examples again and again so it gets better at a task."
+                },
+                {
+                  "term": "model",
+                  "explanation": "What a computer has after training: the part that makes the guesses."
+                },
+                {
+                  "term": "mistake",
+                  "explanation": "Something that is wrong or not as it should be. AI can make mistakes, so we should check its answers."
+                }
+              ]
             },
             "lug": {
               "title": "Enkola ya AI Etendekebwa Etya Okuyiga?",
               "text": "Okutendeka ye nkola ey’okuyamba AI model okuyiga okuva mu byokulabirako. Abakola enkola eno bateekateeka Data ne bagikozesa okutereeza model. Kino kiyamba model okuwa eby’okuddamu ebisingako obulungi ku mulimu oguliwo.\n\nNg’ekyokulabirako, model eyiga okutegeera ebifaananyi by’embwa yeetaaga ebifaananyi bingi ebiraga embwa. Mu kiseera ky’okutendeka, model egeraageranya ebyo by’evuddemu n’eby’okuddamu ebisuubirwa, n’oluvannyuma ne yeetereeza.\n\nOkutendeka tekitegeeza nti model ejja kuba ntuukirivu mu buli kimu. Model eyinza okukola ensobi ng’esanze embeera empya gye teyayigirako.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         },
@@ -305,12 +566,35 @@
             "eng": {
               "title": "What Are AI Predictions?",
               "text": "An AI prediction is an estimate produced by a system using patterns it has learned from data. It is not always a statement about the future. A system may predict whether an email is spam or whether a picture contains a particular object. A weather model may estimate the chance of rain. Predictions can help people make decisions, but they are not guarantees. Their reliability depends on the data, model, and situation.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "data",
+                  "explanation": "Pieces of information, such as words, numbers, pictures or sounds, that a computer can store and use."
+                },
+                {
+                  "term": "prediction",
+                  "explanation": "A computer's best guess about what is true or what will happen next, based on what it has learned."
+                },
+                {
+                  "term": "pattern",
+                  "explanation": "Something that repeats or looks alike, which a computer can notice in lots of examples."
+                },
+                {
+                  "term": "model",
+                  "explanation": "What a computer has after training: the part that makes the guesses."
+                }
+              ]
             },
             "lug": {
               "title": "Eteebereza ya AI Kyekyi?",
               "text": "Okuteebereza kwa AI kwe kuteebereza okukolebwa enkola ya AI ng’esinziira ku nkola n’enkolagana bye yayiga okuva mu Data. Okuteebereza kuno tekitegeeza bulijjo kuteebereza bintu ebinaabaawo mu biseera eby’omu maaso. Ng’ekyokulabirako, enkola ya AI esobola okuteebereza oba email eri spam oba nedda, oba oba ekifaananyi kirimu ekintu ekigere. Enkola ey’okuteebereza embeera y’obudde nayo esobola okubalirira emikisa gy’enkuba okutonnya. Okuteebereza kwa AI kuyinza okuyamba abantu okusalawo, naye tekukakasa nti ekyo ekiteeberezeddwa kye kijja okubaawo. Obwesigwa bw’okuteebereza kuno businziira ku mutindo gwa Data, enkola ya AI, n’embeera mwe ekozesebwa.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         }
@@ -347,12 +631,47 @@
             "eng": {
               "title": "What Is Generative AI?",
               "text": "Generative AI is a type of artificial intelligence that can create new content. It can produce text, pictures, music, audio, or computer code. For example, a person can ask a generative AI tool to write a short story or create an illustration. The system uses patterns learned from large amounts of data to produce its response. The result may be useful, but it should still be checked for accuracy and suitability.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "artificial intelligence",
+                  "explanation": "Computer systems that can do things that usually need human thinking, like understanding speech or recognising pictures."
+                },
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "data",
+                  "explanation": "Pieces of information, such as words, numbers, pictures or sounds, that a computer can store and use."
+                },
+                {
+                  "term": "pattern",
+                  "explanation": "Something that repeats or looks alike, which a computer can notice in lots of examples."
+                },
+                {
+                  "term": "generative AI",
+                  "explanation": "AI that creates something new, such as text, pictures or sound, from what you ask it."
+                },
+                {
+                  "term": "computer",
+                  "explanation": "A machine that follows instructions to store information and help us with work, such as writing, counting and searching."
+                },
+                {
+                  "term": "text",
+                  "explanation": "Written words, such as a message, a sentence or a page of a book."
+                },
+                {
+                  "term": "accuracy",
+                  "explanation": "How often something is correct. A very accurate AI is right most of the time."
+                }
+              ]
             },
             "lug": {
               "title": "Generative AI kye ki?",
               "text": "Generative AI kika kya artificial intelligence ekisobola okukola ebintu ebipya. Kisobola okufulumya ebigambo, ebifaananyi, ennyimba, amalobozi, oba koodi za kompyuta. Okugeza, omuntu asobola okusaba ekikozesebwa kya generative AI okuwandiika akagero akampi oba okukola ekifaananyi. Enkola eno ekozesa engeri n'enkola ze yayiga okuva mu bungi bw'ebikwata ku bintu (data) okufulumya ky'eddamu. Ekivaamu kiyinza okuba eky'omugaso, naye kirina okusooka okwekebejjebwa okukakasa oba kituufu era nga kisaana.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         },
@@ -371,12 +690,39 @@
             "eng": {
               "title": "How Does Generative AI Create Text?",
               "text": "Generative AI tools can create text by processing a request and generating words in a sequence. They use patterns learned during training to estimate which words are likely to follow others. This helps them produce explanations, summaries, stories, and answers. The text may sound natural because the system has learned from many examples of language. However, natural-sounding writing is not proof that every statement is correct. Always review important information.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "training",
+                  "explanation": "Showing a computer many examples again and again so it gets better at a task."
+                },
+                {
+                  "term": "pattern",
+                  "explanation": "Something that repeats or looks alike, which a computer can notice in lots of examples."
+                },
+                {
+                  "term": "generative AI",
+                  "explanation": "AI that creates something new, such as text, pictures or sound, from what you ask it."
+                },
+                {
+                  "term": "information",
+                  "explanation": "Facts, news or details that tell us something."
+                },
+                {
+                  "term": "text",
+                  "explanation": "Written words, such as a message, a sentence or a page of a book."
+                }
+              ]
             },
             "lug": {
               "title": "Generative AI ekola etya ebigambo?",
               "text": "Generative AI erinaobusobozi bw'okukola ebigambo nga eyita mu kwekeneenya ekisabiddwa n'okufulumya ebigambo mu nteekateeka ennung'amivu. Ekozesa engeri n'enkola ze yayiga mu kutendekebwa okuteebereza ebigambo ebyetaagisa okugoberera ebiri mu kigambo. Kino kigiyamba okufulumya ennyinnyonola, ennyimpi, ebyafaayo oba ebigero, n'ebiddibwamu. Ebigambo bino biwulirika bulungi n'okuba ebyangu okutegeera kubanga enkolagana eno eyize ebintu bingi eby'enjawulo ebikwata ku lulimi. Naye, okuba nti ebigambo biwulirika bulungi tekitegeeza nti buli ky'ewandiise kituufu. Bulijjo wekebejje ebikulu ebifulumiziddwa.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         },
@@ -396,12 +742,43 @@
             "eng": {
               "title": "What Is a Language Model?",
               "text": "A language model is an AI system trained to work with language. It learns patterns in words and sentences from examples of text. Some language models can answer questions, summarize documents, translate text, or help write messages. A model does not understand language in exactly the same way a person does. It generates responses based on patterns learned during training and the instructions it receives.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "training",
+                  "explanation": "Showing a computer many examples again and again so it gets better at a task."
+                },
+                {
+                  "term": "pattern",
+                  "explanation": "Something that repeats or looks alike, which a computer can notice in lots of examples."
+                },
+                {
+                  "term": "model",
+                  "explanation": "What a computer has after training: the part that makes the guesses."
+                },
+                {
+                  "term": "language model",
+                  "explanation": "An AI model trained on lots of writing so it can understand and produce words and sentences."
+                },
+                {
+                  "term": "instructions",
+                  "explanation": "Clear steps that tell a person or a computer what to do."
+                },
+                {
+                  "term": "text",
+                  "explanation": "Written words, such as a message, a sentence or a page of a book."
+                }
+              ]
             },
             "lug": {
               "title": "Language Model kye Ki?",
               "text": "Language Model kika kya AI ekisomeseddwa okukolagana n'engeri y'ennimi. Kiyiga engeri n'enkola z'ebigambo n'ebigambo ebiteereddwa wamu okuva mu ebyokulabirako by'ebiwandiiko. Ezimu ku zi Language Model zisobola okuddamu ebibuuzo, okuwanvuya oba okuyimpiwaza ebiwandiiko, okukyusa ennimi, oba okuyamba okuwandiika obubaka. Model eno tetegeera lulimi mu ngeri omuntu gya lutegeeramu. Efulumya okuddamu ng'esinziira ku ngeri ze yayiga mu kutendekebwa.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         },
@@ -416,12 +793,23 @@
             "eng": {
               "title": "What Is a Prompt?",
               "text": "A prompt is the instruction or question you give an AI tool. It tells the system what you want it to do. For example, you might ask the tool to explain photosynthesis in simple English. A clear prompt helps the tool produce a response that better matches your needs. A vague prompt may lead to a vague answer. You do not need special technical language to write a prompt. Clear everyday language is often enough.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "prompt",
+                  "explanation": "The question or instruction you give an AI to tell it what you want."
+                }
+              ]
             },
             "lug": {
               "title": "Prompt Kyekyi?",
               "text": "Prompt kiragiro oba kibuuzo ky'owa AI. Okugeza, oyinza okusaba AI  okunnyonnyola ebikwata ku photosynthesis mu Lungereza. Prompt ennyonnyofu eyamba AI okufulumya eky'okuddamu ekisinga okwegwanyiza bye wetaaga. Prompt etali nnyonnyofu eyinza okuvaamu eky'okuddamu ekitali kya bulijjo oba ekitategeerekeka bulungi. Tewetaaga ngeri ya kitalo ey'ekikugu kuwandiika prompt. Olulimi lwa bulijjo olw'ennaku zonna lutera okuba olumala.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         },
@@ -436,12 +824,23 @@
             "eng": {
               "title": "How AI Generates Images",
               "text": "Some AI tools can create pictures from written descriptions. A user may describe a person, place, object, or scene, and the system generates an image based on that request. For example, someone could request an illustration of a farmer inspecting crops. The result depends on the description and the tool being used. Generated images can be creative and useful, but they may contain strange details or show things inaccurately.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "image",
+                  "explanation": "A picture, such as a photo or a drawing, that a computer can show or understand."
+                }
+              ]
             },
             "lug": {
               "title": "AI ekola etya ebifaananyi?",
               "text": "Ebikozesebwa bya AI ebimu bisobola okukola ebifaananyi okuva mu nnyinnyonola ewandiikibwa. Omuntu asobola okunyonyola omuntu, ekifo, ekintu, oba ebirabika, AI n'eufulumya ekifaananyi ng'esinziira ku kusaba okwo. Okugeza, omuntu asobola okusaba ekifaananyi ky'omulimi nga yekebejja ebirime. Ebinavaamu bisinziira ku nnyinnyonola gy'owadde n'ekikozesebwa kya AI ekikozeseddwa. Ebifaananyi ebifulumizibwa biyinza okuba eby'amagezi era eby'omugaso, naye biyinza okubaamu obutaffaali obw'enjawulo oba okulaga ebintu mu ngeri etali ntuufu.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         },
@@ -456,12 +855,23 @@
             "eng": {
               "title": "Where Generative AI Can Help",
               "text": "Generative AI can support many everyday tasks. It can help someone prepare a lesson outline, summarize a long document, draft an email, or explain an unfamiliar topic. It can also help generate ideas when a person is starting a project. These tools are useful when people review and guide the results. They should not replace personal judgment, original thinking, or expert advice when a task requires specialist knowledge.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": [
+                {
+                  "term": "AI",
+                  "explanation": "A short way of saying artificial intelligence."
+                },
+                {
+                  "term": "generative AI",
+                  "explanation": "AI that creates something new, such as text, pictures or sound, from what you ask it."
+                }
+              ]
             },
             "lug": {
               "title": "Generative AI gy'eyinza okuyamba",
               "text": "Generative AI esobola okuyamba mu mirimu mingi egya bulijjo. Eyinza okuyamba omuntu okuteekateeka enteekateeka y’essomo (lesson outline), okufunza ekiwandiiko ekiwanvu, okuwandiika email, oba okunnyonnyola ekintu ky’ataategeera bulungi. Era esobola okuyamba okuwa endowooza empya ng’omuntu atandika pulojekiti.\nEbikozesebwa bino biba bya mugaso nnyo abantu bwe bekenneenya n’okulambika ebyo bye bifulumya. Naye tebirina kuddira kifo kya kusalawo kw’omuntu, kulowooza kwe, oba okwebuuza ku bakugu ng’omulimu gwetaaga obukugu obw’enjawulo.",
-              "stage": "approved"
+              "stage": "approved",
+              "keyTerms": []
             }
           }
         }

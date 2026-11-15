@@ -15,6 +15,8 @@ from src.course_store import (
     ContentError,
     learner_lessons,
     learner_modules,
+    learner_terms,
+    load_glossary_terms,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,6 +44,39 @@ def _key_terms(value: str) -> list[str]:
     return [term.strip() for term in value.split(";") if term.strip()]
 
 
+def _term_entries(terms: list[str], glossary: dict[str, tuple[str, str]]) -> list[dict]:
+    return [
+        {"term": glossary[term][0], "explanation": glossary[term][1]}
+        for term in terms
+        if term in glossary
+    ]
+
+
+def _english_glossary(content_dir: Path) -> dict[str, tuple[str, str]]:
+    entries = {}
+    for row in load_glossary_terms(content_dir).to_dict("records"):
+        term = _checked("term_en", str(row["term_en"]).strip(), str(row["term_id"]))
+        explain = _checked(
+            "explain_en", str(row["explain_en"]).strip(), str(row["term_id"])
+        )
+        entries[term] = (term, explain)
+    return entries
+
+
+def _luganda_glossary(content_dir: Path) -> dict[str, tuple[str, str]]:
+    """Only approved terms with both Luganda sides approved, whatever the handling."""
+    entries = {}
+    for row in learner_terms(content_dir=content_dir).to_dict("records"):
+        term = _checked(
+            "term_lug_approved", str(row["term_lug_approved"]), str(row["term_id"])
+        )
+        explain = _checked(
+            "explain_lug_approved", str(row["explain_lug_approved"]), str(row["term_id"])
+        )
+        entries[str(row["term_en"])] = (term, explain)
+    return entries
+
+
 def _write(payload: dict, output_path: Path) -> None:
     """Write through a temporary file so a failure keeps the old export."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -63,6 +98,8 @@ def export_approved(
     """Write the site data and return how many lessons are live."""
     modules = learner_modules(content_dir=content_dir)
     lessons = learner_lessons(content_dir=content_dir)
+    english_glossary = _english_glossary(content_dir)
+    luganda_glossary = _luganda_glossary(content_dir)
 
     by_module: dict[str, list[dict]] = {}
     for lesson in lessons.to_dict("records"):
@@ -84,14 +121,25 @@ def export_approved(
             )
             text_lug = _checked("approved_lug", str(lesson["approved_lug"]), lesson_id)
             key_terms = _checked("key_terms", str(lesson["key_terms"]), lesson_id)
+            term_list = _key_terms(key_terms)
             payload_lessons.append(
                 {
                     "id": lesson_id,
                     "order": int(lesson["lesson_order"]),
-                    "keyTerms": _key_terms(key_terms),
+                    "keyTerms": term_list,
                     "versions": {
-                        "eng": {"title": title_en, "text": text_en, "stage": APPROVED},
-                        "lug": {"title": title_lug, "text": text_lug, "stage": APPROVED},
+                        "eng": {
+                            "title": title_en,
+                            "text": text_en,
+                            "stage": APPROVED,
+                            "keyTerms": _term_entries(term_list, english_glossary),
+                        },
+                        "lug": {
+                            "title": title_lug,
+                            "text": text_lug,
+                            "stage": APPROVED,
+                            "keyTerms": _term_entries(term_list, luganda_glossary),
+                        },
                     },
                 }
             )
