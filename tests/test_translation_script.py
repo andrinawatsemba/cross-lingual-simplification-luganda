@@ -6,8 +6,10 @@ import pandas as pd
 
 from src import translate_course
 from src.course_store import (
+    GLOSSARY_COLUMNS,
     LESSON_COLUMNS,
     MODULE_COLUMNS,
+    load_glossary_terms,
     load_lessons,
     load_modules,
 )
@@ -34,6 +36,16 @@ def _module(**values):
 
 def _lesson(**values):
     return _row(LESSON_COLUMNS, **values)
+
+
+def _term(**values):
+    return _row(GLOSSARY_COLUMNS, **values)
+
+
+def _write_glossary(tmp_path: Path, terms) -> None:
+    pd.DataFrame(terms, columns=GLOSSARY_COLUMNS).to_csv(
+        tmp_path / "glossary.csv", index=False
+    )
 
 
 def _write(tmp_path: Path, modules, lessons) -> Path:
@@ -135,3 +147,84 @@ def test_nothing_to_do_does_not_touch_the_files(tmp_path, monkeypatch):
     translate_course.main(["--model", "base", "--content-dir", str(content)])
 
     assert (content / "course.csv").read_bytes() == before
+
+
+def test_glossary_drafts_fill_only_empty_explanations():
+    glossary = pd.DataFrame(
+        [
+            _term(term_id="data", term_en="data", explain_en="Data explanation.", status="draft"),
+            _term(term_id="text", term_en="text", explain_en="Existing explanation.",
+                  explain_lug_draft="EXISTING EXPLAIN", term_lug_draft="", status="draft"),
+            _term(term_id="model", term_en="model", explain_en="Model explanation.",
+                  term_lug_draft="", status="draft"),
+            _term(term_id="image", term_en="image", explain_en="", status="draft"),
+        ],
+        columns=GLOSSARY_COLUMNS,
+    )
+    fake = FakeTranslator()
+
+    filled, count = translate_course.fill_empty_glossary_drafts(glossary, fake.translate)
+
+    assert count == 2
+    assert fake.seen == ["Data explanation.", "Model explanation."]
+    rows = filled.set_index("term_id")
+    assert rows.loc["data", "explain_lug_draft"] == "FAKE Data explanation."
+    assert rows.loc["text", "explain_lug_draft"] == "EXISTING EXPLAIN"
+    assert rows.loc["image", "explain_lug_draft"] == ""
+    assert (filled["term_lug_draft"] == "").all()
+
+
+def test_main_fills_glossary_explanations_and_keeps_lesson_drafting(
+    tmp_path, monkeypatch, capsys
+):
+    content = _content(tmp_path)
+    _write_glossary(
+        content,
+        [
+            _term(term_id="data", term_en="data", explain_en="Data explanation.", status="draft"),
+            _term(term_id="text", term_en="text", explain_en="Text explanation.",
+                  explain_lug_draft="EXISTING EXPLAIN", status="draft"),
+        ],
+    )
+    fake = FakeTranslator()
+    monkeypatch.setattr(translate_course, "build_translator", lambda model: fake)
+
+    translate_course.main(["--model", "base", "--content-dir", str(content)])
+
+    terms = load_glossary_terms(content)
+    assert list(terms.columns) == GLOSSARY_COLUMNS
+    terms = terms.set_index("term_id")
+    assert terms.loc["data", "explain_lug_draft"] == "FAKE Data explanation."
+    assert terms.loc["text", "explain_lug_draft"] == "EXISTING EXPLAIN"
+    assert terms.loc["data", "term_lug_draft"] == ""
+    assert terms.loc["data", "status"] == "draft"
+    lessons = load_lessons(content).set_index("lesson_id")
+    assert lessons.loc["L1", "draft_lug"] == "FAKE English one."
+    assert lessons.loc["L1", "approved_lug"] == "APPROVED TEXT"
+    assert fake.seen == ["English one.", "Title One", "Module One", "Data explanation."]
+    out = capsys.readouterr().out
+    assert "Filled 3 empty draft cell" in out
+    assert "and 1 glossary explanation" in out
+
+
+def test_a_complete_glossary_does_not_load_a_model(tmp_path, monkeypatch):
+    modules = [
+        _module(module_id="M1", module_order="1", module_en="One",
+                module_lug_draft="DRAFT", status="draft")
+    ]
+    lessons = [
+        _lesson(lesson_id="L1", module_id="M1", lesson_order="1", title_en="Title",
+                title_lug_draft="DRAFT", text_en="English.", draft_lug="DRAFT", status="draft")
+    ]
+    content = _write(tmp_path, modules, lessons)
+    _write_glossary(
+        content,
+        [_term(term_id="data", term_en="data", explain_en="Data explanation.",
+               explain_lug_draft="DRAFT EXPLANATION", status="draft")],
+    )
+    monkeypatch.setattr(
+        translate_course, "build_translator",
+        lambda model: (_ for _ in ()).throw(AssertionError("model should not load")),
+    )
+
+    translate_course.main(["--model", "base", "--content-dir", str(content)])

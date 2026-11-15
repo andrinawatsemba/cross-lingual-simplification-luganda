@@ -4,7 +4,8 @@
   python -m src.translate_course --model finetuned
 
 Only empty cells are filled: draft_lug from text_en, title_lug_draft from title_en,
-module_lug_draft from module_en. Edited, approved and status columns are never touched.
+module_lug_draft from module_en, explain_lug_draft from explain_en. Edited, approved
+and status columns are never touched.
 """
 from __future__ import annotations
 
@@ -14,8 +15,10 @@ from pathlib import Path
 from .common import load_yaml
 from .course_store import (
     CONTENT_DIR,
+    load_glossary_terms,
     load_lessons,
     load_modules,
+    write_glossary_terms,
     write_lessons,
     write_modules,
 )
@@ -54,6 +57,26 @@ def needs_drafts(lessons, modules) -> bool:
     return bool(lesson_text.any() or lesson_title.any() or module_name.any())
 
 
+def fill_empty_glossary_drafts(glossary, translate):
+    """Draft only empty Luganda explanations; the term form is Andy's decision."""
+    glossary = glossary.copy()
+    filled = 0
+    for i, row in glossary.iterrows():
+        if not row["explain_lug_draft"].strip() and row["explain_en"].strip():
+            glossary.at[i, "explain_lug_draft"] = translate(row["explain_en"])
+            filled += 1
+    return glossary, filled
+
+
+def needs_glossary_drafts(glossary) -> bool:
+    return bool(
+        (
+            (glossary["explain_lug_draft"].str.strip() == "")
+            & (glossary["explain_en"].str.strip() != "")
+        ).any()
+    )
+
+
 def build_translator(model: str):
     from .models import Translator
 
@@ -71,8 +94,12 @@ def main(argv=None):
     content_dir = Path(args.content_dir)
     lessons = load_lessons(content_dir)
     modules = load_modules(content_dir)
+    glossary_path = content_dir / "glossary.csv"
+    glossary = load_glossary_terms(content_dir) if glossary_path.exists() else None
 
-    if not needs_drafts(lessons, modules):
+    if not needs_drafts(lessons, modules) and not (
+        glossary is not None and needs_glossary_drafts(glossary)
+    ):
         print("No empty draft cells; nothing to do.")
         return
 
@@ -82,7 +109,16 @@ def main(argv=None):
     if filled:
         write_lessons(lessons, content_dir)
         write_modules(modules, content_dir)
-    print(f"Filled {filled} empty draft cell(s) with {args.model} NLLB.")
+
+    message = f"Filled {filled} empty draft cell(s) with {args.model} NLLB"
+    if glossary is not None:
+        glossary, glossary_filled = fill_empty_glossary_drafts(
+            glossary, translator.translate
+        )
+        if glossary_filled:
+            write_glossary_terms(glossary, content_dir)
+        message += f" and {glossary_filled} glossary explanation(s)"
+    print(message + ".")
 
 
 if __name__ == "__main__":
