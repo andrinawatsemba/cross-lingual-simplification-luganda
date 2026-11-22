@@ -1,0 +1,3 @@
+model,n_items,chrfpp,chrfpp_ci_low,chrfpp_ci_high,term_hits,term_opportunities,term_accuracy,number_matched,number_total,number_accuracy
+nllb,30,46.06,36.76,56.17,11,34,0.324,0,0,
+translategemma-4b,30,0.0,0.0,0.0,0,34,0.0,0,0,
