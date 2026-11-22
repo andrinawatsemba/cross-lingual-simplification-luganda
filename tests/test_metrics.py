@@ -1,9 +1,11 @@
 """Tests for the model-selection metrics (no GPU needed). Run: pytest -q"""
+import sys
+
 import pandas as pd
 import pytest
 
 from src.metrics import (bootstrap_ci, chrf, evaluate, key_term_stats,
-                         load_glossary_terms, number_stats)
+                         load_glossary_terms, main, number_stats)
 from src.common import write_csv
 
 
@@ -118,3 +120,17 @@ def test_evaluate_returns_one_row(tmp_path):
     assert row["term_hits"] == 1
     assert row["term_opportunities"] == 1
     assert row["number_matched"] == 1
+
+
+# ---------- summary lands in a folder that does not exist yet ----------
+def test_summary_is_written_into_a_fresh_folder(tmp_path, monkeypatch):
+    out = tmp_path / "brand" / "new" / "summary.csv"
+    model_csv = tmp_path / "m.csv"
+    write_csv(pd.DataFrame([
+        {"id": "S1", "english": "one", "reference_lug": "r", "output": "o"},
+    ]), model_csv)
+    monkeypatch.setattr(sys, "argv", ["metrics", "--files", str(model_csv),
+                                      "--glossary", str(_glossary(tmp_path, [])),
+                                      "--out", str(out)])
+    main()
+    assert out.exists()

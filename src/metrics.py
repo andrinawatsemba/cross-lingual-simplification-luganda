@@ -139,7 +139,9 @@ def main() -> None:
 
     rows = [evaluate(ROOT / f, terms) for f in a.files]
     summary = pd.DataFrame(rows)
-    write_csv(summary, ROOT / a.out)
+    out_path = ROOT / a.out
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    write_csv(summary, out_path)
     print(summary.to_string(index=False))
     print(f"Saved {a.out}")
 
