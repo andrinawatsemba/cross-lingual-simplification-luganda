@@ -1,0 +1,31 @@
+id,english,reference_lug
+SEL01,"Intelligence is the ability to learn, understand information, solve problems, and make decisions.","amagezi kwe kuba n'obusobozi obw'okuyiga, okutegeera obubaka, okugonjoola ebizibu, n'okusalawo."
+SEL02,"Artificial Intelligence, often called AI, is technology that allows computers to perform tasks that usually require human intelligence.","Artificial Intelligence, oluusi eyitibwa AI, tekinologiya aleetera kompyuta okukola emirimu egiyinza okwetaagisa omuntu okubaako ky'akolawo."
+SEL03,AI works through computer programs and data.,AI ekola okuyitira mu programu za kompyuta n'obubaka.
+SEL04,AI systems learn patterns from data and follow instructions created by people.,Enkola ya AI esobola okuyigira ku mpisa eziri mu data era n'agoberera obulagirizi obukolebwa abantu.
+SEL05,"AI can perform some tasks faster than humans, such as checking many documents.","AI esobola okukola emirimu egimu mu bwangu okusinga abantu, gamba ng'okukebera ebiwandiiko bingi."
+SEL06,"It can recognize objects in pictures, convert speech into text, translate languages, and identify patterns in information.","Esobola okutegeera ebintu ebiri mu bifaananyi, okufuula ebigambo ebyawandiikibwa, okuvvuunula ennimi, n'okumanya engeri ebintu gye bifaananamu."
+SEL07,"It may misunderstand a question, produce incorrect information, or fail when given unfamiliar examples.","Eyinza obutategeera bulungi kibuuzo, okuwa amawulire agatali matuufu, oba okulemererwa okukola obulungi ng’aweeba ebyokulabilako tebimanyi."
+SEL08,Some systems also reflect mistakes or unfair patterns in the data used to develop them.,Enkola za AI ezimu nazo zisobola okuddamu ensobi oba okulaga obutali bwenkanya obuli mu data eyakozesebwa mu kuzimba.
+SEL09,Data is information that can be collected and used to understand something.,Data kye kiyinza okuyitibwa amawulire agakuŋŋaanyiziddwa era agakozesebwa okutegeera ekintu.
+SEL10,The quality and usefulness of an AI system often depend on the quality of the data it receives.,Obulungi n’omugaso bw’enkola ya AI emirundi mingi bisinziira ku mutindo gwa Data eba eweereddwa.
+SEL11,Finding patterns is an important part of many AI systems.,Okuzuula ebyokulabilako kye kimu ku bintu ebikulu ebikolebwa mu nkola ya AI.
+SEL12,Machine learning is a branch of AI that allows computers to learn patterns from data.,Machine Learning kitundu kya AI ekisobozesa kompyuta okuyiga enkola n’enkolagana eziri mu Data.
+SEL13,"Machine learning is used for classification, prediction, and recommendation tasks.","Machine Learning ekozesebwa mu kugabanya ebintu mu bibinja, okuteebereza ebiyinza okubaawo, n’okuteesa ku bintu oba empeereza abantu ze bayinza okwetaaga."
+SEL14,Training is the process of helping an AI model learn from examples.,Okutendeka ye nkola ey’okuyamba AI model okuyiga okuva mu byokulabirako.
+SEL15,Developers prepare data and use it to adjust the model.,Abakola enkola eno bateekateeka Data ne bagikozesa okutereeza model.
+SEL16,An AI prediction is an estimate produced by a system using patterns it has learned from data.,Okuteebereza kwa AI kwe kuteebereza okukolebwa enkola ya AI ng’esinziira ku nkola n’enkolagana bye yayiga okuva mu Data.
+SEL17,"Their reliability depends on the data, model, and situation.","Obwesigwa bw’okuteebereza kuno businziira ku mutindo gwa Data, enkola ya AI, n’embeera mwe ekozesebwa."
+SEL18,Generative AI is a type of artificial intelligence that can create new content.,Generative AI kika kya artificial intelligence ekisobola okukola ebintu ebipya.
+SEL19,The system uses patterns learned from large amounts of data to produce its response.,Enkola eno ekozesa engeri n'enkola ze yayiga okuva mu bungi bw'ebikwata ku bintu (data) okufulumya ky'eddamu.
+SEL20,Generative AI tools can create text by processing a request and generating words in a sequence.,Generative AI erinaobusobozi bw'okukola ebigambo nga eyita mu kwekeneenya ekisabiddwa n'okufulumya ebigambo mu nteekateeka ennung'amivu.
+SEL21,They use patterns learned during training to estimate which words are likely to follow others.,Ekozesa engeri n'enkola ze yayiga mu kutendekebwa okuteebereza ebigambo ebyetaagisa okugoberera ebiri mu kigambo.
+SEL22,A language model is an AI system trained to work with language.,Language Model kika kya AI ekisomeseddwa okukolagana n'engeri y'ennimi.
+SEL23,"Some language models can answer questions, summarize documents, translate text, or help write messages.","Ezimu ku zi Language Model zisobola okuddamu ebibuuzo, okuwanvuya oba okuyimpiwaza ebiwandiiko, okukyusa ennimi, oba okuyamba okuwandiika obubaka."
+SEL24,Some AI tools can create pictures from written descriptions.,Ebikozesebwa bya AI ebimu bisobola okukola ebifaananyi okuva mu nnyinnyonola ewandiikibwa.
+SEL25,Generative AI can support many everyday tasks.,Generative AI esobola okuyamba mu mirimu mingi egya bulijjo.
+SEL26,A phone may use AI to recognize your face or improve a photograph.,Esimu esobola okukozesa AI okumanya amaaso go oba okulongoosa ekifaananyi.
+SEL27,"Computer systems that can do things that usually need human thinking, like understanding speech or recognising pictures.","Enkola za kompyuta eziyinza okukola ebintu ebyetagisa abantu okulowooza, gamba ng'okutegeera olulimi oba okutegeera ebifaananyi."
+SEL28,"How people learn, think, remember and decide, using their minds and experience.","Engeri abantu gye bayigamu, gye balowoozaamu, gye bejjukiramu era gye basalawo nga bakozesa ebirowoozo byabwe n'okumanya kwabwe."
+SEL29,"Pieces of information, such as words, numbers, pictures or sounds, that a computer can store and use.","Ebitundu by'obubaka, gamba ng'ebigambo, ennamba, ebifaananyi, oba amaloboozi, kompyuta by'esobola okukuuma n'okukozesa."
+SEL30,A short way of saying artificial intelligence.,AI kyekigambo Artificial intelligence (amagezi amakole) mubufunze.

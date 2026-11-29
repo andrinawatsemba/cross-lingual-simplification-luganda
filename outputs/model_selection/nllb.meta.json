@@ -1,0 +1,22 @@
+{
+  "model": "nllb",
+  "model_id": "facebook/nllb-200-distilled-600M",
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "decoding": {
+    "num_beams": 1,
+    "do_sample": false,
+    "max_new_tokens": 512
+  },
+  "items": "data/model_selection/items.csv",
+  "created_utc": "2026-11-22T01:30:06+00:00",
+  "versions": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "accelerate": "1.15.0",
+    "sentencepiece": "0.2.2",
+    "huggingface_hub": "1.33.0",
+    "bitsandbytes": "0.50.2"
+  }
+}
